@@ -3,13 +3,24 @@ p,
 input,
 select,
 textarea {
-    color: #474747;
+    color: #d7d7d7;
+    background-color: #201d2e;
     font-family: 'Source Sans Pro', sans-serif;
     font-size: 20px;
     font-weight: 300;
     line-height: 1.65em;
 }
 
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    background-color: #201d2e !important;
+    -webkit-box-shadow: 0px 0px 0px 30px #201d2e inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+    -webkit-text-fill-color: #d7d7d7!important;
+    caret-color: #d7d7d7!important;
+}
 
 body {
 
@@ -50,19 +61,11 @@ td {
 
 
 #initial {
-    /* display: table-row;
-    position: absolute;
-    top: 170px;
-    left: 100px; */
     display: flex;
     flex-direction: column;
     align-items: center;
     z-index: 2;
-    margin-top:20%;
-}
-
-#RegisterBTN {
-    width: 100%;
+    margin-top: 20vh;
 }
 
 #setupSite {
@@ -97,50 +100,52 @@ td {
     z-index: 3;
 }
 
+#verifyCodeSection {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    margin-top: 20vh;
+}
+
 #credentials {
     display: none;
-    /* position: absolute; */
-    /* top: 170px; */
-    /* left: 150px; */
-    z-index: 1;
+    /* display: block; */
 }
 
 #credentialPart {
     display: none;
-    /* position: relative; */
-    /* top: 50px; */
-    /* left: 150px; */
-    z-index: 1;
+    /* display: block; */
+
 }
-
-/* @media (max-width: 768px) {
-    #credentials {
-        z-index: 1;
-    }
-
-    #credentialPart {
-    z-index: 1;
-    }
-    
-} */
-
 
 #questionPart {
     display: none;
-    /* position: relative;
-    top: 50px;
-    left: 150px;
-    z-index: 1; */
+    /* display: block; */
+}
+
+#customQ1Input {
+    display: none;
+    position: absolute;
+    width: 80%;
+    background-color: #201d2e;
+    border-width: 0px;
+}
+
+#customQ2Input {
+    display: none;
+    position: absolute;
+    width: 80%;
+    background-color: #201d2e;
+    border-width: 0px;
+}
+
+#verifyCodeVal {
+    color: #404242!important;
 }
 
 #complete {
-
     display: none;
-
-    /* position: absolute;
-    top: 170px;
-    left: 150px; */
-
     z-index: 4;
 }
 
@@ -191,6 +196,15 @@ td {
 
 /* Form */
 
+select {
+    border-bottom: 1px solid #5c5a6c; 
+}
+
+select:focus {
+    border-bottom: 1px solid #d7d7d7; 
+}
+
+
 input[type="text"],
 input[type="password"],
 input[type="email"],
@@ -205,22 +219,31 @@ textarea {
     -o-transition: border-color 0.2s ease-in-out;
     -ms-transition: border-color 0.2s ease-in-out;
     transition: border-color 0.2s ease-in-out;
-    background: #fff;
-    border: solid 1px #e0e0e0;
-    border-radius: 5px;
+    background: inherit;
+    border-bottom: solid 1px #5c5a6c;
     color: inherit;
     display: block;
     outline: 0;
-    padding: 0.75em;
+    padding-top: 0.75em;
+    padding-bottom: 0.75em;
     text-decoration: none;
     width: 100%;
 }
+
+input::placeholder {
+    font-size: 15px;
+    color: 5c5a6c;
+}
+
+/* input[type="text"]:autofill {
+    background: inherit;
+} */
 
 input[type="text"]:focus,
 input[type="password"]:focus,
 input[type="email"]:focus,
 textarea:focus {
-    border-color: #038c13;
+    border-color: #d7d7d7;
 }
 
 input[type="text"],
@@ -231,12 +254,13 @@ input[type="email"] {
 
 input[type=button] {
     padding: 10px 15px;
-    background: #3e779d;
-    color: #fff;
+    background: #42a7a0;
+    color: #000;
     border: 0 none;
     cursor: pointer;
     -webkit-border-radius: 5px;
-    border-radius: 5px;
+    border-radius: 30px;
+    font-weight: 600;
 }
 
 /* label {

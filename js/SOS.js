@@ -208,6 +208,7 @@ function mineCredentialsPB( u,  p){
                 }
             }
         }  // ***** while !done
+		console.log("332321 startHex=", startHex);
         console.log("203 count=" + count);
         if(count >=1000)
             return null;

@@ -92,6 +92,7 @@ function sendToPHCWebSocket(vars, vals, server, port){
 //		port	= ppp.getAKTLocal("regsocket")
 	}
 	var server = "port=" +  port + ",server=" + server;
+	console.log("==93 server=sendToPHCWebSocket");
 	console.log("93 server=" + server);
     var toSend=server + ",00#";
     toSend = toSend.concat(msg.length).concat("#").concat(msg).concat("|");

@@ -74,7 +74,7 @@ var AKTProxy = function(wsUri) {
 //				var msgDec 		= iceBergDecryptText(iceKey, msgEnc);
 //				console.log("55 msgDec=" + msgDec);
 				var LSON		= compressed +"|LSON=" + msgEnc + "|";
-//				console.log("75 LSON=" + LSON);
+				console.log("75 LSON=" + LSON);
 				websocket.send(LSON);
 //		        document.getElementById("status").value = msg;
 		},
@@ -118,6 +118,7 @@ function sendToWebSocket(vars, vals, server, port){
 		msg += "|" + vars[i] + "=" + vals[i];
 	}
 	var server = "port=" +  port + ",server=" + server;
+	console.log("==93 server=sendToWebSocket");
 	console.log("93 server=" + server);
     toSend=server + ",00#";
     toSend = toSend.concat(msg.length).concat("#").concat(msg).concat("|");
@@ -132,6 +133,7 @@ function makeForWebSocket(vars, vals, server, port){
 		msg += "|" + vars[i] + "=" + vals[i];
 	}
 	var server = "port=" +  port + ",server=" + server;
+	console.log("==93 server=makeForWebSocket");
 	console.log("93 server=" + server);
     toSend=server + ",00#";
     toSend = toSend.concat(msg.length).concat("#").concat(msg).concat("|");
@@ -142,6 +144,7 @@ function makeForWebSocket(vars, vals, server, port){
 }
 
 function sendOnOpen(){
+	console.log("8887 sendopen");
 	if(proxy == null)
 		proxy.login();	
 	var j = 0;

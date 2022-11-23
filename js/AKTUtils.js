@@ -320,6 +320,7 @@
 	
 	function CheckPW()
 	{
+		console.log("checkPassword...");
 	    //Store the password field objects into variables ...
 	    var password = document.getElementById('pass1');
 	    var pass2 = document.getElementById('pass2');
@@ -334,14 +335,12 @@
 	        //The passwords match. 
 	        //Set the color to the good color and inform
 	        //the user that they have entered the correct password 
-	        pass2.style.backgroundColor = goodColor;
 	        message.style.color = goodColor;
 	        message.innerHTML = "Passwords Match!"
 	    }else{
 	        //The passwords do not match.
 	        //Set the color to the bad color and
 	        //notify the user.
-	        pass2.style.backgroundColor = badColor;
 	        message.style.color = badColor;
 	        message.innerHTML = "Passwords Do Not Match!"
 	    }
