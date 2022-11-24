@@ -6,6 +6,7 @@ async function sleepHere(ms) {
 	return new Promise(resolve => setTimeout(resolve, ms));
 }
  */	  
+
 var k5B64Store 	= "";
 var uk5B64Store 	= "";
 var uStore  	= "";
@@ -195,18 +196,110 @@ document.getElementById("register_status").innerHTML = "Please enter a valid ema
 }
 }
 
+var myInput = document.getElementById("pass1");
+var specialLetter = document.getElementById("special");
+var capital = document.getElementById("capital");
+var number = document.getElementById("number");
+var length = document.getElementById("length");
 
+// When the user clicks on the password field, show the message box
+myInput.onfocus = function() {
+  document.getElementById("message").style.display = "block";
+}
+
+// When the user clicks outside of the password field, hide the message box
+myInput.onblur = function() {
+  document.getElementById("message").style.display = "block";
+}
+
+// When the user starts to type something inside the password field
+myInput.onkeyup = function() {
+  // Validate special letters
+  var specialCaseLetters = /[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]/g;
+  if(myInput.value.match(specialCaseLetters)) {  
+    specialLetter.classList.remove("invalid");
+    specialLetter.classList.add("valid");
+  } else {
+    specialLetter.classList.remove("valid");
+    specialLetter.classList.add("invalid");
+  }
+  
+  // Validate capital letters
+  var upperCaseLetters = /[A-Z]/g;
+  if(myInput.value.match(upperCaseLetters)) {  
+    capital.classList.remove("invalid");
+    capital.classList.add("valid");
+  } else {
+    capital.classList.remove("valid");
+    capital.classList.add("invalid");
+  }
+
+  // Validate numbers
+  var numbers = /[0-9]/g;
+  if(myInput.value.match(numbers)) {  
+    number.classList.remove("invalid");
+    number.classList.add("valid");
+  } else {
+    number.classList.remove("valid");
+    number.classList.add("invalid");
+  }
+  
+  // Validate length
+  if(myInput.value.length >= 8) {
+    length.classList.remove("invalid");
+    length.classList.add("valid");
+  } else {
+    length.classList.remove("valid");
+    length.classList.add("invalid");
+  }
+}
+
+
+function validateInput(username, password, answer1, answer2) {
+	if (!username) {
+		document.getElementById("validate_status").innerHTML = "Username is empty";
+		return false;
+	}
+	if (!answer1) {
+		document.getElementById("validate_status").innerHTML = "Answer 1 is empty";
+		return false;
+	}
+	if (!answer2) {
+		document.getElementById("validate_status").innerHTML = "Answer 2 is empty";
+		return false;
+	}
+
+	const pattern = /^(?=.*[0-9])(?=.*[A-Z])(?=.*[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~])[a-zA-Z0-9`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]{8,}$/;
+	if (!pattern.test(password)) {
+		document.getElementById("validate_status").innerHTML = 'password is invalid';
+		setDOMStyle("message", "block");
+		return false;
+	}
+
+	return true;
+	
+}
 function registerFinal07(){
   console.log("registerFinal07----------------=");
+
+  var username           = document.getElementById("username").value;
+  var pass               = document.getElementById("pass1").value;
+  var an1 = document.getElementById("Q1Answer").value;  // *****  exclude the first question selected
+  var an2 = document.getElementById("Q2Answer").value;  // *****  exclude the first question selected
+	const validate_status =	validateInput(username, pass, an1, an2);
+	console.log("validate_status==", validate_status);
+	if (!validate_status) return;
+
+
+
+
   var kfn                = "ZecureIT.uky";
-//   var emailRaw           = ppp.getAKTLocal("email03");
+//   var emailRaw           = ppp.getAKTLocal("email");
 var emailRaw = document.getElementById("email03").value;
   console.log("emailRaw=", emailRaw)
   var phone              = ppp.getAKTLocal("phone");
   console.log("phone=",phone)
   var email              = emailRaw.toLowerCase();
-  var username           = document.getElementById("username").value;
-  var pass               = document.getElementById("pass1").value;
   var cm                 = AKTCM;
 console.log("cm==", cm)
   var k5                 = cm.makeK5(username, pass);
@@ -267,8 +360,7 @@ console.log("cm==", cm)
   var tmp      = Xqn1.split("=");
   var qn1      = tmp[0];
   var Q1 	= tmp[1].trim();
-  
-  var an1 = document.getElementById("Q1Answer").value;  // *****  exclude the first question selected
+
   
 //	  var qn2 = document.getElementById("Q2").value;  // *****  exclude the first question selected
   var Xqn2 = document.getElementById("Q2").value;  // *****  exclude the first question selected
@@ -279,7 +371,7 @@ console.log("cm==", cm)
   var tmp      = Xqn2.split("=");
   var qn2      = tmp[0];
   var Q2 	= tmp[1].trim();
-  var an2 = document.getElementById("Q2Answer").value;  // *****  exclude the first question selected
+ 
   
   var sec = 1;
   console.log("241 qn1=" + qn1 + " Q1=" + Q1);
@@ -1004,7 +1096,7 @@ for(var i = 1; i<actions.length; i++){
 		break;
 	case "VERIFYCODE":
 		ppp.setAKTLocal("kppp", act[1], 8);
-		console.log("919 AUTH verify code =" + act[1]);
+		console.log("919 AUTH verify code ========================" + act[1]);
 		document.getElementById("verifyCodeVal").value =  act[1];
 		break;
 	case "AKTAPIID":
@@ -1029,7 +1121,7 @@ document.getElementById("verifyCode").focus();
 
 function processQuestions() {
 	const codeVal = document.getElementById("verifyCodeVal").value;
-	if (document.getElementById("verifyCode").value === codeVal) {
+	if (document.getElementById("verifyCode").value.toLowerCase() === codeVal.toLowerCase()) {
 		const decrypted = document.getElementById("decrypted").value;
 		getQuestions(1, decrypted);
 		setDOMStyle("verifyCodeSection", 'none');
@@ -1060,33 +1152,34 @@ function createQueston2() {
 }
 
 function processAKTSFMReg02(actions){
-//-->|AKTRequestID=AKTSFMReg02|UID=Q|AKTAPIID=ii
-var decrypted = null;
-console.log("187 length=" + actions.length);
-for(var i = 1; i<actions.length; i++){
-	act = actions[i].split("=");
-//		console.log("190 act=" + act[0]);
-	switch(act[0]){
-	case "UID":
-		var UID = act[1];
-		closeSocket();		// *****  we are done with registration
-		break;
-	case "AKTAPIID":
-		var from = act[1];
-		console.log("923 AUTH AKTAPIID =" + act[1]);
-		break;
-	default:
-		console.log("201 should not be here");
-		break;
+	//-->|AKTRequestID=AKTSFMReg02|UID=Q|AKTAPIID=ii
+	var decrypted = null;
+	console.log("187 length=" + actions.length);
+	for(var i = 1; i<actions.length; i++){
+		act = actions[i].split("=");
+	//		console.log("190 act=" + act[0]);
+		switch(act[0]){
+		case "UID":
+			var UID = act[1];
+			closeSocket();		// *****  we are done with registration
+			break;
+		case "AKTAPIID":
+			var from = act[1];
+			console.log("923 AUTH AKTAPIID =" + act[1]);
+			break;
+		default:
+			console.log("201 should not be here");
+			break;
+		}
 	}
-}
-  console.log("1095 UID=" + UID );
-// document.getElementById("status").value = "user " + UID ;
-	document.getElementById("result_status").innerHTML = "Registered User: user " + UID ;
-//    document.getElementById("decrypted").value  = decrypted;
-//    document.getElementById("qact").value  = "0";
-//    getQuestions(1, decrypted );
-	location.href = "https://www.uiscan.com/SOSLogin.html";
+	console.log("1095 UID=" + UID );
+	// document.getElementById("status").value = "user " + UID ;
+		document.getElementById("result_status").innerHTML = "Registered User: user " + UID ;
+	//    document.getElementById("decrypted").value  = decrypted;
+	//    document.getElementById("qact").value  = "0";
+	//    getQuestions(1, decrypted );
+	
+		// location.href = "https://www.uiscan.com/SOSLogin.html";
 }
 
 
@@ -1450,7 +1543,7 @@ else   // *****  we do this to show the second security questions
 		  txt[i] = document.getElementById("Q1a" + (i + 1)).text;
 		  val[i] = document.getElementById("Q1a" + (i + 1)).value;
   }
-	   var sel = document.getElementById("Q1").value;  // *****  exclude the first question selected
+	//    var sel = document.getElementById("Q1").value;  // *****  exclude the first question selected
 //           document.getElementById("Q2Q").style.display='table-row';
 //           document.getElementById("Q2A").style.display='table-row';
 		setDOMStyle("Q2Q", 'flex');
@@ -1459,11 +1552,10 @@ else   // *****  we do this to show the second security questions
 	   document.getElementById("customQ2").value = "0=Create my own question 2";
 	   for (i = 0; i < 7; i++)
 	   {
-			if (sel != val[i]) {
 			   document.getElementById("Q2a" + (i + 1)).text  = txt[i];
 			   document.getElementById("Q2a" + (i + 1)).value = val[i];
 	   }
-   }
+   
 }
 }
 

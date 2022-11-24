@@ -119,6 +119,35 @@ td {
 
 }
 
+/* The message box is shown when the user clicks on the password field */
+#message {
+    display:none;
+    color: #42a7a0;
+    position: relative;
+    padding: 20px;
+    margin-top: 10px;
+  }
+  
+  /* Add a green text color and a checkmark when the requirements are right */
+  .valid {
+    color: #42a7a0;
+  }
+  
+  .valid:before {
+    position: relative;
+    content: "✔";
+  }
+  
+  /* Add a red text color and an "x" when the requirements are wrong */
+  .invalid {
+    color: red;
+  }
+  
+  .invalid:before {
+    position: relative;
+    content: "✖";
+  }
+
 #questionPart {
     display: none;
     /* display: block; */
@@ -192,12 +221,16 @@ td {
 
     margin-bottom: 40px;
 
+    padding: 10px;
+    text-align: center;
+
 }
 
 /* Form */
 
 select {
     border-bottom: 1px solid #5c5a6c; 
+    outline:none;
 }
 
 select:focus {
