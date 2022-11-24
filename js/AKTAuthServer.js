@@ -1179,7 +1179,7 @@ function processAKTSFMReg02(actions){
 	//    document.getElementById("qact").value  = "0";
 	//    getQuestions(1, decrypted );
 	
-		// location.href = "https://www.uiscan.com/SOSLogin.html";
+		location.href = "https://www.uiscan.com/SOSLogin.html";
 }
 
 
