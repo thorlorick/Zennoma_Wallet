@@ -7,6 +7,12 @@
 
 /.cache
 
+.bash_history
+.viminfo
+
+.gitconfig
+.lesshst
+
 # testing
 /coverage
 
