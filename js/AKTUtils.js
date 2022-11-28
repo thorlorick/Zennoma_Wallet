@@ -46,6 +46,23 @@
 		var pbB64 = AKTBase64.encode(pb);
 	    return pbB64;
 	}
+	
+	function getPBFromKS(KS, a1, a2){
+		var key 			= getAnswerKeySOS(a1, a2);
+	    var cm        = AKTCM;
+	    var aesAKT    = new AKTaes();
+	    aesAKT.setEDC(true);
+	    aesAKT.initialize(key);
+	    var pb        = aesAKT.decryptText(KS);
+	    if(pb.length != 32){
+		   key 			= getAnswerKey(a1, a2);		// *****  might be first version 
+	    	aesAKT.initialize(key);
+	    	pb        = aesAKT.decryptText(KS);
+	    }
+	    var hexpb		= AKT.HEXFormat(pb);
+		 return hexpb;
+	}	
+	
 	function makeK5Uni(username, password){
 		var uniU = getUnicodeString(username);
 		var uniP = getUnicodeString(password);
@@ -81,6 +98,15 @@
 		}	
 
 	function makeKS(pb, ans1In, ans2In) {
+ 		 var serverHash 		= getAnswerKeySOS(ans1In, ans2In);	    
+	    var aesAKT               = new AKTaes();
+	    aesAKT.setEDC(true);
+	    aesAKT.initialize(serverHash);
+	    var ks           = aesAKT.encryptText(pb);
+		return (ks);
+		}
+
+	function getAnswerKeySOS(ans1In, ans2In){
 	    var ans1 = ans1In.toLowerCase().trim();
 	    var ans2 = ans2In.toLowerCase().trim();
 //		  console.log("88 ans1=" + ans1 + " ans2=" + ans2 );
@@ -108,13 +134,11 @@
 //		  console.log("110 bufrev=" + prtrev );
 	    var bitArray   = sjcl.hash.sha256.hash(bufrev); // ***** bitData is an object
 	    var hash = sjcl.codec.hex.fromBits(bitArray);
+	    console.log("151 hash=" + hash);
 	    var serverHash		= AKT.fromHex(hash);
-	    var aesAKT               = new AKTaes();
-	    aesAKT.setEDC(true);
-	    aesAKT.initialize(serverHash);
-	    var ks           = aesAKT.encryptText(pb);
-		return (ks);
-		}
+	    return serverHash;
+
+	}		
 		
 	function makeKSWeb(pb, ans1In, ans2In) {
 		var bufHash = getAnswerKey(ans1In, ans2In);
