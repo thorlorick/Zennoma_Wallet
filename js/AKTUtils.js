@@ -46,6 +46,23 @@
 		var pbB64 = AKTBase64.encode(pb);
 	    return pbB64;
 	}
+	
+	function getPBFromKS(KS, a1, a2){
+		var key 			= getAnswerKeySOS(a1, a2);
+	    var cm        = AKTCM;
+	    var aesAKT    = new AKTaes();
+	    aesAKT.setEDC(true);
+	    aesAKT.initialize(key);
+	    var pb        = aesAKT.decryptText(KS);
+	    if(pb.length != 32){
+		   key 			= getAnswerKey(a1, a2);		// *****  might be first version 
+	    	aesAKT.initialize(key);
+	    	pb        = aesAKT.decryptText(KS);
+	    }
+	    var hexpb		= AKT.HEXFormat(pb);
+		 return hexpb;
+	}	
+	
 	function makeK5Uni(username, password){
 		var uniU = getUnicodeString(username);
 		var uniP = getUnicodeString(password);
@@ -81,6 +98,15 @@
 		}	
 
 	function makeKS(pb, ans1In, ans2In) {
+ 		 var serverHash 		= getAnswerKeySOS(ans1In, ans2In);	    
+	    var aesAKT               = new AKTaes();
+	    aesAKT.setEDC(true);
+	    aesAKT.initialize(serverHash);
+	    var ks           = aesAKT.encryptText(pb);
+		return (ks);
+		}
+
+	function getAnswerKeySOS(ans1In, ans2In){
 	    var ans1 = ans1In.toLowerCase().trim();
 	    var ans2 = ans2In.toLowerCase().trim();
 //		  console.log("88 ans1=" + ans1 + " ans2=" + ans2 );
@@ -108,26 +134,12 @@
 //		  console.log("110 bufrev=" + prtrev );
 	    var bitArray   = sjcl.hash.sha256.hash(bufrev); // ***** bitData is an object
 	    var hash = sjcl.codec.hex.fromBits(bitArray);
-//		  console.log("113 hash=" + hash );
-//	    var key  = AKTSha256.fromHex(hash);
-//	    var key  = AKTSha256.fromHex(bufrev);
-//	    var keyprt = AKT.HEXFormat(key);
-//		  console.log("746 key=" + keyprt );
-
-//		    sha256     = AKTSha256;
-//		    var serverHex   	= sha256.hasher(bufrev);
-//			  console.log("750 serverHex=" + serverHex );
+	    console.log("151 hash=" + hash);
 	    var serverHash		= AKT.fromHex(hash);
-	    var aesAKT               = new AKTaes();
-	    aesAKT.setEDC(true);
-//	    aesAKT.initialize(key);
-//	    aesAKT.initialize(hash);
-	    aesAKT.initialize(serverHash);
-	    var ks           = aesAKT.encryptText(pb);
-//		  console.log("1279 ks=" + ks );
-		return (ks);
-		}
-	
+	    return serverHash;
+
+	}		
+		
 	function makeKSWeb(pb, ans1In, ans2In) {
 		var bufHash = getAnswerKey(ans1In, ans2In);
 	    var aesAKT               = new AKTaes();
@@ -137,7 +149,15 @@
 	    console.log("155 ks=" + ks);
 		return (ks);
 	}
-	
+
+   function getStringFromBytes(bytes){
+// *****  could just use bytes.join('');   
+   	var str = "";
+   	for( i=0; i<bytes.length; i++)
+   		str += String.fromCharCode(bytes.charCodeAt(i));
+   	return str;
+   }	
+   
 	function decryptKSWeb(ks, ans1In, ans2In) {
 		var bufHash = getAnswerKey(ans1In, ans2In);
 	    var aesAKT               = new AKTaes();
@@ -153,21 +173,36 @@
 	    var ans2 = ans2In.toLowerCase().trim();
 //		  console.log("88 ans1=" + ans1 + " ans2=" + ans2 );
 		var buffer = "";
-	    var buf = [];
+	    var buf = [20];
 		for (i = 0; i < 20; i++){
 			if(i < ans1.length)
-	  		   buf[i] = ans1.charCodeAt(i);
+	  		   buf[i] = String.fromCharCode(ans1.charCodeAt(i));
 			else
-		  	   buf[i] += 0xca;
+		  	   buf[i] = String.fromCharCode(0xa0);
 		}
 		var l = ans2.length; var m = 0;
+		if(l >20) l = 20;
 		for (i = 0; i < l; i++){
-			buf[20 -i -1] = ans2.charCodeAt(i);
+			buf[20-i-1] = String.fromCharCode(ans2.charCodeAt(i));
 		}
-		console.log("147 buf=" + buf);
-	    var bitArray   = sjcl.hash.sha256.hash(buf); // ***** bitData is an object
+		console.log("146 buf=" + buf);  // *****  buf 
+		var bufStr = buf.join('');
+		console.log("147 buf=" + bufStr);  // *****  buf is now a string
+	    var keyprt = AKT.HEXFormat(bufStr);
+		  console.log("169 key=" + keyprt );
+		  
+	    var bitArray   = sjcl.hash.sha256.hash(bufStr); // ***** bitData is an object
 	    var hash = sjcl.codec.hex.fromBits(bitArray);
+	    console.log("170 ansKey=" + hash);
 	    var bufHash		= AKT.fromHex(hash);
+/*	    
+	    var test 	= "abcdefghijklmnopqrstuvwxyz123456";
+	    var t = [];
+	    t		= stringToByteArray(test);
+	    var testArray   = sjcl.hash.sha256.hash(test); // ***** bitData is an object
+	    var testhash = sjcl.codec.hex.fromBits(testArray);
+	    console.log("180 testHash=" + testhash);
+*/	    
 	    return bufHash;
 		
 	}

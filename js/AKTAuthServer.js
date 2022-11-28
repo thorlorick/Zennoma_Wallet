@@ -37,8 +37,14 @@ function setupRegisterServer(server, socket){
 ppp.setAKTLocal("regserver", server, 8);
 ppp.setAKTLocal("regsocket", socket, 8);
 //AKTPPP01("register");
-var pbTest = "abcdefghijklmnopqrstuvwxyz123456";
-var ks = makeKSWeb(pbTest,"abcd", "wxyz");
+var pbTest 	= "abcdefghijklmnopqrstuvwxyz123456";
+var ks 		= makeKSWeb(pbTest,"aaaa", "bbbb");
+var pbWeb	= getPBFromKS(ks, "aaaa", "bbbb");
+console.log("43 pbweb=" + pbWeb);
+
+var ksSOS 	= makeKS(pbTest, "aaaa", "bbbb");
+var pb		= getPBFromKS(ksSOS, "aaaa", "bbbb");
+console.log("47 pb=" + pb);
 }
 
 function registerStart(){
@@ -335,20 +341,20 @@ console.log("cm==", cm)
 	variables[21] = "P";	
 //
 // *****  here we have a problem if we are replicating
- 
+// 
   if(document.getElementById("replicate").value == "true"){
 	  var pb = ppp.getAKTLocal("pb");
-	  console.log("pb====", pb)
+	  console.log("347 pb replicate=", pb)
   }else {
 	  var pbHex 		= mineCredentialsPB(username, pass);
 	  console.log("240 pbHex=" + pbHex);
 	  
 //		  var pbraw     = getRandomKey(32);  // *****  old method of generating pb
 //		  var hexnorm 	= AKT.HEXFormat(pbraw);
-	var pb 			= AKTSha256.fromHex(pbHex);	
-	  var bitArray  	= sjcl.hash.sha256.hash(pb); // ***** bitData is an object
-	 var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
-	  console.log("247 hashHex=" + hashHex);
+		var pb 			= AKTSha256.fromHex(pbHex);	
+		var bitArray  	= sjcl.hash.sha256.hash(pb); // ***** bitData is an object
+		var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
+	  	console.log("357 hashHex=" + hashHex);
 	  
   }
   
@@ -374,12 +380,13 @@ console.log("cm==", cm)
  
   
   var sec = 1;
-  console.log("241 qn1=" + qn1 + " Q1=" + Q1);
-  console.log("242 qn1=" + qn2 + " Q2=" + Q2);
-  console.log("pb===", pb);
-  console.log("an1====", an1);
-  console.log("an2====", an2);
-  var ks     = makeKSWeb(pb, an1, an2);  // *****  ks is text encrypted
+  console.log("383 qn1=" + qn1 + " Q1=" + Q1);
+  console.log("384 qn1=" + qn2 + " Q2=" + Q2);
+  console.log("385 pb===", pb);
+  console.log("386 an1====", an1);
+  console.log("387 an2====", an2);
+//  var ks     = makeKSWeb(pb, an1, an2);  // *****  This is early version 
+  var ks     = makeKS(pb, an1, an2);  		 // *****  ks is text encrypted
   console.log("244 ks=" + ks );
   if(document.getElementById("qact").value =="1"){
 	  updateKS(ks, qn1, an1, qn2, an2, "local");
@@ -1229,11 +1236,11 @@ for(var i = 1; i<actions.length; i++){
 	  var pb1				= AKTBase64.decode(pb1B64);
 	  var pb1Hex			=AKT.HEXFormat(pb1);
 	  var pb5k1x			= makepb5k(pb1);
-	  var uid 		= decryptText(uidEnc, pb5k1x);
-	  var Q1 			= decryptText(Q1Enc,  pb5k1x);
-	  var Q2 			= decryptText(Q2Enc,  pb5k1x);
-	  var KS 			= decryptText(KSEnc,  pb5k1x);
-	  var email		= decryptText(emailEnc,  pb5k1x);
+	  var uid 				= decryptText(uidEnc, pb5k1x);
+	  var Q1 				= decryptText(Q1Enc,  pb5k1x);
+	  var Q2 				= decryptText(Q2Enc,  pb5k1x);
+	  var KS 				= decryptText(KSEnc,  pb5k1x);
+	  var email				= decryptText(emailEnc,  pb5k1x);
 	  console.log("1095 UID=" + uid + " Q1=" + Q1 + " Q2=" + Q2);
 	document.getElementById("status").value = "user " + uid ;
 
