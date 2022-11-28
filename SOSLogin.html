@@ -5,7 +5,8 @@
 <title>Insert title here</title>
 <style>
 	body, input, select, textarea {
-		color: #474747;
+		color: #d7d7d7;
+		background-color: #201d2e;
 		font-family: 'Source Sans Pro', sans-serif;
 		font-size: 12pt;
 		font-weight: 300;
@@ -260,8 +261,8 @@ label {
   	<script src="https://www.uiscan.com/js/AKTAuthServer.js"></script>
   	<script src="https://www.uiscan.com/js/AKTUtils.js"></script>
   	<script>	
- // 		var wsUri = "wss://safemoon.akcode.com:12317";
-  		var wsUri = "wss://sostest1.akcode.com:12317";
+ 		var wsUri = "wss://safemoon.akcode.com:12317";
+  		// var wsUri = "wss://sostest1.akcode.com:12317";
   	</script>
 <body>
 <!-- 
@@ -285,15 +286,7 @@ label {
         </p>
 </div>  
   -->  
- <div>
-        <form id="frmdisplay">
-        <table "displaytable">
-<!-- 		  <tr><td>Status</td><td> <input type="textbox" width="600" id="status" name="status" value=""></td></tr>
- -->
-            <textarea id="status" style="width:400px;height:20px;"></textarea>
-        </table>
-        </form>
-</div>
+
 
 <div id="login">
      <p id="title">SOS Login</p>
@@ -304,6 +297,16 @@ label {
    	  	  <tr><td colspan="2"><input id="LoginBTN" type="button" value="Login" onclick="login();"></td></tr>
    		</table>
       </form>
+</div>
+
+<div>
+	<form id="frmdisplay">
+	<table>
+<!-- 		  <tr><td>Status</td><td> <input type="textbox" width="600" id="status" name="status" value=""></td></tr>
+-->
+		<textarea id="status" style="width:400px;height:40px;"></textarea>
+	</table>
+	</form>
 </div>
 
 

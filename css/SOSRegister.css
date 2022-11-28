@@ -287,8 +287,8 @@ input[type="email"] {
 
 input[type=button] {
     padding: 10px 15px;
-    background: #42a7a0;
-    color: #000;
+    background: #3e779d;
+    color: #fff;
     border: 0 none;
     cursor: pointer;
     -webkit-border-radius: 5px;
