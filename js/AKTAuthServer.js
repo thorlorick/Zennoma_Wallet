@@ -1242,7 +1242,7 @@ for(var i = 1; i<actions.length; i++){
 	  var KS 				= decryptText(KSEnc,  pb5k1x);
 	  var email				= decryptText(emailEnc,  pb5k1x);
 	  console.log("1095 UID=" + uid + " Q1=" + Q1 + " Q2=" + Q2);
-	document.getElementById("status").value = "user " + uid ;
+	document.getElementById("status").value = "user " + uid +" is logged in." ;
 
 }
 
@@ -1675,6 +1675,10 @@ for(i=1; i<actions.length; i++){					// ****  iterate over all key=value pairs
 			break;
 		case "oneSec":
 			getOneSecLevelError(actions);
+			break;
+
+		case "Login02":
+			document.getElementById("status").value = "Username or passowrd is invalid";
 			break;
 			
 		}
