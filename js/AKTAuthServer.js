@@ -1243,7 +1243,7 @@ for(var i = 1; i<actions.length; i++){
 	  var email				= decryptText(emailEnc,  pb5k1x);
 	  console.log("1095 UID=" + uid + " Q1=" + Q1 + " Q2=" + Q2);
 	document.getElementById("status").value = "user " + uid +" is logged in." ;
-
+	location.href = "https://safemoon.com/";
 }
 
 function processAKTAuthUser(actions){
