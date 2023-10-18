@@ -1227,23 +1227,35 @@ for(var i = 1; i<actions.length; i++){
 
 	var k5B64 		= ppp.getAKTLocal("k5");
 	var user 		= ppp.getAKTLocal("user");
-	  console.log("1047 k5B64=" + k5B64 + " user=" + user);
-	  var pb1B64			=  getPBUsingK5Uni(KAEnc, uk5B64Store); // *****  returns B64
-	  console.log("1060 pb1B64=" + pb1B64 );
-	  if(pb1B64.length != 44){
+	console.log("1047 k5B64=" + k5B64 + " user=" + user);
+	var pb1B64			=  getPBUsingK5Uni(KAEnc, uk5B64Store); // *****  returns B64
+	console.log("1060 pb1B64=" + pb1B64 );
+	if(pb1B64.length != 44){
 		  pb1B64			=  getPBUsingK5Uni(KAEnc, k5B64Store); // *****  returns B64
-	  }
-	  var pb1				= AKTBase64.decode(pb1B64);
-	  var pb1Hex			=AKT.HEXFormat(pb1);
-	  var pb5k1x			= makepb5k(pb1);
-	  var uid 				= decryptText(uidEnc, pb5k1x);
-	  var Q1 				= decryptText(Q1Enc,  pb5k1x);
-	  var Q2 				= decryptText(Q2Enc,  pb5k1x);
-	  var KS 				= decryptText(KSEnc,  pb5k1x);
-	  var email				= decryptText(emailEnc,  pb5k1x);
-	  console.log("1095 UID=" + uid + " Q1=" + Q1 + " Q2=" + Q2);
+	}
+	var pb1				= AKTBase64.decode(pb1B64);
+	var pb1Hex			= AKT.HEXFormat(pb1);
+	var pb5k1x			= makepb5k(pb1);
+	var uid 				= decryptText(uidEnc, pb5k1x);
+	var Q1 				= decryptText(Q1Enc,  pb5k1x);
+	var Q2 				= decryptText(Q2Enc,  pb5k1x);
+	var KS 				= decryptText(KSEnc,  pb5k1x);
+	var email			= decryptText(emailEnc,  pb5k1x);
+	console.log("1095 UID=" + uid + " Q1=" + Q1 + " Q2=" + Q2);
+	var pbcred			= makePBU5andPB5K(pb1);
+	console.log("1246 pbcred=" + pbcred);
+	var creds= pbcred.split(";");
+	var pbu5B64			= creds[0].split("=")[1];
+	var pb5kB64			= creds[1].split("=")[1];
+	var pbu5				= AKTBase64.decode(pbu5B64);
+	var pb5k				= AKTBase64.decode(pb5kB64);
+	console.log("1252 pbu5=" + pbu5B64 + " pb5k=" + pb5kB64);
+   var bitArray   	= sjcl.hash.sha256.hash(pbu5);
+   var svs    			= sjcl.codec.hex.fromBits(bitArray); 
+	console.log("1255 svs=" + svs);
+	  
 	document.getElementById("status").value = "user " + uid +" is logged in." ;
-	 location.href = "https://safemoon.com/";
+	 //location.href = "https://safemoon.com/";
 	//location.href = "https://www.uiscan.com/welcome.html";
 }
 
