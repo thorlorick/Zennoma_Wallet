@@ -555,38 +555,24 @@ sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 
 function deleteUser(){  // *****  Permanently delete user from db
 	var email = document.getElementById("email").value;
-	var pass = document.getElementById("password").value;
 	var cm          = AKTCM;
-	var k5          = cm.makeK5(user, pass);
-	var u5          = cm.makeU5(user);
-	var pbu5B64     = document.getElementById("PBU5").value;
-	var pbk5B64     = document.getElementById("PB5K").value;
-	console.log("400 PBU5B64=" + pbu5B64 + " \n   PBk5b64=" + pbk5B64);
-	ppp.setAKTLocal("user", user, 8);
-	ppp.setAKTLocal("pass", pass, 8);
-	ppp.setAKTLocal("u5", u5B64, 8);
-	ppp.setAKTLocal("k5", k5B64, 8);
-	ppp.setAKTLocal("k5unib64", k5uniB64, 8);
-	uk5B64Store 	= k5uniB64;
-	k5B64Store 		= k5B64;
-	uStore			= user;
-	pStore			= pass;
-	console.log("407 k5uniB64=" + k5uniB64);
+	var pbu5B64     = ppp.getAKTLocal("PBU5");
+	var pb5kB64     = ppp.getAKTLocal("PB5K");
+	var pb5k 		= AKTBase64.decode(pb5kb64);
+	console.log("561 PBU5B64=" + pbu5B64 + " PBk5b64=" + pb5kB64);
 	var variables 	= [], values = [];
 	variables[0]	= "AKTRequestID";
 	variables[1] 	= "PBU5";
-	variables[2] 	= "EMAIL";
+	variables[2] 	= "EMAIL";  // *****  this will be encrypted with the pb5k
 	variables[3] 	= "AKTAPIID";
 	values[0]    	= "CHECKEMAIL";
 	values[1]		= u5B64;
 	values[2]		= encryptText(email, pb5k);
 	values[3]		= "DeleteU"
-	if(!ppp.ifExistsAKTLocal("KA")) 
-		values[2]		= "GetKA"		// ***** need to put KA in cookie if not there
-	var server 	= ppp.getAKTLocal("server");
-	var port	= ppp.getAKTLocal("socket");
+	var server 		= ppp.getAKTLocal("server");
+	var port		= ppp.getAKTLocal("socket");
 	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
-	//-->|AKTRequestID=AKTAUTHUSER|PSK=psk|EMAIL=email|CONTACTSHASH=hashB64|SVSQUOTABYTES=x|SVSQUOTABYTESUSED=y|
+	//-->|AKTRequestID=DELETE|SESSION=session|KPPP=kppp|AKTAPIID=DeleteU|
 		
 	}
 	function GetKC(){
@@ -1289,7 +1275,8 @@ for(var i = 1; i<actions.length; i++){
    var bitArray   	= sjcl.hash.sha256.hash(pbu5);
    var svs    			= sjcl.codec.hex.fromBits(bitArray); 
 	console.log("1255 svs=" + svs);
-	  
+	ppp.setAKTLocal("PBU5", pbu5B64);
+	ppp.setAKTLocal("PB5K", pb5kB64); 
 	document.getElementById("status").value = "user " + uid +" is logged in." ;
 	 //location.href = "https://safemoon.com/";
 	//location.href = "https://www.uiscan.com/welcome.html";
