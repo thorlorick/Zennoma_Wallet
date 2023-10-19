@@ -1013,7 +1013,7 @@ function setupLoginServer(server, port) {
 		
 }
 
-function login(){
+function PHClogin(){
 	var user 		= document.getElementById('username').value;
 	var pass 		= document.getElementById('password').value;
 	var cm                 = AKTCM;
@@ -1042,6 +1042,38 @@ function login(){
 
 	//-->|AKTRequestID=GR8PPP02|PONG=pongTo|AKTAPIID=apiaktid|	
 }
+
+function AKTlogin(){
+	var user 		= document.getElementById('username').value;
+	var pass 		= document.getElementById('password').value;
+	var cm                 = AKTCM;
+	console.log("798 user=" + user + "| pass=" + pass + "|");
+	var k5                 = cm.makeK5(user, pass);
+	var u5                 = cm.makeU5(user);
+	var u5B64              = AKTBase64.encode(u5);
+	var k5B64              = AKTBase64.encode(k5); 
+	console.log("959 u5=" + u5B64 + " K5=" + k5B64);
+	
+	var variables 	= [], values = [];
+	variables[0] 	= "AKTRequestID";
+	variables[1] 	= "U5";
+	variables[2] 	= "AKTAPIID";
+	values[0] 		= "AKTAUTHUSER"
+   var pingTo    	= ppp.pingData();
+	values[1] 		= u5B64;
+	values[2] 		= "login02";
+	var server;
+	var port;
+	server 		= ppp.getAKTLocal("server");
+	port		= ppp.getAKTLocal("socket");
+	console.log("936 server=" + server + " port=" + port);
+	sendToPHCWebSocket(variables, values, server, port);
+	document.getElementById('regstatus').value 			= "Logging into AKT Auth server";
+
+	//-->|AKTRequestID=GR8PPP02|PONG=pongTo|AKTAPIID=apiaktid|	
+}
+
+
 /*
 //		
 //*****  process ALL incoming messages here

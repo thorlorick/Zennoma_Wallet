@@ -553,7 +553,43 @@ sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 	
 }
 
-function GetKC(){
+function deleteUser(){  // *****  Permanently delete user from db
+	var email = document.getElementById("email").value;
+	var pass = document.getElementById("password").value;
+	var cm          = AKTCM;
+	var k5          = cm.makeK5(user, pass);
+	var u5          = cm.makeU5(user);
+	var pbu5B64     = document.getElementById("PBU5").value;
+	var pbk5B64     = document.getElementById("PB5K").value;
+	console.log("400 PBU5B64=" + pbu5B64 + " \n   PBk5b64=" + pbk5B64);
+	ppp.setAKTLocal("user", user, 8);
+	ppp.setAKTLocal("pass", pass, 8);
+	ppp.setAKTLocal("u5", u5B64, 8);
+	ppp.setAKTLocal("k5", k5B64, 8);
+	ppp.setAKTLocal("k5unib64", k5uniB64, 8);
+	uk5B64Store 	= k5uniB64;
+	k5B64Store 		= k5B64;
+	uStore			= user;
+	pStore			= pass;
+	console.log("407 k5uniB64=" + k5uniB64);
+	var variables 	= [], values = [];
+	variables[0]	= "AKTRequestID";
+	variables[1] 	= "PBU5";
+	variables[2] 	= "EMAIL";
+	variables[3] 	= "AKTAPIID";
+	values[0]    	= "CHECKEMAIL";
+	values[1]		= u5B64;
+	values[2]		= encryptText(email, pb5k);
+	values[3]		= "DeleteU"
+	if(!ppp.ifExistsAKTLocal("KA")) 
+		values[2]		= "GetKA"		// ***** need to put KA in cookie if not there
+	var server 	= ppp.getAKTLocal("server");
+	var port	= ppp.getAKTLocal("socket");
+	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+	//-->|AKTRequestID=AKTAUTHUSER|PSK=psk|EMAIL=email|CONTACTSHASH=hashB64|SVSQUOTABYTES=x|SVSQUOTABYTESUSED=y|
+		
+	}
+	function GetKC(){
 var u5			= ppp.getAKTLocal("u5");
 var U5B64 		= AKTBase64.encode(u5);
 var K5B64 		= AKTBase64.encode(ppp.getAKTLocal("k5"));
@@ -734,7 +770,7 @@ var port	= ppp.getAKTLocal("socket");
 sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 }
 
-function deleteUser(uid){
+function coDeleteUser(uid){
 //	var email 	= document.getElementById("uemail").value;
 //	var uid		= document.getElementById("uid").value;
 var pbu5	= ppp.getAKTLocal("pbu5");
