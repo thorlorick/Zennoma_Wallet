@@ -2,7 +2,12 @@
     var serPubKey  = "04e0e0ca37d6bf7d18309501b44805027707d25dd11d4f408b9319f40a11d516711b4a6a51b67a2a3691224343fb364c76ce37255dcbef1eeed8771778fd5a95c5";
 	var localPrivateKey = "";
 	var toSend 			= "";
-	
+	var ppp = CryptoKey;
+	ppp.initialize
+	window.onload = function(){
+		var thisVariable = "Hello World!!!";
+		console.log("8 SOS " + thisVariable);
+	}
 function iceBerg(privHex, pubHex){  // *****  input as hex, public key will be 04xxx...yyyy
 	console.log("42 privHex=" + privHex + "<br>");
 	var priv = AKT.fromHex(privHex);

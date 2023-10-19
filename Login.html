@@ -38,7 +38,7 @@ label {
 #initial {
  display: none;
  position: absolute;
- top: 400px;
+ top: 650px;
  left: 100px;
  z-index: 2;
 }/* Form */
@@ -46,7 +46,7 @@ label {
 #login {
  display: table-row;
  position: absolute;
- top: 150px;
+ top: 100px;
  left: 100px;
  z-index: 2;
 }
@@ -62,10 +62,19 @@ label {
 #utilities {
  display: table-row;
  position: absolute;
- top: 350px;
+ top: 300px;
  left: 100px;
  z-index: 2;
 }
+
+#delete {
+ display: table-row;
+ position: absolute;
+ top: 450px;
+ left: 100px;
+ z-index: 2;
+}
+
 #display {
  display: table-row;
  position: absolute;
@@ -313,13 +322,23 @@ label {
 </div>
 
 <div id="utilities">
-     <p id="title">Delete User -- Permanent</p>
+     <p id="title">Delete User -- First Step</p>
        <form id="frmlogin"   >
      	<table id="logintable">
  		  <tr><td>Email</td><td> <input type="text" id="email" name="email" value="a@b.com"></td></tr> 
 		  <tr><td colspan="2"><input id="testBTN" type="button" value="Delete" onclick="deleteUser();"></td></tr>
    		</table>
       </form>
+</div>
+
+<div id="delete">
+	<p id="title">Delete User -- Final Step Permanent</p>
+	  <form id="frmlogin"   >
+		<table id="logintable">
+		  <tr><td>Email</td><td> <input type="text" id="email" name="email" value="a@b.com"></td></tr> 
+		 <tr><td colspan="2"><input id="deleteBTN" type="button" value="Delete Final" onclick="deleteUserFinal();"></td></tr>
+		  </table>
+	 </form>
 </div>
 
 <div id="variables">
@@ -330,6 +349,15 @@ label {
 		   <input type="hidden" id = "PB5K" 	name="PB5K"   value="">
 		   <input type="hidden" id = "AKTAPIID" name="AKTAPIID"   value="">
 		   <input type="hidden" id = "KPPP" 	name="KPPP" value="">         
+		   <input type="hidden" id = "SESSION" 	name="SESSION" value="">         
+		   <input type="hidden" id = "U5" 		name="U5" value="">         
+		   <input type="hidden" id = "K5" 		name="K5" value="">         
+		   <input type="hidden" id = "PB" 		name="K5" value="">         
+		   <input type="hidden" id = "user" 	name="user" value="">         
+		   <input type="hidden" id = "pass" 	name="pass" value="">         
+		   <input type="hidden" id = "K5Uni" 	name="server" value="">         
+		   <input type="hidden" id = "server" 	name="server" value="127.0.0.1">         
+		   <input type="hidden" id = "port" 	name="port" value="12312">         
     </table>
   
 </div>

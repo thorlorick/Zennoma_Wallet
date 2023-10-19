@@ -38,8 +38,9 @@ var AKTProxy = function(wsUri) {
 						var msg = iceBergDecryptText(iceKey, message);
 		    			console.log("34 message=" + msg);
 		    			processRequestID(msg);
-//		    			this.close();
+		    			//this.close();
 		    		}
+					this.close();
 		        };
 		        websocket.onerror = function(e) {
 		        	console.log("33 websocket error" + e);
@@ -144,23 +145,22 @@ function makeForWebSocket(vars, vals, server, port){
 }
 
 function sendOnOpen(){
-	console.log("8887 sendopen");
-	if(proxy == null)
+	console.log("147 AKTSafe sendopen");
+//	if(proxy == null)
 		proxy.login();	
 	var j = 0;
 	setTimeout(function(){
 		if(proxy.websocket.readyState == 1){
 //			var toSend = ppp.getAKTLocal("tosend");
-			console.log("99 sending=" + toSend);
+			console.log("154 sending=" + toSend);
 			proxy.sendMessage(toSend);
-//			ppp.deleteAKTLocal("tosend");
-//			console.log("103 j=" + j);
+			console.log("156 j=" + j);
 			j = 10;
 		} else if(j < 10) {
 			sendOnOpen();
 			j += 1;
 		} else {
-			console.log("105 should not be here");
+			console.log("162 should not be here");
 		}
 	}, 100);
 

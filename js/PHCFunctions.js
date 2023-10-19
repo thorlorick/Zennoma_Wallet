@@ -921,30 +921,30 @@ function PHCRegisterFinal(){
 	var ks     = makeKS(pb, an1, an2);  // *****  ks is text encrypted
 	console.log("1035 ks=" + ks );
 	var pbrev 	= reverse(pb);
-	var pbB64     = AKTBase64.encode(pb); 
-	var hexu5 	= AKT.HEXFormat(u5);
-	var hexk5 	= AKT.HEXFormat(k5);
+	var pbB64     	= AKTBase64.encode(pb); 
+	var hexu5 		= AKT.HEXFormat(u5);
+	var hexk5 		= AKT.HEXFormat(k5);
 	var hexnorm 	= AKT.HEXFormat(pb);
-	var hexrev 	= AKT.HEXFormat(pbrev);
+	var hexrev 		= AKT.HEXFormat(pbrev);
 	  sha256     	= AKTSha256;
 	  var pbu5   	= AKTSha1.GetHash(pb);		// *****  pbu5 is sha1 to be consistent with u5
 	  var pbu5B64 	= AKTBase64.encode(pbu5);
-	  var revWord = "";
-	  revWord += pbrev;
-	  var bitArray   = sjcl.hash.sha256.hash(revWord);
-	  var pb5kHex    = sjcl.codec.hex.fromBits(bitArray); 
-	  var pb5k		 = AKTSha256.fromHex(pb5kHex);
-	  var pb5kB64 = AKTBase64.encode(pb5k);
+	  var revWord 	= "";
+	  revWord 		+= pbrev;
+	  var bitArray  = sjcl.hash.sha256.hash(revWord);
+	  var pb5kHex   = sjcl.codec.hex.fromBits(bitArray); 
+	  var pb5k		= AKTSha256.fromHex(pb5kHex);
+	  var pb5kB64 	= AKTBase64.encode(pb5k);
 	  var hexpb5k 	= AKT.HEXFormat(pb5k);
-	  var ka     = makeKA(pb, username, pass);
+	  var ka     	= makeKA(pb, username, pass);
 	  var upkeyword = "";
-	  var error = false;
-	  var upkey  = getRandomKey(32);
-	  upkeyword += upkey;
-	  var bitArray   = sjcl.hash.sha256.hash(upkeyword); // ***** bitData is an object
-	  var hashHex = sjcl.codec.hex.fromBits(bitArray);
+	  var error 	= false;
+	  var upkey  	= getRandomKey(32);
+	  upkeyword 	+= upkey;
+	  var bitArray  = sjcl.hash.sha256.hash(upkeyword); // ***** bitData is an object
+	  var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
 	  var upkeyhash = AKTSha256.fromHex(hashHex);
-	  var psk    = getRandomKey(32);
+	  var psk    	= getRandomKey(32);
 	  ppp.setAKTLocal("username",username, 8); 
 	  ppp.setAKTLocal("email",email, 8); 
 	  ppp.setAKTLocal("password",pass, 8);

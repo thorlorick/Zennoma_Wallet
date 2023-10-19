@@ -525,13 +525,18 @@ var k5          = cm.makeK5(user, pass);
 var u5          = cm.makeU5(user);
 var u5B64       = AKTBase64.encode(u5);
 var k5B64       = AKTBase64.encode(k5); 
-console.log("400 U5B64=" + u5B64 + " \n   k5b64=" + k5B64);
+console.log("528 U5B64=" + u5B64 + " \n   k5b64=" + k5B64);
 var k5uniB64	= makeK5Uni(user, pass);		// *****  returned B64
-ppp.setAKTLocal("user", user, 8);
-ppp.setAKTLocal("pass", pass, 8);
-ppp.setAKTLocal("u5", u5B64, 8);
-ppp.setAKTLocal("k5", k5B64, 8);
-ppp.setAKTLocal("k5unib64", k5uniB64, 8);
+//ppp.setAKTLocal("user", user, 8);
+//ppp.setAKTLocal("pass", pass, 8);
+//ppp.setAKTLocal("u5", u5B64, 8);
+//ppp.setAKTLocal("k5", k5B64, 8);
+//ppp.setAKTLocal("k5unib64", k5uniB64, 8);
+document.getElementById("user").value = user;
+document.getElementById("pass").value = pass;
+document.getElementById("U5").value = u5B64;
+document.getElementById("K5").value = k5B64;
+document.getElementById("K5Uni").value = k5uniB64;
 uk5B64Store 	= k5uniB64;
 k5B64Store 		= k5B64;
 uStore			= user;
@@ -544,21 +549,29 @@ variables[2] 	= "AKTAPIID";
 values[0]    	= "AKTSFMUSER";
 values[1]		= u5B64;
 values[2]		= "Login02"
-if(!ppp.ifExistsAKTLocal("KA")) 
-	values[2]		= "GetKA"		// ***** need to put KA in cookie if not there
-var server 	= ppp.getAKTLocal("server");
-var port	= ppp.getAKTLocal("socket");
+//if(!ppp.ifExistsAKTLocal("KA")) 
+//	values[2]		= "GetKA"		// ***** need to put KA in cookie if not there
+//var server 	= ppp.getAKTLocal("server");
+//var port		= ppp.getAKTLocal("socket");
+var server 		= document.getElementById("server").value;
+var port 		= document.getElementById("port").value;
+document.getElementById("U5").value = u5B64;
+document.getElementById("K5").value = k5B64;
+document.getElementById("user").value = user;
+document.getElementById("pass").value = pass;
 sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 //-->|AKTRequestID=AKTAUTHUSER|PSK=psk|EMAIL=email|CONTACTSHASH=hashB64|SVSQUOTABYTES=x|SVSQUOTABYTESUSED=y|
 	
 }
 
-function deleteUser(){  // *****  Permanently delete user from db
+function deleteUser(){  // *****  First step to permanently delete user from db
 	var email = document.getElementById("email").value;
 	var cm          = AKTCM;
-	var pbu5B64     = ppp.getAKTLocal("PBU5");
-	var pb5kB64     = ppp.getAKTLocal("PB5K");
-	var pb5k 		= AKTBase64.decode(pb5kb64);
+	//var pbu5B64     = ppp.getAKTLocal("PBU5");
+	//var pb5kB64     = ppp.getAKTLocal("PB5K");
+	var pbu5B64     = document.getElementById("PBU5").value;
+	var pb5kB64     = document.getElementById("PB5K").value;
+	var pb5k 		= AKTBase64.decode(pb5kB64);
 	console.log("561 PBU5B64=" + pbu5B64 + " PBk5b64=" + pb5kB64);
 	var variables 	= [], values = [];
 	variables[0]	= "AKTRequestID";
@@ -566,119 +579,148 @@ function deleteUser(){  // *****  Permanently delete user from db
 	variables[2] 	= "EMAIL";  // *****  this will be encrypted with the pb5k
 	variables[3] 	= "AKTAPIID";
 	values[0]    	= "CHECKEMAIL";
-	values[1]		= u5B64;
+	values[1]		= pbu5B64;
 	values[2]		= encryptText(email, pb5k);
 	values[3]		= "DeleteU"
-	var server 		= ppp.getAKTLocal("server");
-	var port		= ppp.getAKTLocal("socket");
+	//var server 		= ppp.getAKTLocal("server");
+	//var port		= ppp.getAKTLocal("socket");
+	var server     	= document.getElementById("server").value;
+	var port     	= document.getElementById("port").value;
 	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 	//-->|AKTRequestID=DELETE|SESSION=session|KPPP=kppp|AKTAPIID=DeleteU|
 		
 	}
-	function GetKC(){
-var u5			= ppp.getAKTLocal("u5");
-var U5B64 		= AKTBase64.encode(u5);
-var K5B64 		= AKTBase64.encode(ppp.getAKTLocal("k5"));
-var emailRaw 	= ppp.getAKTLocal("email");
-var pong       	= ppp.getAKTLocal("pong");   // ***** expects B64      
-var pingTo     	= ppp.secondPing(pong);  // *****  compute the final ping
-var email      	= emailRaw.toLowerCase();
-var pppU5     	= ppp.pingUserData(u5);
-var pppeMail   	= ppp.pingUserData(email);
-var pppFN      	= ppp.pingUserData("ZecureIT.uky");
-var pppCheck    = ppp.pingUserData("pppDecrypt");
-var variables 	= [], values = [];
-variables[0] 	= "AKTRequestID";
-variables[1] 	= "U5";
-variables[2] 	= "PING";
-variables[3] 	= "TODECRYPT";
-variables[4] 	= "EMAIL";
-variables[5] 	= "FN";
-variables[6] 	= "AKTAPIID";
-values[0]    	= "GETKC";
-values[1]		= pppU5;
-values[2]		= pingTo;
-values[3]		= pppCheck;
-values[4]		= pppeMail;
-values[5]		= pppFN;
-values[6]		= "GetKC";
-var server 	= ppp.getAKTLocal("server");
-var port	= ppp.getAKTLocal("socket");
-sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
-}
 
-function getemailhash(aktapiid){
-var variables 	= [], values = [];
-variables[0] 	= "AKTRequestID";
-variables[1] 	= "PBU5";
-variables[2] 	= "EMAIL";
-variables[3] 	= "AKTAPIID";
-values[0] 		= "GETEMAILHASH"
-var pingTo      = ppp.pingData();
-values[1] 		= "Just Testing";
-values[2] 		= "notvalidemail";
-values[3] 		= aktapiid;
-var server 	= ppp.getAKTLocal("server");
-var port	= ppp.getAKTLocal("socket");
-sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
-//-->|AKTRequestID=GR8PPP02|PONG=pongTo|	
-}
-
-function setupCryptoLogin(){
-var isCrypto = ppp.ifExistsAKTLocal("compositekey");
-var ishere   =document.cookie.indexOf("compositekey".trim() + "=") >=0;
-console.log("177 ishere=" + ishere);
-console.log("178 isCrypto=" + isCrypto);
-if(isCrypto){
-	setDOMStyle("demopart", 'table-row');
-	setDOMStyle("cryptoLogin", 'none');
-	setDOMStyle("actions", 'table-row');
-	setDOMStyle("user", 'table-row');
-//		document.getElementById("cryptoLogin").style.display='none';
-//		document.getElementById("demopart").style.display='table-row';
-//		document.getElementById("actions").style.display='table-row';
-//		document.getElementById("user").style.display='table-row';
+	function deleteUserFinal(){  // *****  Final step to permanently delete user from db
+		var email = document.getElementById("email").value;
+		var cm          = AKTCM;
+		var pbu5B64     = document.getElementById("PBU5").value;
+		var kppp     = document.getElementById("KPPP").value;
+		var session     = document.getElementById("SESSION").value;
+		var PBU5Enc		= encryptText(pbu5B64, session);
+		console.log("601 PBU5Enc=" + PBU5Enc );
+		var variables 	= [], values = [];
+		variables[0]	= "AKTRequestID";
+		variables[1] 	= "PBU5";
+		variables[2] 	= "KPPP";  // *****  this will be encrypted with the pb5k
+		variables[3] 	= "AKTAPIID";
+		values[0]    	= "DELETEUSER";
+		values[1]		= PBU5Enc;
+		values[2]		= kppp;
+		values[3]		= "DeleteKS"
+		//var server 		= ppp.getAKTLocal("server");
+		//var port		= ppp.getAKTLocal("socket");
+		var server     	= document.getElementById("server").value;
+		var port     	= document.getElementById("port").value;
+		sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+		//-->|AKTRequestID=DELETE|SESSION=session|KPPP=kppp|AKTAPIID=DeleteU|
+			
+		}
 	
-} else {
-	setDOMStyle("demopart", 'none');
-	setDOMStyle("cryptoLogin", 'table-row');
-	setDOMStyle("actions", 'none');
-	setDOMStyle("functions", 'none');
-//		document.getElementById("cryptoLogin").style.display='table-row';
-//		document.getElementById("functions").style.display='none';
-//		document.getElementById("actions").style.display='none';
-//		document.getElementById("user").style.display='none';
+	function GetKC(){
+		var u5			= ppp.getAKTLocal("u5");
+		var U5B64 		= AKTBase64.encode(u5);
+		var K5B64 		= AKTBase64.encode(ppp.getAKTLocal("k5"));
+		var emailRaw 	= ppp.getAKTLocal("email");
+		var pong       	= ppp.getAKTLocal("pong");   // ***** expects B64      
+		var pingTo     	= ppp.secondPing(pong);  // *****  compute the final ping
+		var email      	= emailRaw.toLowerCase();
+		var pppU5     	= ppp.pingUserData(u5);
+		var pppeMail   	= ppp.pingUserData(email);
+		var pppFN      	= ppp.pingUserData("ZecureIT.uky");
+		var pppCheck    = ppp.pingUserData("pppDecrypt");
+		var variables 	= [], values = [];
+		variables[0] 	= "AKTRequestID";
+		variables[1] 	= "U5";
+		variables[2] 	= "PING";
+		variables[3] 	= "TODECRYPT";
+		variables[4] 	= "EMAIL";
+		variables[5] 	= "FN";
+		variables[6] 	= "AKTAPIID";
+		values[0]    	= "GETKC";
+		values[1]		= pppU5;
+		values[2]		= pingTo;
+		values[3]		= pppCheck;
+		values[4]		= pppeMail;
+		values[5]		= pppFN;
+		values[6]		= "GetKC";
+		var server 	= ppp.getAKTLocal("server");
+		var port	= ppp.getAKTLocal("socket");
+		sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+		}
+
+	function getemailhash(aktapiid){
+		var variables 	= [], values = [];
+		variables[0] 	= "AKTRequestID";
+		variables[1] 	= "PBU5";
+		variables[2] 	= "EMAIL";
+		variables[3] 	= "AKTAPIID";
+		values[0] 		= "GETEMAILHASH"
+		var pingTo      = ppp.pingData();
+		values[1] 		= "Just Testing";
+		values[2] 		= "notvalidemail";
+		values[3] 		= aktapiid;
+		var server 	= ppp.getAKTLocal("server");
+		var port	= ppp.getAKTLocal("socket");
+		sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+		//-->|AKTRequestID=GR8PPP02|PONG=pongTo|	
 }
+
+	function setupCryptoLogin(){
+		var isCrypto = ppp.ifExistsAKTLocal("compositekey");
+		var ishere   =document.cookie.indexOf("compositekey".trim() + "=") >=0;
+		console.log("177 ishere=" + ishere);
+		console.log("178 isCrypto=" + isCrypto);
+		if(isCrypto){
+			setDOMStyle("demopart", 'table-row');
+			setDOMStyle("cryptoLogin", 'none');
+			setDOMStyle("actions", 'table-row');
+			setDOMStyle("user", 'table-row');
+		//		document.getElementById("cryptoLogin").style.display='none';
+		//		document.getElementById("demopart").style.display='table-row';
+		//		document.getElementById("actions").style.display='table-row';
+		//		document.getElementById("user").style.display='table-row';
+	
+	} else {
+		setDOMStyle("demopart", 'none');
+		setDOMStyle("cryptoLogin", 'table-row');
+		setDOMStyle("actions", 'none');
+		setDOMStyle("functions", 'none');
+	//		document.getElementById("cryptoLogin").style.display='table-row';
+	//		document.getElementById("functions").style.display='none';
+	//		document.getElementById("actions").style.display='none';
+	//		document.getElementById("user").style.display='none';
+	}
 }
 
 function cryptoLogin(){
-var server = document.getElementById("server").value;
-setupServerAndPort(server);
-var user = document.getElementById("cryptouser").value.trim();
-var pass = document.getElementById("cryptopass").value.trim();
-console.log("418 user=" + user + "| pass=" + pass + "|" + user.length);
-var cm          = AKTCM;
-var k5          = cm.makeK5(user, pass);
-var u5          = cm.makeU5(user);
-var k5uniB64    = makeK5Uni(user, pass);
-var u5B64       = AKTBase64.encode(u5);
-var k5B64       = AKTBase64.encode(k5); 
-console.log("433 U5B64=" + u5B64 + " \n   k5b64=" + k5B64);
-ppp.setAKTLocal("u5", u5, 8);
-ppp.setAKTLocal("k5", u5, 8);
-ppp.setAKTLocal("k5unib64", k5uniB64, 8);
-var variables 	= [], values = [];
-variables[0] 	= "AKTRequestID";
-variables[1] 	= "U5";
-variables[2] 	= "AKTAPIID";
-values[0] 		= "AKTAUTHCO"
-values[1] 		= u5B64;
-values[2] 		= "AKTAuthCo";
-var server 	= ppp.getAKTLocal("server");
-var port	= ppp.getAKTLocal("socket");
-console.log("437 server=" + server + " port=" + port);
-sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
-console.log("439 now send to escrow server");
+	var server = document.getElementById("server").value;
+	setupServerAndPort(server);
+	var user = document.getElementById("cryptouser").value.trim();
+	var pass = document.getElementById("cryptopass").value.trim();
+	console.log("418 user=" + user + "| pass=" + pass + "|" + user.length);
+	var cm          = AKTCM;
+	var k5          = cm.makeK5(user, pass);
+	var u5          = cm.makeU5(user);
+	var k5uniB64    = makeK5Uni(user, pass);
+	var u5B64       = AKTBase64.encode(u5);
+	var k5B64       = AKTBase64.encode(k5); 
+	console.log("433 U5B64=" + u5B64 + " \n   k5b64=" + k5B64);
+	ppp.setAKTLocal("u5", u5, 8);
+	ppp.setAKTLocal("k5", u5, 8);
+	ppp.setAKTLocal("k5unib64", k5uniB64, 8);
+	var variables 	= [], values = [];
+	variables[0] 	= "AKTRequestID";
+	variables[1] 	= "U5";
+	variables[2] 	= "AKTAPIID";
+	values[0] 		= "AKTAUTHCO"
+	values[1] 		= u5B64;
+	values[2] 		= "AKTAuthCo";
+	var server 	= ppp.getAKTLocal("server");
+	var port	= ppp.getAKTLocal("socket");
+	console.log("437 server=" + server + " port=" + port);
+	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+	console.log("439 now send to escrow server");
 /*	
 // *****  will become usable in QT 5.13 forward async await
 (async function() {
@@ -707,83 +749,83 @@ setTimeout(() => { sendToWebSocket(variables,values, server, port); }, 2000);
 }
 
 function getUserList(){
-var table 		= document.getElementById('userTable');
-var rowCount = table.rows.length;
-if(rowCount > 1){
-	reset();
-	setDOMStyle("main", 'none');
-	setDOMStyle("userlist", 'table-row');
-	setDOMStyle("users", 'table-row');
-	
-} else{
+	var table 		= document.getElementById('userTable');
+	var rowCount = table.rows.length;
+	if(rowCount > 1){
+		reset();
+		setDOMStyle("main", 'none');
+		setDOMStyle("userlist", 'table-row');
+		setDOMStyle("users", 'table-row');
+		
+	} else{
 //	|AKTRequestID=LISTALLUSERS|PBU5=A|COMPRESS=B|AKTAPIID=ListAllUsers|	
-	var pbu5B64		=  AKTBase64.encode(ppp.getAKTLocal("pbu5"));
-	var variables 	= [], values = [];
-	variables[0] 	= "AKTRequestID";
-	variables[1] 	= "PBU5";
-	variables[2]	= "COMPRESS";
-	variables[3] 	= "AKTAPIID";
-	values[0] 		= "LISTALLUSERS"
-	values[1] 		= pbu5B64;
-	values[2] 		= "1";
-	values[3] 		= "ListAllUsers";
-	var server 	= ppp.getAKTLocal("server");
-	var port	= ppp.getAKTLocal("socket");
-	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+		var pbu5B64		=  AKTBase64.encode(ppp.getAKTLocal("pbu5"));
+		var variables 	= [], values = [];
+		variables[0] 	= "AKTRequestID";
+		variables[1] 	= "PBU5";
+		variables[2]	= "COMPRESS";
+		variables[3] 	= "AKTAPIID";
+		values[0] 		= "LISTALLUSERS"
+		values[1] 		= pbu5B64;
+		values[2] 		= "1";
+		values[3] 		= "ListAllUsers";
+		var server 	= ppp.getAKTLocal("server");
+		var port	= ppp.getAKTLocal("socket");
+		sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 }
 //|AKTRequestID=LISTALLUSERS|SESSIONKEY=A|USERLIST=B| AKTAPIID=ListAllUsers|	
 }
 
 function checkGetKC(){  		// *****  will come here only if credentials is NOT set
-var user = document.getElementById("usertest").value;
-var pass = document.getElementById("passtest").value;
-var cm          = AKTCM;
-var k5          = cm.makeK5(user, pass);
-var u5          = cm.makeU5(user);
-var u5B64       = AKTBase64.encode(u5);
-var k5B64       = AKTBase64.encode(k5); 
-ppp.setAKTLocal("u5", u5, 8);
-ppp.setAKTLocal("k5", u5, 8);
-var variables 	= [], values = [];
-variables[0]	= "AKTRequestID";
-variables[1] 	= "U5";
-variables[2] 	= "AKTAPIID";
-values[0]    	= "AKTAUTHUSER";
-values[1]		= u5B64;
-values[2]		= "GetKA"
-var server 	= ppp.getAKTLocal("server");
-var port	= ppp.getAKTLocal("socket");
-sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+	var user = document.getElementById("usertest").value;
+	var pass = document.getElementById("passtest").value;
+	var cm          = AKTCM;
+	var k5          = cm.makeK5(user, pass);
+	var u5          = cm.makeU5(user);
+	var u5B64       = AKTBase64.encode(u5);
+	var k5B64       = AKTBase64.encode(k5); 
+	ppp.setAKTLocal("u5", u5, 8);
+	ppp.setAKTLocal("k5", u5, 8);
+	var variables 	= [], values = [];
+	variables[0]	= "AKTRequestID";
+	variables[1] 	= "U5";
+	variables[2] 	= "AKTAPIID";
+	values[0]    	= "AKTAUTHUSER";
+	values[1]		= u5B64;
+	values[2]		= "GetKA"
+	var server 	= ppp.getAKTLocal("server");
+	var port	= ppp.getAKTLocal("socket");
+	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 }
 
 function coDeleteUser(uid){
-//	var email 	= document.getElementById("uemail").value;
-//	var uid		= document.getElementById("uid").value;
-var pbu5	= ppp.getAKTLocal("pbu5");
-var pbu5B64 = AKTBase64.encode(pbu5);
-var key		= ppp.getAKTLocal("compositekey");
-console.log("528 Auth compositeKey=" + AKTBase64.encode(key));
-var variables 	= [], values = [];
-variables[0]	= "AKTRequestID";
-variables[1] 	= "PBU5";
-variables[2] 	= "UID";
-if(uid == null)
-	variables[2] 	= "EMAIL";
-variables[3] 	= "AKTAPIID";
-values[0]    	= "AKTDELETEUSER";
-values[1]		= pbu5B64;
-var val2;
+	//	var email 	= document.getElementById("uemail").value;
+	//	var uid		= document.getElementById("uid").value;
+	var pbu5	= ppp.getAKTLocal("pbu5");
+	var pbu5B64 = AKTBase64.encode(pbu5);
+	var key		= ppp.getAKTLocal("compositekey");
+	console.log("528 Auth compositeKey=" + AKTBase64.encode(key));
+	var variables 	= [], values = [];
+	variables[0]	= "AKTRequestID";
+	variables[1] 	= "PBU5";
+	variables[2] 	= "UID";
+	if(uid == null)
+		variables[2] 	= "EMAIL";
+	variables[3] 	= "AKTAPIID";
+	values[0]    	= "AKTDELETEUSER";
+	values[1]		= pbu5B64;
+	var val2;
 //	if(uid == null){
 //		values[2]	= encryptText(email, key);
 //	} else {
 	values[2]	= encryptText(uid, key);
 	
 //	}
-var enc			= encryptText(uid, ppp.getAKTLocal("pb5k"));
-values[3]		= "coDelete!" + enc;
-var server 	= ppp.getAKTLocal("server");
-var port	= ppp.getAKTLocal("socket");
-sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+	var enc			= encryptText(uid, ppp.getAKTLocal("pb5k"));
+	values[3]		= "coDelete!" + enc;
+	var server 	= ppp.getAKTLocal("server");
+	var port	= ppp.getAKTLocal("socket");
+	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 //|AKTRequestID=AKTDELETEUSER|SESSIONKEY=A|AKTAPIID="coDelete"|	
 }
 
@@ -1015,8 +1057,14 @@ switch(requestID[1]){
 	case "GETKEY02":
 		processGetKC(actions);
 		break;
-	case "AKTDELETEUSER":
+	case "AKTDELETEUSER": 				// ***** this is CO Officer delete user
 		processDeleteUser(actions);
+		break;
+	case "DELETE02":					// *****  this is to delete user permanently
+		processDeleteUserFinal(actions)
+		break;
+		case "DELETEUSER02":					// *****  this is to delete user permanently
+		processDeleteUserFinished(actions)
 		break;
 	case "LISTALLUSERS":
 		processListAllUsers(actions);
@@ -1247,8 +1295,11 @@ for(var i = 1; i<actions.length; i++){
 	}
 }
 
-	var k5B64 		= ppp.getAKTLocal("k5");
-	var user 		= ppp.getAKTLocal("user");
+	//var k5B64 		= ppp.getAKTLocal("k5");
+	//var user 		= ppp.getAKTLocal("user");
+	var k5B64     = document.getElementById("K5").value;
+	var user     = document.getElementById("user").value;
+	
 	console.log("1047 k5B64=" + k5B64 + " user=" + user);
 	var pb1B64			=  getPBUsingK5Uni(KAEnc, uk5B64Store); // *****  returns B64
 	console.log("1060 pb1B64=" + pb1B64 );
@@ -1275,9 +1326,12 @@ for(var i = 1; i<actions.length; i++){
    var bitArray   	= sjcl.hash.sha256.hash(pbu5);
    var svs    			= sjcl.codec.hex.fromBits(bitArray); 
 	console.log("1255 svs=" + svs);
-	ppp.setAKTLocal("PBU5", pbu5B64);
-	ppp.setAKTLocal("PB5K", pb5kB64); 
+	//ppp.setAKTLocal("PBU5", pbu5B64);
+	//ppp.setAKTLocal("PB5K", pb5kB64); 
 	document.getElementById("status").value = "user " + uid +" is logged in." ;
+	document.getElementById("PBU5").value = pbu5B64 ;
+	document.getElementById("PB5K").value = pb5kB64 ;
+
 	 //location.href = "https://safemoon.com/";
 	//location.href = "https://www.uiscan.com/welcome.html";
 }
@@ -1412,10 +1466,53 @@ for(a of actions){
 }
 }
 
+function processDeleteUserFinal(actions){
+	for(a of actions){
+		var act = a.split("=");
+		var UID = "";
+		console.log("1440 " + act[0] + "=" + act[1]);
+		switch(act[0]){
+			case "SESSION":
+				var pb5kB64		= document.getElementById("PB5K").value;
+				var pb5k		= AKTBase64.decode(pb5kB64);
+				var session 	= decryptText(act[1], pb5k);
+				document.getElementById("SESSION").value = session;
+			break;
+			case "KPPP":
+				document.getElementById("KPPP").value = act[1];
+				break;
+			case "AKTAPIID":
+				document.getElementById("AKTAPIID").value = act[1];
+				break;
+			case "UID":
+				UID = act[1];
+				break;
+				}
+		}
+		document.getElementById("status").value = "user " + UID + " is ready to delete." ;
+	}
+
+	function processDeleteUserFinished(actions){
+		for(a of actions){
+			var act = a.split("=");
+			var UID = "";
+			console.log("1440 " + act[0] + "=" + act[1]);
+			switch(act[0]){
+				case "AKTAPIID":
+					document.getElementById("AKTAPIID").value = act[1];
+					break;
+				case "UID":
+					UID = act[1];
+					break;
+					}
+			}
+			document.getElementById("status").value = "user " + UID + " is permanently deleted." ;
+		}
+
 function processDeleteUser(actions){
-for(a of actions){
+		for(a of actions){
 	var act = a.split("=");
-	console.log("709 " + act[0] + "=" + act[1]);
+	console.log("1440 " + act[0] + "=" + act[1]);
 	switch(act[0]){
 	case "SESSIONKEY":
 		var key		= ppp.getAKTLocal("compositekey");
@@ -1680,7 +1777,7 @@ for(i=1; i<actions.length; i++){					// ****  iterate over all key=value pairs
 			var i = keyvalue[1].indexOf("!");
 			toSwitch = keyvalue[1].substring(0, i);
 		}
-		console.log("1128 toSwitch=" + toSwitch);
+		console.log("1780 toSwitch=" + toSwitch);
 		switch(toSwitch){
 		case "GR8PPP01":
 			pingError(actions);
@@ -1712,11 +1809,19 @@ for(i=1; i<actions.length; i++){					// ****  iterate over all key=value pairs
 		case "oneSec":
 			getOneSecLevelError(actions);
 			break;
-
 		case "Login02":
 			document.getElementById("status").value = "Username or passowrd is invalid";
 			break;
-			
+		case "ChangeSQ":
+			document.getElementById("status").value = "Unknown error in security questions";
+			break;
+		case "DeleteU":
+			document.getElementById("status").value = "Email or Anonymous user not found";
+			break;
+		case "DeleteKS":
+			document.getElementById("status").value = "Delete User Failed. Unknown reason.";
+			break;
+									
 		}
 		break;
 	}

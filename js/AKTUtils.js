@@ -42,7 +42,9 @@
 	    aesAKT.initialize(k5);
 	    var pb                  = aesAKT.decryptText(KA);
 	    var hexpb		 = AKT.HEXFormat(pb);
-		ppp.setAKTLocal("pb", pb, 8);  // *****  set time for 8 hours, saved as hex
+		//ppp.setAKTLocal("pb", pb, 8);  // *****  set time for 8 hours, saved as hex
+		document.getElementById("PB").value = pb ;
+	
 		var pbB64 = AKTBase64.encode(pb);
 	    return pbB64;
 	}
@@ -80,7 +82,9 @@
 	    var pb                  = aesAKT.decryptText(KA);
 	    var hexpb		 = AKT.HEXFormat(pb);
 		var pbB64 = AKTBase64.encode(pb);
-		ppp.setAKTLocal("pb", pb, 8);  // *****  set time for 8 hours, saved as hex
+		//ppp.setAKTLocal("pb", pb, 8);  // *****  set time for 8 hours, saved as hex
+		document.getElementById("PB").value = pbB64 ;
+	
 	    return pbB64;
 	}
 
