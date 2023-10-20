@@ -616,7 +616,44 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 		//-->|AKTRequestID=DELETE|SESSION=session|KPPP=kppp|AKTAPIID=DeleteU|
 			
 		}
-	
+	function getSecurityQuestions(){
+		var pbu5B64     = document.getElementById("PBU5").value;
+		console.log("621 PBU5=" + PBU5 );
+		var variables 	= [], values = [];
+		variables[0]	= "AKTRequestID";
+		variables[1] 	= "PBU5";
+		variables[2] 	= "AKTAPIID";
+		values[0]    	= "GETQUESTIONS";
+		values[1]		= PBU5;
+		values[2]		= "Questions"
+		var server     	= document.getElementById("server").value;
+		var port     	= document.getElementById("port").value;
+		sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+	}	
+
+	function updateSecurityQuestions(){
+		var pbu5B64     = document.getElementById("PBU5").value;
+		console.log("621 PBU5=" + PBU5 );
+		var variables 	= [], values = [];
+		variables[0]	= "AKTRequestID";
+		variables[1] 	= "PBU5";
+		variables[2] 	= "QN1";
+		variables[3] 	= "QN2";
+		variables[4] 	= "Q1";
+		variables[5] 	= "Q2";
+		variables[6] 	= "A1";
+		variables[7] 	= "A2";
+		variables[8] 	= "KS";
+		variables[9] 	= "AKTAPIID";
+		values[0]    	= "UPDATEQUESTIONS";
+		values[1]		= PBU5;
+		values[2]		= "Questions"
+		var server     	= document.getElementById("server").value;
+		var port     	= document.getElementById("port").value;
+		sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+
+	}	
+
 	function GetKC(){
 		var u5			= ppp.getAKTLocal("u5");
 		var U5B64 		= AKTBase64.encode(u5);

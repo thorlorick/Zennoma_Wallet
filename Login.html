@@ -74,8 +74,20 @@ label {
  left: 100px;
  z-index: 2;
 }
-
-#display {
+#getSecQ {
+ display: table-row;
+ position: absolute;
+ top: 100px;
+ left: 450px;
+ z-index: 2;
+}
+#questionPart {
+ display: table-row;
+ position: absolute;
+ top: 300px;
+ left: 450px;
+ z-index: 2;
+}#display {
  display: table-row;
  position: absolute;
  top: 50px;
@@ -333,12 +345,95 @@ label {
 
 <div id="delete">
 	<p id="title">Delete User -- Final Step Permanent</p>
-	  <form id="frmlogin"   >
-		<table id="logintable">
+	  <form id="frmdelete"   >
+		<table id="deletetable">
 		  <tr><td>Email</td><td> <input type="text" id="email" name="email" value="a@b.com"></td></tr> 
 		 <tr><td colspan="2"><input id="deleteBTN" type="button" value="Delete Final" onclick="deleteUserFinal();"></td></tr>
 		  </table>
 	 </form>
+</div>
+
+<div id="getSecQ">
+	<p id="title">New Security Questions -- Fetch Questions</p>
+	  <form id="frmsecq"   >
+		<table id="secqtable">
+		 <tr><td colspan="2"><input id="getsecqBTN" type="button" value="Get Questions" onclick="getSecurityQuestions();"></td></tr>
+		  </table>
+	 </form>
+</div>
+<div id="questionPart" class="container">
+	<p id="title">New Security Questions -- Answer Questions</p>
+	<div class="row justify-center">
+		<div class="col-8">					
+			<div class="mt-4"><label for="Q1">Security Question 1:</label></div>	
+			<div class="relative">
+				<input type="text" id="customQ1Input" placeholder="Create my own question 1" value="" autofocus>
+				<select id="Q1" onchange="createQueston1()" class="py-3 w-full">
+					<option id="customQ1">customQ1</option>
+					<option id="Q1a1" selected>Q1a1</option>
+					<option id="Q1a2">Q1a2</option>
+					<option id="Q1a3">Q1a3</option>
+					<option id="Q1a4">Q1a4</option>
+					<option id="Q1a5">Q1a5</option>
+					<option id="Q1a6">Q1a6</option>
+					<option id="Q1a7">Q1a7</option>
+				</select>
+			</div>
+		</div>
+	</div>
+
+	<div class="row justify-center">
+		<div class="col-8">
+			<div class="mt-4"><label for="Q1A">Security Answer:</label></div>
+			<div><input type="text" id="Q1Answer" placeholder="Answer 1" onfocus="getQuestions(2, 2)"></div>
+		</div>
+	</div>
+
+	<div id="Q2Q" class="row justify-center">
+		<div class="col-8">
+			<div class="mt-4"> <label for="Q2">Security Question2:</label></div>
+			<div class="relative">
+				<input type="text" id="customQ2Input" placeholder="Create my own question 2" value="" autofocus>
+				<select id="Q2" onchange="createQueston2()" class="py-3 w-full">
+					<option id="customQ2">customQ2</option>
+					<option id="Q2a1" selected>Q2a1</option>
+					<option id="Q2a2">Q2a2</option>
+					<option id="Q2a3">Q2a3</option>
+					<option id="Q2a4">Q2a4</option>
+					<option id="Q2a5">Q2a5</option>
+					<option id="Q2a6">Q2a6</option>
+					<option id="Q2a7">Q2a7</option>
+				</select>
+			</div>
+		</div>
+	</div>
+	<div id="Q2A"  class="row justify-center">
+		<div class="col-8">
+			<div class="mt-4"><label for="Q2A">Security Answer2:</label></div>
+			<div><input type="text" id="Q2Answer" placeholder="Answer 2" onfocus="showSubmit()"></div>
+		</div>
+	</div>
+	<table id="q1q2table">
+		<tr><td colspan="2"><input id="q1q2BTN" type="button" value="Update" onclick="getSecurityQuestions();"></td></tr>
+		 </table>
+
+</div>
+
+<div id="submitIt" class="container">				
+	<!-- <div class="row"><a "registerFinal07(7);"> </a></div> -->
+	<div class="row justify-center mt-4">	
+		<div id="validate_status" class="text-red-500"></div>
+	</div>
+	
+	<div id="result_status" class="text-red-500 text-center"></div>
+	<div class="row justify-center mt-4">			
+		<input type="button" id="regFinal" value="Finalize Registration Here" onclick="registerFinal07('reg07');">
+		<input type="hidden" id="qact" name="qact" value="0">
+	</div>
+</div>
+
+
+</form>
 </div>
 
 <div id="variables">
