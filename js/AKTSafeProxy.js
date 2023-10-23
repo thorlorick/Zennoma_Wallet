@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
 //var wsUri = "ws://www.uiscan.com:8080/Activate/auth";
 	proxy = AKTProxy(wsUri);	
 	console.log("10 loginPanel=" + document.getElementById('loginPanel'));
-	//proxy.login();
+//	proxy.login();
 });
 
 var AKTProxy = function(wsUri) {
@@ -148,14 +148,14 @@ function makeForWebSocket(vars, vals, server, port){
 function sendOnOpen(){
 	console.log("147 AKTSafe sendopen proxy=" + proxy.websocket);
 //	if(proxy == null)
-	if(proxy.websocket.readyState == 3)	// *****  3 = closed
+//	if(proxy.websocket.readyState == 3)	// *****  3 = closed
 		proxy.login();	
 	setTimeout(function(){
 		if(proxy.websocket.readyState == 1){ // ***** 1 = open
 //			var toSend = ppp.getAKTLocal("tosend");
 			console.log("154 sending=" + toSend);
 			proxy.sendMessage(toSend);
-			console.log("156 kount=" + j);
+			console.log("156 kount=" + kount);
 			kount = 10;
 		} else if(kount < 10) {
 			sendOnOpen();

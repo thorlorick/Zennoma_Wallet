@@ -618,14 +618,14 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 		}
 	function getSecurityQuestions(){
 		var pbu5B64     = document.getElementById("PBU5").value;
-		console.log("621 PBU5=" + PBU5 );
+		console.log("621 PBU5=" + pbu5B64 );
 		var variables 	= [], values = [];
 		variables[0]	= "AKTRequestID";
 		variables[1] 	= "PBU5";
 		variables[2] 	= "AKTAPIID";
 		values[0]    	= "GETQUESTIONS";
-		values[1]		= PBU5;
-		values[2]		= "Questions"
+		values[1]		= pbu5B64;
+		values[2]		= "UpdateU"
 		var server     	= document.getElementById("server").value;
 		var port     	= document.getElementById("port").value;
 		sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
