@@ -1099,9 +1099,11 @@ switch(requestID[1]){
 		break;
 	case "DELETE02":					// *****  this is to delete user permanently
 		processDeleteUserFinal(actions)
+		closeSocket(); // ***** we should be safe closing the socket here
 		break;
 		case "DELETEUSER02":					// *****  this is to delete user permanently
 		processDeleteUserFinished(actions)
+		closeSocket(); // ***** we should be safe closing the socket here
 		break;
 	case "LISTALLUSERS":
 		processListAllUsers(actions);

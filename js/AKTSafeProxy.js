@@ -1,5 +1,6 @@
 
 var proxy = null;
+var kount = 0;
 document.addEventListener("DOMContentLoaded", function(event) {
 //	var wsUri = "ws://www.uiscan.com:8080/websocket/endpoint";
 //	var wsUri = "ws://www.uiscan.com:12315";
@@ -8,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
 //var wsUri = "ws://www.uiscan.com:8080/Activate/auth";
 	proxy = AKTProxy(wsUri);	
 	console.log("10 loginPanel=" + document.getElementById('loginPanel'));
-	proxy.login();
+	//proxy.login();
 });
 
 var AKTProxy = function(wsUri) {
@@ -40,7 +41,7 @@ var AKTProxy = function(wsUri) {
 		    			processRequestID(msg);
 		    			//this.close();
 		    		}
-					this.close();
+					//this.close();
 		        };
 		        websocket.onerror = function(e) {
 		        	console.log("33 websocket error" + e);
@@ -145,25 +146,25 @@ function makeForWebSocket(vars, vals, server, port){
 }
 
 function sendOnOpen(){
-	console.log("147 AKTSafe sendopen");
+	console.log("147 AKTSafe sendopen proxy=" + proxy.websocket);
 //	if(proxy == null)
+	if(proxy.websocket.readyState == 3)	// *****  3 = closed
 		proxy.login();	
-	var j = 0;
 	setTimeout(function(){
-		if(proxy.websocket.readyState == 1){
+		if(proxy.websocket.readyState == 1){ // ***** 1 = open
 //			var toSend = ppp.getAKTLocal("tosend");
 			console.log("154 sending=" + toSend);
 			proxy.sendMessage(toSend);
-			console.log("156 j=" + j);
-			j = 10;
-		} else if(j < 10) {
+			console.log("156 kount=" + j);
+			kount = 10;
+		} else if(kount < 10) {
 			sendOnOpen();
-			j += 1;
+			kount += 1;
 		} else {
 			console.log("162 should not be here");
 		}
 	}, 100);
-
+	kount = 0;
 }	
 
 function closeSocket(){
