@@ -360,7 +360,7 @@ console.log("cm==", cm)
   
   var Xqn1 = document.getElementById("Q1").value;  // *****  exclude the first question selected
   if (Xqn1 === "0=Create my own question 1") {
-	Xqn1 = "0=" + document.getElementById("customQ1Input").value;
+	Xqn1 = "36=" + document.getElementById("customQ1Input").value;
   }
   console.log("234 AUTH Xqn1=" + Xqn1);
   var tmp      = Xqn1.split("=");
@@ -371,7 +371,7 @@ console.log("cm==", cm)
 //	  var qn2 = document.getElementById("Q2").value;  // *****  exclude the first question selected
   var Xqn2 = document.getElementById("Q2").value;  // *****  exclude the first question selected
   if (Xqn2 === "0=Create my own question 2") {
-	Xqn2 = "0=" + document.getElementById("customQ2Input").value;
+	Xqn2 = "37=" + document.getElementById("customQ2Input").value;
   }
   console.log("243 AUTH Xqn2=" + Xqn2);
   var tmp      = Xqn2.split("=");
@@ -1076,7 +1076,7 @@ switch(requestID[1]){
 	case "GETSECURITYQUESTIONS":
 		processQuestions(actions);
 	break;
-	case "UPUSERDATEPERSONALINFO":
+	case "UPDATEUSERPERSONALINFO":
 		processQuestions(actions);
 	break;
 	case "AKTAUTHUSER":
@@ -1101,7 +1101,7 @@ switch(requestID[1]){
 		processDeleteUserFinal(actions)
 		closeSocket(); // ***** we should be safe closing the socket here
 		break;
-		case "DELETEUSER02":					// *****  this is to delete user permanently
+	case "DELETEUSER02":					// *****  this is to delete user permanently
 		processDeleteUserFinished(actions)
 		closeSocket(); // ***** we should be safe closing the socket here
 		break;
@@ -1124,6 +1124,12 @@ switch(requestID[1]){
 	case "AKTSFMUSER":
 		processAKTSFMUSER(actions);
 		closeSocket(); // ***** we should be safe closing the socket here
+		break;
+	case "GETQUESTIONS02":
+		processGetQuestionsForUpdate(actions);
+		break;
+	case "UPDATEQUESTIONS02":
+		processUpdateQuestionsFinal(actions);
 		break;
 	default:
 		console.log("759 action=" + requestID[1]);	
@@ -1233,6 +1239,56 @@ setDOMStyle("verifyCodeSection", 'flex');
 document.getElementById("verifyCode").focus();
 
 // getQuestions(1, decrypted );
+}
+
+function processGetQuestionsForUpdate(actions){
+	console.log("1245 actions.length=" + actions.length);
+	for(var i = 1; i<actions.length; i++){
+		act = actions[i].split("=");
+		console.log("1248 act=" + act[0]);
+		switch(act[0]){
+		case "Q":
+			const pb5kB64 = document.getElementById("PB5K").value;
+			var pb5k				= AKTBase64.decode(pb5kB64);
+			var encrypted = act[1];
+			var decrypted = decryptText(encrypted, pb5k);
+			console.log("1254 AUTH questions=" + decrypted);
+			document.getElementById("decrypted").value = decrypted;
+			getQuestions(1, decrypted);
+			getQuestions(2, decrypted); // *****  do this for now until get fill working
+			break;
+		}
+	}	
+}
+
+function UpdateQuestionsFinal(actions){
+	var Xqn1 = document.getElementById("Q1").value;  // *****  exclude the first question selected
+	if (Xqn1 === "0=Create my own question 1") {
+	  Xqn1 = "36=" + document.getElementById("customQ1Input").value;
+	}
+	console.log("234 AUTH Xqn1=" + Xqn1);
+	var tmp      = Xqn1.split("=");
+	var qn1      = tmp[0];
+	var Q1 	= tmp[1].trim();
+	var Xqn2 = document.getElementById("Q2").value;  // *****  exclude the first question selected
+	if (Xqn2 === "0=Create my own question 2") {
+	  Xqn2 = "37=" + document.getElementById("customQ2Input").value;
+	}
+	console.log("243 AUTH Xqn2=" + Xqn2);
+	var tmp      = Xqn2.split("=");
+	var qn2      = tmp[0];
+	var Q2 	= tmp[1].trim();
+	var sec = 1;
+	var pbB64 = document.getElementById("PB").value;  // ***** 
+	var pb = AKTBase64.decode(pbB64);
+	console.log("383 qn1=" + qn1 + " Q1=" + Q1);
+	console.log("384 qn1=" + qn2 + " Q2=" + Q2);
+	console.log("385 pb===", pb);
+	console.log("386 an1====", an1);
+	console.log("387 an2====", an2);
+	var ks     = makeKS(pb, an1, an2);  		 // *****  ks is text encrypted
+	console.log("244 ks=" + ks );
+	  
 }
 
 function processQuestions() {
@@ -1348,7 +1404,7 @@ for(var i = 1; i<actions.length; i++){
 	var pb1				= AKTBase64.decode(pb1B64);
 	var pb1Hex			= AKT.HEXFormat(pb1);
 	var pb5k1x			= makepb5k(pb1);
-	var uid 				= decryptText(uidEnc, pb5k1x);
+	var uid 			= decryptText(uidEnc, pb5k1x);
 	var Q1 				= decryptText(Q1Enc,  pb5k1x);
 	var Q2 				= decryptText(Q2Enc,  pb5k1x);
 	var KS 				= decryptText(KSEnc,  pb5k1x);
@@ -1368,8 +1424,9 @@ for(var i = 1; i<actions.length; i++){
 	//ppp.setAKTLocal("PBU5", pbu5B64);
 	//ppp.setAKTLocal("PB5K", pb5kB64); 
 	document.getElementById("status").value = "user " + uid +" is logged in." ;
-	document.getElementById("PBU5").value = pbu5B64 ;
-	document.getElementById("PB5K").value = pb5kB64 ;
+	document.getElementById("PBU5").value 	= pbu5B64 ;
+	document.getElementById("PB5K").value 	= pb5kB64 ;
+	document.getElementById("PB").value 	= pb1B644 ;
 
 	 //location.href = "https://safemoon.com/";
 	//location.href = "https://www.uiscan.com/welcome.html";
@@ -1671,69 +1728,65 @@ function showSubmit() {
 }
 
 function getQuestions(action, decrypted) {
-if(action == 1)
-{
+	if(action == 1)
+	{
 //     var decrypted          = "1=A|2=B|3=C|4=D|5=E|6=F|7=G|";
-  if(decrypted.indexOf("|") == 0)
-	  decrypted = decrypted.substring(1);
-  if(decrypted.lastIndexOf("|") == decrypted.length-1)
-	  decrypted = decrypted.substring(0, decrypted.length - 1);
-  console.log("667 questions=" + decrypted);
-  var qanda = decrypted.split("|");  // ***** split into qn=q
-  var qNum = [];                     // *****  question numbers
-  var questions = [];                // *****  questions
-  for(i=0; i<qanda.length; i++)
-	 {
-	  var tmp      = qanda[i].split("=");
-	  qNum[i]      = qanda[i];
-	  questions[i] = tmp[1].trim();
-	 }
-  var val   = qNum;
-//      var val   = questions;
-  var txt   = questions;
-  var email = ppp.getAKTLocal("email");
-//      var phone = ppp.getAKTLocal("phone");
-  document.getElementById("customQ1").text = "Create my own question 1";
-  document.getElementById("customQ1").value = "0=Create my own question 1";
+  		if(decrypted.indexOf("|") == 0)
+	  		decrypted = decrypted.substring(1);
+  		if(decrypted.lastIndexOf("|") == decrypted.length-1)
+	  		decrypted = decrypted.substring(0, decrypted.length - 1);
+  		console.log("667 questions=" + decrypted);
+  		var qanda = decrypted.split("|");  // ***** split into qn=q
+		var qNum = [];                     // *****  question numbers
+		var questions = [];                // *****  questions
+		for(i=0; i<qanda.length; i++)
+		{
+			var tmp      = qanda[i].split("=");
+			qNum[i]      = qanda[i];
+			questions[i] = tmp[1].trim();
+		}
+		var val   = qNum;
+		var txt   = questions;
+//		var email = ppp.getAKTLocal("email");
+  		document.getElementById("customQ1").text = "Create my own question 1";
+  		document.getElementById("customQ1").value = "0=Create my own question 1";
 //      document.getElementById("ShowCell").innerHTML  = phone;        
 //   document.getElementById("ShowEmail").innerHTML = email;           
 //      document.getElementById("Cellx").value = phone;
 //   document.getElementById("emailx").value = email;           
-	setDOMStyle("initial", 'none');
-	setDOMStyle("complete", 'none');
+		setDOMStyle("initial", 'none');
+		setDOMStyle("complete", 'none');
 //   setDOMStyle("credentials", 'table-row');
 //   setDOMStyle("credentialPart", 'table-row');
 //   setDOMStyle("questionPart", 'table-row');
-setDOMStyle("credentials", 'block');
-setDOMStyle("credentialPart", 'block');
-setDOMStyle("questionPart", 'block');
-  for (i = 0; i < 7; i++)
-  { 
-	  document.getElementById("Q1a" + (i + 1)).text  = txt[i];
-	  document.getElementById("Q1a" + (i + 1)).value = val[i];
-  }
-}
-else   // *****  we do this to show the second security questions
-{
-  txt = new Array(7);
-  val = new Array(7);
-  for (i = 0; i < 7; i++)
-  { 
-		  txt[i] = document.getElementById("Q1a" + (i + 1)).text;
-		  val[i] = document.getElementById("Q1a" + (i + 1)).value;
-  }
+		setDOMStyle("credentials", 'block');
+		setDOMStyle("credentialPart", 'block');
+		setDOMStyle("questionPart", 'block');
+  		for (i = 0; i < 7; i++)
+  		{ 
+	  		document.getElementById("Q1a" + (i + 1)).text  = txt[i];
+	  		document.getElementById("Q1a" + (i + 1)).value = val[i];
+  		}
+	} else {  // *****  we do this to show the second security questions
+  		txt = new Array(7);
+  		val = new Array(7);
+  		for (i = 0; i < 7; i++)
+  		{ 
+		  	txt[i] = document.getElementById("Q1a" + (i + 1)).text;
+		  	val[i] = document.getElementById("Q1a" + (i + 1)).value;
+  		}
 	//    var sel = document.getElementById("Q1").value;  // *****  exclude the first question selected
 //           document.getElementById("Q2Q").style.display='table-row';
 //           document.getElementById("Q2A").style.display='table-row';
 		setDOMStyle("Q2Q", 'flex');
-	   setDOMStyle("Q2A", 'flex');
-	   document.getElementById("customQ2").text = "Create my own question 2";
-	   document.getElementById("customQ2").value = "0=Create my own question 2";
-	   for (i = 0; i < 7; i++)
-	   {
+	   	setDOMStyle("Q2A", 'flex');
+	   	document.getElementById("customQ2").text = "Create my own question 2";
+	   	document.getElementById("customQ2").value = "0=Create my own question 2";
+	   	for (i = 0; i < 7; i++)
+	   	{
 			   document.getElementById("Q2a" + (i + 1)).text  = txt[i];
 			   document.getElementById("Q2a" + (i + 1)).value = val[i];
-	   }
+	   	}
    
 }
 }
