@@ -289,7 +289,9 @@ label {
 		<script>
 			//     var wsUri = 'wss://key.akcode.com:12317'
 			 //   var wsUri = 'wss://safemoon.akcode.com:12317'
-				 var wsUri = "wss://sostest1.akcode.com:12317";
+			//	 var wsUri = "wss://sostest1.akcode.com:12317";
+			//	 var wsUri = "wss://sostest1.akcode.com:12315";
+				 var wsUri = "wss://sostest1.akcode.com:12318";
 			  </script>		
 <div id=initial>
             <table>
@@ -337,7 +339,7 @@ label {
      <p id="title">Delete User -- First Step</p>
        <form id="frmlogin"   >
      	<table id="logintable">
- 		  <tr><td>Email</td><td> <input type="text" id="email" name="email" value="a@b.com"></td></tr> 
+ 		  <tr><td>Email</td><td> <input type="text" id="email" name="email" value="abc@b.com"></td></tr> 
 		  <tr><td colspan="2"><input id="testBTN" type="button" value="Delete" onclick="deleteUser();"></td></tr>
    		</table>
       </form>
@@ -347,8 +349,9 @@ label {
 	<p id="title">Delete User -- Final Step Permanent</p>
 	  <form id="frmdelete"   >
 		<table id="deletetable">
-		  <tr><td>Email</td><td> <input type="text" id="email" name="email" value="a@b.com"></td></tr> 
+		  <tr><td>Email</td><td> <input type="text" id="email" name="email" value="abc@b.com"></td></tr> 
 		 <tr><td colspan="2"><input id="deleteBTN" type="button" value="Delete Final" onclick="deleteUserFinal();"></td></tr>
+		 <tr><td colspan="2"><input id="stopBTN" type="button" value="Stop Socket" onclick="StopSocket();"></td></tr>
 		  </table>
 	 </form>
 </div>

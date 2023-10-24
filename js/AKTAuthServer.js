@@ -1031,6 +1031,19 @@ sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 //  |AKTRequestID=GETCONTACTS|CONTACTS=c|AKTAPIID=xxx| 
 
 }
+
+function StopSocket(){
+	var variables 	= [], values = [];
+	variables[0]	= "AKTRequestID";
+	variables[1] 	= "AKTAPIID";
+	values[0]    	= "STOPSOCKET";
+	values[1]		= "StopSocket";
+	server = document.getElementById("server").value;
+	port   = document.getElementById("port").value;
+	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+	
+}
+
 function getContactHash(){ 
 // 	|AKTRequestID=GETCONTACTHASH|PBU5=pbU5B64|AKTAPIID=xxx| 
 
@@ -1099,11 +1112,11 @@ switch(requestID[1]){
 		break;
 	case "DELETE02":					// *****  this is to delete user permanently
 		processDeleteUserFinal(actions)
-		closeSocket(); // ***** we should be safe closing the socket here
+		//closeSocket(); // ***** we should be safe closing the socket here
 		break;
 	case "DELETEUSER02":					// *****  this is to delete user permanently
 		processDeleteUserFinished(actions)
-		closeSocket(); // ***** we should be safe closing the socket here
+		//closeSocket(); // ***** we should be safe closing the socket here
 		break;
 	case "LISTALLUSERS":
 		processListAllUsers(actions);
@@ -1123,7 +1136,7 @@ switch(requestID[1]){
 		break;
 	case "AKTSFMUSER":
 		processAKTSFMUSER(actions);
-		closeSocket(); // ***** we should be safe closing the socket here
+		//closeSocket(); // ***** we should be safe closing the socket here
 		break;
 	case "GETQUESTIONS02":
 		processGetQuestionsForUpdate(actions);
@@ -1335,7 +1348,7 @@ function processAKTSFMReg02(actions){
 		switch(act[0]){
 		case "UID":
 			var UID = act[1];
-			closeSocket();		// *****  we are done with registration
+			//closeSocket();		// *****  we are done with registration
 			break;
 		case "AKTAPIID":
 			var from = act[1];
