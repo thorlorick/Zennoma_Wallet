@@ -1281,7 +1281,9 @@ function UpdateQuestionsFinal(actions){
 	var sec = 1;
 	var pbB64 = document.getElementById("PB").value;  // ***** 
 	var pb = AKTBase64.decode(pbB64);
-	console.log("383 qn1=" + qn1 + " Q1=" + Q1);
+	var an1 = document.getElementById("Q1Answer").value;  // *****   first question selected
+	var an2 = document.getElementById("Q2Answer").value;  // *****  second question selected
+	  console.log("383 qn1=" + qn1 + " Q1=" + Q1);
 	console.log("384 qn1=" + qn2 + " Q2=" + Q2);
 	console.log("385 pb===", pb);
 	console.log("386 an1====", an1);
@@ -1426,7 +1428,7 @@ for(var i = 1; i<actions.length; i++){
 	document.getElementById("status").value = "user " + uid +" is logged in." ;
 	document.getElementById("PBU5").value 	= pbu5B64 ;
 	document.getElementById("PB5K").value 	= pb5kB64 ;
-	document.getElementById("PB").value 	= pb1B644 ;
+	document.getElementById("PB").value 	= pb1B64 ;
 
 	 //location.href = "https://safemoon.com/";
 	//location.href = "https://www.uiscan.com/welcome.html";
