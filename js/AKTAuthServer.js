@@ -538,6 +538,10 @@ sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 function login() {  // *****  will come here only if credentials is NOT set
 	var user = document.getElementById("username").value;  // *****  these come from the input form
 	var pass = document.getElementById("password").value;
+	var server = document.getElementById("server03").value;
+	var socket = document.getElementById("socket03").value;
+	addToPingStore("server", server);
+	addToPingStore("socket", socket);
 	var cm          = AKTCM;
 	var k5          = cm.makeK5(user, pass);
 	var u5          = cm.makeU5(user);
@@ -1068,8 +1072,8 @@ function StopSocket(){
 	variables[1] 	= "AKTAPIID";
 	values[0]    	= "STOPSOCKET";
 	values[1]		= "StopSocket";
-	server = document.getElementById("server").value;
-	port   = document.getElementById("port").value;
+	server = getFromPingStore("server");
+	port   = getFromPingStore("socket");
 	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 	
 }
@@ -1305,7 +1309,7 @@ function processGetQuestionsForUpdate(actions){
 				addToPingStore("AKTAPIID", act[1]);
 				break;
 			case "Q":
-				const pb5kB64 = getFromPingStore("PB5K");
+				var pb5kB64 = getFromPingStore("PB5K");
 				var pb5k				= AKTBase64.decode(pb5kB64);
 				var encrypted = act[1];
 				var decrypted = decryptText(encrypted, pb5k);
@@ -1347,33 +1351,38 @@ function UpdateQuestionsFinal(actions){
 	console.log("387 an2====", an2);
 	var ks     = makeKS(pb, an1, an2);  		 // *****  ks is text encrypted
 	console.log("244 ks=" + ks );
-	var variables=[]; values =[];
-	variables[0] = "AKTRequestID";
-	variables[1] = "PBU5";
-	variables[2] = "KPPP";
-	variables[3] = "KS";
-	variables[4] = "QN1";
-	variables[5] = "QN2";
-	variables[6] = "Q1";
-	variables[7] = "Q2";
-	variables[8] = "AN1";
-	variables[9] = "AN2";
-	variables[10]= "AKTAPIID";
-	var an1 = document.getElementById("Q1Answer").value;  // *****  exclude the first question selected
-	var an2 = document.getElementById("Q2Answer").value;  // *****  exclude the first question selected
+	var pbu5B64	= getFromPingStore("PBU5");
+	var sessionB64	= getFromPingStore("SESSION");
+	var kppp		= getFromPingStore("KPPP");
+	session 		= AKTBase64.decode(sessionB64);
+	var encpbu5 	= encryptText(pbu5B64, session);
+	var variables	=[]; values =[];
+	variables[0] 	= "AKTRequestID";
+	variables[1] 	= "PBU5";
+	variables[2] 	= "KPPP";
+	variables[3] 	= "KS";
+	variables[4] 	= "QN1";
+	variables[5] 	= "QN2";
+	variables[6] 	= "Q1";
+	variables[7] 	= "Q2";
+	variables[8] 	= "AN1";
+	variables[9] 	= "AN2";
+	variables[10]	= "AKTAPIID";
+	var an1 		= document.getElementById("Q1Answer").value;  // *****  Get first answer
+	var an2 		= document.getElementById("Q2Answer").value;  // *****  get second answer
 	values[0] 			= "UPDATEQUESTIONS";
 	values[1] 			= encpbu5;
 	values[2] 			= kppp;
 	values[3] 			= ks;
-	values[12] 			= qn1;
-	values[13] 			= qn2;
-	values[18] 			= Q1;
-	values[19] 			= Q2;
-	values[16] 			= an1;
-	values[17] 			= an2;
-	values[17] 			= aktapiid;
-	var server     		= document.getElementById("server").value;
-	var port     		= document.getElementById("port").value;
+	values[4] 			= qn1;
+	values[5] 			= qn2;
+	values[6] 			= Q1;
+	values[7] 			= Q2;
+	values[8] 			= an1;
+	values[9] 			= an2;
+	values[10] 			= "UpdateFinal";
+	var server     		= getFromPingStore("server");
+	var port     		= getFromPingStore("socket");
 	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
   
 }
