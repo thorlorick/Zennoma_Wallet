@@ -20,22 +20,28 @@ function sleep(ms) {
 function setupServer(server, socket){
 ppp.setAKTLocal("server", server, 8);
 ppp.setAKTLocal("socket", socket, 8);
+addToPingStore("server",server);
+addToPingStore("socket",socket);
 console.log("8 server=" + server);
 }
 
 function setupServerAndPort(server){
-var sp = servers[server].split(",");
-console.log("23 sp=" + sp);
-if(sp.length >1){
-	ppp.setAKTLocal("server", sp[0], 8);
-	ppp.setAKTLocal("socket", sp[1], 8);
-	document.getElementById('server03').value = ppp.getAKTLocal("server");
-	document.getElementById('port03').value = ppp.getAKTLocal("socket");
-}
+	var sp = servers[server].split(",");
+	console.log("23 sp=" + sp);
+	if(sp.length >1){
+		ppp.setAKTLocal("server", sp[0], 8);
+		ppp.setAKTLocal("socket", sp[1], 8);
+		addToPingStore("server",server);
+		addToPingStore("socket",socket);
+		document.getElementById('server03').value 	= getFromPingStore("server");
+		document.getElementById('port03').value 	= getFromPingStore("socket");
+	}
 }
 function setupRegisterServer(server, socket){
 ppp.setAKTLocal("regserver", server, 8);
 ppp.setAKTLocal("regsocket", socket, 8);
+addToPingStore("regserver",server);
+addToPingStore("regsocket",socket);
 //AKTPPP01("register");
 var pbTest 	= "abcdefghijklmnopqrstuvwxyz123456";
 var ks 		= makeKSWeb(pbTest,"aaaa", "bbbb");
@@ -94,11 +100,15 @@ values[2] 		= aktapiid;
 var server;
 var port;
 if(aktapiid.localeCompare("register") == 0){
-	server 	= ppp.getAKTLocal("regserver");
-	port	= ppp.getAKTLocal("regsocket");
+	//server 	= ppp.getAKTLocal("regserver");
+	//port	= ppp.getAKTLocal("regsocket");
+	server 	= getFromPingStore("regserver");
+	port 	= getFromPingStore("regsocket");
 }else{
-	server 	= ppp.getAKTLocal("server");
-	port	= ppp.getAKTLocal("socket");
+	//server 	= ppp.getAKTLocal("server");
+	//port	= ppp.getAKTLocal("socket");
+	server 	= getFromPingStore("server");
+	port 	= getFromPingStore("socket");
 }
 sendToWebSocket(variables, values, server, port);
 
@@ -133,6 +143,7 @@ document.getElementById("email03").value     = pppeMail;
 //   document.getElementById("phone03").value     = pppPhone;
 console.log("72 email=" + email );
 ppp.setAKTLocal("email", email, 8);                  // *****  save email for later
+addToPingStore("email", email);
 //   ppp.setAKTLocal("phone", phone, 8);                  // *****  save phone for later
 //   document.getElementById("emailg").value      = email;  
 //   document.getElementById("phoneg").value      = phone;  
@@ -182,6 +193,7 @@ var pppeMail     = iceBergEncryptText(iceKey,email);
 //    document.getElementById("email03").value     = pppeMail;
 console.log("72 email=" + email );
 ppp.setAKTLocal("email", email, 8);                  // *****  save email for later
+addToPingStore("email", email);
 console.log("4323432 validate Email==", validateEmail(email))
 
 document.getElementById("emailx").value = email;
@@ -316,7 +328,9 @@ console.log("cm==", cm)
   
 	ppp.setAKTLocal("u5", u5, 8);  // *****  hold the U5 for 8 hours
 	ppp.setAKTLocal("k5", k5, 8);  // *****  hold the K5 for 8 hours
-  var variables=[]; values =[];
+	addToPingStore("U5", u5);
+	addToPingStore("K5", k5);
+	var variables=[]; values =[];
 	variables[0] = "AKTRequestID";
 	variables[1] = "EMAIL";
 	variables[2] = "KA";
@@ -421,6 +435,9 @@ console.log("cm==", cm)
 	  ppp.setAKTLocal("username",username, 8); 
 	  ppp.setAKTLocal("email",email, 8); 
 	  ppp.setAKTLocal("password",pass, 8);
+	  addToPingStore("username",username);
+	  addToPingStore("email",email);
+	  addToPingStore("password",pass);
 	  var sec = "1";
 	  var anonEmail 		= makeAnonEmail(email);
 	localPrivateKey 	= makePrivateKey();
@@ -500,6 +517,8 @@ var u5B64          	= AKTBase64.encode(u5);
 var k5B64          	= AKTBase64.encode(k5);
 ppp.setAKTLocal("u5", u5, 8);
 ppp.setAKTLocal("k5", k5, 8);
+addToPingStore("U5", u5);
+addToPingStore("K5", k5);
 variables[0]  			= "AKTRequestID";
 variables[1]  			= "U5";
 variables[2] 			= "AKTAPIID";
@@ -510,56 +529,66 @@ console.log("24 u5=" + u5B64);
 document.getElementById("u5auth").value       		= u5B64;
 document.getElementById("serverauth").value  		= (ppp.getAKTLocal("local"));
 document.getElementById("socketauth").value  		= (ppp.getAKTLocal("localsocket"));
-var server 	= ppp.getAKTLocal("server");
-var port	= ppp.getAKTLocal("socket");
+var server 	= getFromPingStore("server");
+var port	= getFromPingStore("socket");
 sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 //-->|AKTRequestID=AKTAUTHUSER|PSK=psk|EMAIL=email|CONTACTSHASH=hashB64|SVSQUOTABYTES=x|SVSQUOTABYTESUSED=y|
-
 }
 
-function login(){  // *****  will come here only if credentials is NOT set
-var user = document.getElementById("username").value;
-var pass = document.getElementById("password").value;
-var cm          = AKTCM;
-var k5          = cm.makeK5(user, pass);
-var u5          = cm.makeU5(user);
-var u5B64       = AKTBase64.encode(u5);
-var k5B64       = AKTBase64.encode(k5); 
-console.log("528 U5B64=" + u5B64 + " \n   k5b64=" + k5B64);
-var k5uniB64	= makeK5Uni(user, pass);		// *****  returned B64
-//ppp.setAKTLocal("user", user, 8);
-//ppp.setAKTLocal("pass", pass, 8);
-//ppp.setAKTLocal("u5", u5B64, 8);
-//ppp.setAKTLocal("k5", k5B64, 8);
-//ppp.setAKTLocal("k5unib64", k5uniB64, 8);
-document.getElementById("user").value = user;
-document.getElementById("pass").value = pass;
-document.getElementById("U5").value = u5B64;
-document.getElementById("K5").value = k5B64;
-document.getElementById("K5Uni").value = k5uniB64;
-uk5B64Store 	= k5uniB64;
-k5B64Store 		= k5B64;
-uStore			= user;
-pStore			= pass;
-console.log("407 k5uniB64=" + k5uniB64);
-var variables 	= [], values = [];
-variables[0]	= "AKTRequestID";
-variables[1] 	= "U5";
-variables[2] 	= "AKTAPIID";
-values[0]    	= "AKTSFMUSER";
-values[1]		= u5B64;
-values[2]		= "Login02"
-//if(!ppp.ifExistsAKTLocal("KA")) 
-//	values[2]		= "GetKA"		// ***** need to put KA in cookie if not there
-//var server 	= ppp.getAKTLocal("server");
-//var port		= ppp.getAKTLocal("socket");
-var server 		= document.getElementById("server").value;
-var port 		= document.getElementById("port").value;
-document.getElementById("U5").value = u5B64;
-document.getElementById("K5").value = k5B64;
-document.getElementById("user").value = user;
-document.getElementById("pass").value = pass;
-sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+function login() {  // *****  will come here only if credentials is NOT set
+	var user = document.getElementById("username").value;  // *****  these come from the input form
+	var pass = document.getElementById("password").value;
+	var cm          = AKTCM;
+	var k5          = cm.makeK5(user, pass);
+	var u5          = cm.makeU5(user);
+	var u5B64       = AKTBase64.encode(u5);
+	var k5B64       = AKTBase64.encode(k5); 
+	console.log("528 U5B64=" + u5B64 + " \n   k5b64=" + k5B64);
+	var k5uniB64	= makeK5Uni(user, pass);		// *****  returned B64
+	//ppp.setAKTLocal("user", user, 8);
+	//ppp.setAKTLocal("pass", pass, 8);
+	//ppp.setAKTLocal("u5", u5B64, 8);
+	//ppp.setAKTLocal("k5", k5B64, 8);
+	//ppp.setAKTLocal("k5unib64", k5uniB64, 8);
+	addToPingStore("user", user);
+	addToPingStore("pass", pass);
+	addToPingStore("U5", u5B64);
+	addToPingStore("K5", k5B64);
+	addToPingStore("K5Uni", k5uniB64);
+	document.getElementById("user").value = user;
+	document.getElementById("pass").value = pass;
+	document.getElementById("U5").value = u5B64;
+	document.getElementById("K5").value = k5B64;
+	document.getElementById("K5Uni").value = k5uniB64;
+	uk5B64Store 	= k5uniB64;
+	k5B64Store 		= k5B64;
+	uStore			= user;
+	pStore			= pass;
+	console.log("407 k5uniB64=" + k5uniB64);
+	var variables 	= [], values = [];
+	variables[0]	= "AKTRequestID";
+	variables[1] 	= "U5";
+	variables[2] 	= "AKTAPIID";
+	values[0]    	= "AKTSFMUSER";
+	values[1]		= u5B64;
+	values[2]		= "Login02"
+	//if(!ppp.ifExistsAKTLocal("KA")) 
+	//	values[2]		= "GetKA"		// ***** need to put KA in cookie if not there
+	//var server 	= ppp.getAKTLocal("server");
+	//var port		= ppp.getAKTLocal("socket");
+	var server 		= document.getElementById("server03").value;
+	var port 		= document.getElementById("port03").value;
+	var server 		= getFromPingStore("server");
+	var port 		= getFromPingStore("socket");
+	addToPingStore("U5",u5B64)
+	addToPingStore("K5",u5B64)
+	addToPingStore("user",user)
+	addToPingStore("pass",pass)
+	document.getElementById("U5").value = u5B64;
+	document.getElementById("K5").value = k5B64;
+	document.getElementById("user").value = user;
+	document.getElementById("pass").value = pass;
+	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 //-->|AKTRequestID=AKTAUTHUSER|PSK=psk|EMAIL=email|CONTACTSHASH=hashB64|SVSQUOTABYTES=x|SVSQUOTABYTESUSED=y|
 	
 }
@@ -569,8 +598,8 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 	var cm          = AKTCM;
 	//var pbu5B64     = ppp.getAKTLocal("PBU5");
 	//var pb5kB64     = ppp.getAKTLocal("PB5K");
-	var pbu5B64     = document.getElementById("PBU5").value;
-	var pb5kB64     = document.getElementById("PB5K").value;
+	var pbu5B64     = getFromPingStore("PBU5");
+	var pb5kB64     = getFromPingStore("PB5K");
 	var pb5k 		= AKTBase64.decode(pb5kB64);
 	console.log("561 PBU5B64=" + pbu5B64 + " PBk5b64=" + pb5kB64);
 	var variables 	= [], values = [];
@@ -584,8 +613,8 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 	values[3]		= "DeleteU"
 	//var server 		= ppp.getAKTLocal("server");
 	//var port		= ppp.getAKTLocal("socket");
-	var server     	= document.getElementById("server").value;
-	var port     	= document.getElementById("port").value;
+	var server     	= getFromPingStore("server");
+	var port     	= getFromPingStore("socket");
 	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 	//-->|AKTRequestID=DELETE|SESSION=session|KPPP=kppp|AKTAPIID=DeleteU|
 		
@@ -594,9 +623,10 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 	function deleteUserFinal(){  // *****  Final step to permanently delete user from db
 		var email = document.getElementById("email").value;
 		var cm          = AKTCM;
-		var pbu5B64     = document.getElementById("PBU5").value;
-		var kppp     = document.getElementById("KPPP").value;
-		var session     = document.getElementById("SESSION").value;
+		var pbu5B64     = getFromPingStore("PBU5");
+		var kppp     	= getFromPingStore("KPPP");
+		var sessionB64     = getFromPingStore("SESSION");
+		var session 	= AKTBase64.decode(sessionB64);
 		var PBU5Enc		= encryptText(pbu5B64, session);
 		console.log("601 PBU5Enc=" + PBU5Enc );
 		var variables 	= [], values = [];
@@ -610,14 +640,14 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 		values[3]		= "DeleteKS"
 		//var server 		= ppp.getAKTLocal("server");
 		//var port		= ppp.getAKTLocal("socket");
-		var server     	= document.getElementById("server").value;
-		var port     	= document.getElementById("port").value;
+		var server     	= getFromPingStore("server");
+		var port     	= getFromPingStore("socket");
 		sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 		//-->|AKTRequestID=DELETE|SESSION=session|KPPP=kppp|AKTAPIID=DeleteU|
 			
 		}
 	function getSecurityQuestions(){
-		var pbu5B64     = document.getElementById("PBU5").value;
+		var pbu5B64     = getFromPingStore("PBU5");
 		console.log("621 PBU5=" + pbu5B64 );
 		var variables 	= [], values = [];
 		variables[0]	= "AKTRequestID";
@@ -626,13 +656,13 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 		values[0]    	= "GETQUESTIONS";
 		values[1]		= pbu5B64;
 		values[2]		= "UpdateU"
-		var server     	= document.getElementById("server").value;
-		var port     	= document.getElementById("port").value;
+		var server     	= getFromPingStore("server");
+		var port     	= getFromPingStore("port");
 		sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 	}	
 
 	function updateSecurityQuestions(){
-		var pbu5B64     = document.getElementById("PBU5").value;
+		var pbu5B64     = getFromPingStore("PBU5");
 		console.log("621 PBU5=" + PBU5 );
 		var variables 	= [], values = [];
 		variables[0]	= "AKTRequestID";
@@ -648,8 +678,8 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 		values[0]    	= "UPDATEQUESTIONS";
 		values[1]		= PBU5;
 		values[2]		= "Questions"
-		var server     	= document.getElementById("server").value;
-		var port     	= document.getElementById("port").value;
+		var server     	= getFromPingStore("server");
+		var port     	= getFromPingStore("socket");
 		sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 
 	}	
@@ -1260,16 +1290,30 @@ function processGetQuestionsForUpdate(actions){
 		act = actions[i].split("=");
 		console.log("1248 act=" + act[0]);
 		switch(act[0]){
-		case "Q":
-			const pb5kB64 = document.getElementById("PB5K").value;
-			var pb5k				= AKTBase64.decode(pb5kB64);
-			var encrypted = act[1];
-			var decrypted = decryptText(encrypted, pb5k);
-			console.log("1254 AUTH questions=" + decrypted);
-			document.getElementById("decrypted").value = decrypted;
-			getQuestions(1, decrypted);
-			getQuestions(2, decrypted); // *****  do this for now until get fill working
-			break;
+			case "KPPP":
+				addToPingStore("KPPP", act[1]);
+				break;
+			case "SESSION":
+				var pb5kB64		= getFromPingStore("PB5K");
+				var pb5k		= AKTBase64.decode(pb5kB64);
+				var session 	= decryptText(act[1], pb5k);
+				var sessionB64	= AKTBase64.encode(session);
+				addToPingStore("SESSION", sessionB64);
+				console.log("1651 session=" + sessionB64);
+				break;
+			case "AKTAPIID":
+				addToPingStore("AKTAPIID", act[1]);
+				break;
+			case "Q":
+				const pb5kB64 = getFromPingStore("PB5K");
+				var pb5k				= AKTBase64.decode(pb5kB64);
+				var encrypted = act[1];
+				var decrypted = decryptText(encrypted, pb5k);
+				console.log("1313 AUTH questions=" + decrypted);
+				addToPingStore("decrypted", decrypted);
+				getQuestions(1, decrypted);
+				getQuestions(2, decrypted); // *****  do this for now until get fill working
+				break;
 		}
 	}	
 }
@@ -1297,19 +1341,47 @@ function UpdateQuestionsFinal(actions){
 	var an1 = document.getElementById("Q1Answer").value;  // *****   first question selected
 	var an2 = document.getElementById("Q2Answer").value;  // *****  second question selected
 	  console.log("383 qn1=" + qn1 + " Q1=" + Q1);
-	console.log("384 qn1=" + qn2 + " Q2=" + Q2);
+	console.log("384 qn2=" + qn2 + " Q2=" + Q2);
 	console.log("385 pb===", pb);
 	console.log("386 an1====", an1);
 	console.log("387 an2====", an2);
 	var ks     = makeKS(pb, an1, an2);  		 // *****  ks is text encrypted
 	console.log("244 ks=" + ks );
-	  
+	var variables=[]; values =[];
+	variables[0] = "AKTRequestID";
+	variables[1] = "PBU5";
+	variables[2] = "KPPP";
+	variables[3] = "KS";
+	variables[4] = "QN1";
+	variables[5] = "QN2";
+	variables[6] = "Q1";
+	variables[7] = "Q2";
+	variables[8] = "AN1";
+	variables[9] = "AN2";
+	variables[10]= "AKTAPIID";
+	var an1 = document.getElementById("Q1Answer").value;  // *****  exclude the first question selected
+	var an2 = document.getElementById("Q2Answer").value;  // *****  exclude the first question selected
+	values[0] 			= "UPDATEQUESTIONS";
+	values[1] 			= encpbu5;
+	values[2] 			= kppp;
+	values[3] 			= ks;
+	values[12] 			= qn1;
+	values[13] 			= qn2;
+	values[18] 			= Q1;
+	values[19] 			= Q2;
+	values[16] 			= an1;
+	values[17] 			= an2;
+	values[17] 			= aktapiid;
+	var server     		= document.getElementById("server").value;
+	var port     		= document.getElementById("port").value;
+	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+  
 }
 
 function processQuestions() {
 	const codeVal = document.getElementById("verifyCodeVal").value;
 	if (document.getElementById("verifyCode").value.toLowerCase() === codeVal.toLowerCase()) {
-		const decrypted = document.getElementById("decrypted").value;
+		const decrypted = getFromPingStore("decrypted");
 		getQuestions(1, decrypted);
 		setDOMStyle("verifyCodeSection", 'none');
 	} else {
@@ -1436,12 +1508,13 @@ for(var i = 1; i<actions.length; i++){
    var bitArray   	= sjcl.hash.sha256.hash(pbu5);
    var svs    			= sjcl.codec.hex.fromBits(bitArray); 
 	console.log("1255 svs=" + svs);
-	//ppp.setAKTLocal("PBU5", pbu5B64);
-	//ppp.setAKTLocal("PB5K", pb5kB64); 
+	addToPingStore("PBU5", pbu5B64);
+	addToPingStore("PB5K", pb5kB64); 
+	addToPingStore("PB", pb1B64); 
 	document.getElementById("status").value = "user " + uid +" is logged in." ;
-	document.getElementById("PBU5").value 	= pbu5B64 ;
-	document.getElementById("PB5K").value 	= pb5kB64 ;
-	document.getElementById("PB").value 	= pb1B64 ;
+	//document.getElementById("PBU5").value 	= pbu5B64 ;
+	//document.getElementById("PB5K").value 	= pb5kB64 ;
+	//document.getElementById("PB").value 	= pb1B64 ;
 
 	 //location.href = "https://safemoon.com/";
 	//location.href = "https://www.uiscan.com/welcome.html";
@@ -1584,16 +1657,18 @@ function processDeleteUserFinal(actions){
 		console.log("1440 " + act[0] + "=" + act[1]);
 		switch(act[0]){
 			case "SESSION":
-				var pb5kB64		= document.getElementById("PB5K").value;
+				var pb5kB64		= getFromPingStore("PB5K");
 				var pb5k		= AKTBase64.decode(pb5kB64);
 				var session 	= decryptText(act[1], pb5k);
-				document.getElementById("SESSION").value = session;
+				var sessionB64	= AKTBase64.encode(session);
+				addToPingStore("SESSION", sessionB64);
+				console.log("1651 session=" + sessionB64);
 			break;
 			case "KPPP":
-				document.getElementById("KPPP").value = act[1];
+				addToPingStore("KPPP", act[1]);
 				break;
 			case "AKTAPIID":
-				document.getElementById("AKTAPIID").value = act[1];
+				addToPingStore("AKTAPIID", act[1]);
 				break;
 			case "UID":
 				UID = act[1];
@@ -1610,7 +1685,7 @@ function processDeleteUserFinal(actions){
 			console.log("1440 " + act[0] + "=" + act[1]);
 			switch(act[0]){
 				case "AKTAPIID":
-					document.getElementById("AKTAPIID").value = act[1];
+					addToPingStore("AKTAPIID", act[1]);
 					break;
 				case "UID":
 					UID = act[1];
@@ -2146,7 +2221,8 @@ var contacts=`{"contacts":[
    ],
    "unknown":[
    ]}`;
-/*
+
+   /*
 for(var key in errorCodes){
 	console.log("1026 key=" + key + " =" + errorCodes[key]);
 }

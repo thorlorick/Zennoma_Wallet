@@ -4,10 +4,29 @@
 	var toSend 			= "";
 	var ppp = CryptoKey;
 	ppp.initialize
+	var pingStore = new Map();
 	window.onload = function(){
 		var thisVariable = "Hello World!!!";
 		console.log("8 SOS " + thisVariable);
+		addToPingStore("one", 1);
+		addToPingStore("two", 2);
+		addToPingStore("one", 3);
+		addToPingStore("one", 5);
+		console.log("14 one="+getFromPingStore("one")); // ***** should give 5
+		console.log("16 two="+getFromPingStore("two")); // ***** should give 2
 	}
+
+function addToPingStore(key,value){
+	
+	 if(pingStore.has(key)) // true or false
+	 	pingStore.delete[key] ;
+		pingStore.set(key, value);
+}
+
+function getFromPingStore(key){
+	return pingStore.get(key);
+}
+
 function iceBerg(privHex, pubHex){  // *****  input as hex, public key will be 04xxx...yyyy
 	console.log("42 privHex=" + privHex + "<br>");
 	var priv = AKT.fromHex(privHex);
