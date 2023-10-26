@@ -539,7 +539,7 @@ function login() {  // *****  will come here only if credentials is NOT set
 	var user = document.getElementById("username").value;  // *****  these come from the input form
 	var pass = document.getElementById("password").value;
 	var server = document.getElementById("server03").value;
-	var socket = document.getElementById("socket03").value;
+	var socket = document.getElementById("port03").value;
 	addToPingStore("server", server);
 	addToPingStore("socket", socket);
 	var cm          = AKTCM;
@@ -559,11 +559,13 @@ function login() {  // *****  will come here only if credentials is NOT set
 	addToPingStore("U5", u5B64);
 	addToPingStore("K5", k5B64);
 	addToPingStore("K5Uni", k5uniB64);
+	/*
 	document.getElementById("user").value = user;
 	document.getElementById("pass").value = pass;
 	document.getElementById("U5").value = u5B64;
 	document.getElementById("K5").value = k5B64;
 	document.getElementById("K5Uni").value = k5uniB64;
+	*/
 	uk5B64Store 	= k5uniB64;
 	k5B64Store 		= k5B64;
 	uStore			= user;
@@ -588,10 +590,12 @@ function login() {  // *****  will come here only if credentials is NOT set
 	addToPingStore("K5",u5B64)
 	addToPingStore("user",user)
 	addToPingStore("pass",pass)
+	/*
 	document.getElementById("U5").value = u5B64;
 	document.getElementById("K5").value = k5B64;
 	document.getElementById("user").value = user;
 	document.getElementById("pass").value = pass;
+	*/
 	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 //-->|AKTRequestID=AKTAUTHUSER|PSK=psk|EMAIL=email|CONTACTSHASH=hashB64|SVSQUOTABYTES=x|SVSQUOTABYTESUSED=y|
 	
@@ -1488,8 +1492,8 @@ for(var i = 1; i<actions.length; i++){
 
 	//var k5B64 		= ppp.getAKTLocal("k5");
 	//var user 		= ppp.getAKTLocal("user");
-	var k5B64     = document.getElementById("K5").value;
-	var user     = document.getElementById("user").value;
+	var k5B64     = getFromPingStore("K5");
+	var user     = getFromPingStore("user");
 	
 	console.log("1047 k5B64=" + k5B64 + " user=" + user);
 	var pb1B64			=  getPBUsingK5Uni(KAEnc, uk5B64Store); // *****  returns B64

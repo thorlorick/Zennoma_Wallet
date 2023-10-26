@@ -83,7 +83,7 @@
 	    var hexpb		 = AKT.HEXFormat(pb);
 		var pbB64 = AKTBase64.encode(pb);
 		//ppp.setAKTLocal("pb", pb, 8);  // *****  set time for 8 hours, saved as hex
-		document.getElementById("PB").value = pbB64 ;
+		addToPingStore("PB", pbB64) ;
 	
 	    return pbB64;
 	}
