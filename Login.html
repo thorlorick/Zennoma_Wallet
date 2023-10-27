@@ -358,7 +358,7 @@ label {
 	<p id="title">Delete User -- Final Step Permanent</p>
 	  <form id="frmdelete"   >
 		<table id="deletetable">
-		  <tr><td>Email</td><td> <input type="text" id="email" name="email" value="abc@b.com"></td></tr> 
+		  <tr><td>Email</td><td> <input type="text" id="emailf" name="emailf" value="abc@b.com"></td></tr> 
 		 <tr><td colspan="2"><input id="deleteBTN" type="button" value="Delete Final" onclick="deleteUserFinal();"></td></tr>
 		 <tr><td colspan="2"><input id="stopBTN" type="button" value="Stop Socket" onclick="StopSocket();"></td></tr>
 		  </table>
@@ -369,7 +369,9 @@ label {
 	<p id="title">New Security Questions -- Fetch Questions</p>
 	  <form id="frmsecq"   >
 		<table id="secqtable">
-		 <tr><td colspan="2"><input id="getsecqBTN" type="button" value="Get Questions" onclick="getSecurityQuestions();"></td></tr>
+			<tr><td>Email</td><td> <input type="text" id="emailSQ" name="emailSQ" value="abc@b.com"></td></tr> 
+			<tr><td>Language</td><td> <input type="text" id="lang" name="lang" value="en"></td></tr> 
+			<tr><td colspan="2"><input id="getsecqBTN" type="button" value="Get Questions" onclick="getSecurityQuestions();"></td></tr>
 		  </table>
 	 </form>
 </div>

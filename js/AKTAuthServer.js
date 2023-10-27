@@ -656,14 +656,20 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 		}
 	function getSecurityQuestions(){
 		var pbu5B64     = getFromPingStore("PBU5");
+		var email = document.getElementById("emailSQ").value;
+		var lang = document.getElementById("lang").value;
 		console.log("621 PBU5=" + pbu5B64 );
 		var variables 	= [], values = [];
 		variables[0]	= "AKTRequestID";
 		variables[1] 	= "PBU5";
 		variables[2] 	= "AKTAPIID";
+		variables[3]	= "EMAIL"
+		variables[4]	= "LANG"
 		values[0]    	= "GETQUESTIONS";
 		values[1]		= pbu5B64;
 		values[2]		= "UpdateU"
+		values[3]		= email
+		values[4]		= lang
 		var server     	= getFromPingStore("server");
 		var port     	= getFromPingStore("port");
 		sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
@@ -1348,14 +1354,15 @@ function UpdateQuestionsFinal(actions){
 	var pb = AKTBase64.decode(pbB64);
 	var an1 = document.getElementById("Q1Answer").value;  // *****   first question selected
 	var an2 = document.getElementById("Q2Answer").value;  // *****  second question selected
-	  console.log("383 qn1=" + qn1 + " Q1=" + Q1);
-	console.log("384 qn2=" + qn2 + " Q2=" + Q2);
-	console.log("385 pb===", pb);
-	console.log("386 an1====", an1);
-	console.log("387 an2====", an2);
+	  console.log("1351 qn1=" + qn1 + " Q1=" + Q1);
+	console.log("1352 qn2=" + qn2 + " Q2=" + Q2);
+	console.log("1353 pb===", pb);
+	console.log("1354 an1====", an1);
+	console.log("1355 an2====", an2);
 	var ks     = makeKS(pb, an1, an2);  		 // *****  ks is text encrypted
-	console.log("244 ks=" + ks );
+	console.log("1357 ks=" + ks );
 	var pbu5B64	= getFromPingStore("PBU5");
+	console.log("1359 pbu5=" + pbu5B64);
 	var sessionB64	= getFromPingStore("SESSION");
 	var kppp		= getFromPingStore("KPPP");
 	session 		= AKTBase64.decode(sessionB64);
