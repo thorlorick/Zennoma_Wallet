@@ -1344,7 +1344,7 @@ function UpdateQuestionsFinal(actions){
 	var qn2      = tmp[0];
 	var Q2 	= tmp[1].trim();
 	var sec = 1;
-	var pbB64 = document.getElementById("PB").value;  // ***** 
+	var pbB64 = getFromPingStore("PB");  // ***** 
 	var pb = AKTBase64.decode(pbB64);
 	var an1 = document.getElementById("Q1Answer").value;  // *****   first question selected
 	var an2 = document.getElementById("Q2Answer").value;  // *****  second question selected
@@ -1691,7 +1691,7 @@ function processDeleteUserFinal(actions){
 		document.getElementById("status").value = "user " + UID + " is ready to delete." ;
 	}
 
-	function processDeleteUserFinished(actions){
+function processDeleteUserFinished(actions){
 		for(a of actions){
 			var act = a.split("=");
 			var UID = "";
@@ -1706,7 +1706,25 @@ function processDeleteUserFinal(actions){
 					}
 			}
 			document.getElementById("status").value = "user " + UID + " is permanently deleted." ;
+}
+
+function processUpdateQuestionsFinal(actions){
+	for(a of actions){
+		var act = a.split("=");
+		var UID = "";
+		console.log("1440 " + act[0] + "=" + act[1]);
+		switch(act[0]){
+			case "AKTAPIID":
+				addToPingStore("AKTAPIID", act[1]);
+				break;
+			case "UID":
+				UID = act[1];
+				break;
+				}
 		}
+		document.getElementById("status").value = "user " + UID + " Questions changed." ;
+}
+
 
 function processDeleteUser(actions){
 		for(a of actions){
