@@ -1676,6 +1676,7 @@ function processDeleteUserFinal(actions){
 				var sessionB64	= AKTBase64.encode(session);
 				addToPingStore("SESSION", sessionB64);
 				console.log("1651 session=" + sessionB64);
+				console.log("1679 PBU5=" + getFromPingStore("PBU5"));
 			break;
 			case "KPPP":
 				addToPingStore("KPPP", act[1]);
