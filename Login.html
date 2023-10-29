@@ -102,7 +102,13 @@ label {
  top: 50px;
  left: 100px;
  z-index: 2;
-}/* Form */
+}
+ #Q2Q{
+	display: none;
+ }
+	#Q2A{
+	display: none;
+ }/* Form */
 
 	input[type="text"],
 	input[type="password"],
@@ -423,11 +429,11 @@ label {
 		<div class="col-8">
 			<div class="mt-4"><label for="Q2A">Security Answer2:</label></div>
 			<div><input type="text" id="Q2Answer" placeholder="Answer 2" onfocus="showSubmit()"></div>
-		</div>
+			<table id="q1q2table">
+				<tr><td colspan="2"><input id="q1q2BTN" type="button" value="Update" onclick="UpdateQuestionsFinal();"></td></tr>
+				 </table>
+				</div>
 	</div>
-	<table id="q1q2table">
-		<tr><td colspan="2"><input id="q1q2BTN" type="button" value="Update" onclick="UpdateQuestionsFinal();"></td></tr>
-		 </table>
 
 </div>
 
