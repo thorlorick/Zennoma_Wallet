@@ -665,10 +665,12 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 		variables[2] 	= "AKTAPIID";
 		variables[3]	= "EMAIL"
 		variables[4]	= "LANG"
-		values[0]    	= "GETQUESTIONS";
+			values[0]    	= "GETQUESTIONS";
 		values[1]		= pbu5B64;
 		values[2]		= "UpdateU"
-		values[3]		= email
+		var pb5kB64     = getFromPingStore("PB5K");
+		var pb5k 		= AKTBase64.decode(pb5kB64);
+		values[3]		= encryptText(email, pb5k);
 		values[4]		= lang
 		var server     	= getFromPingStore("server");
 		var port     	= getFromPingStore("port");
@@ -1354,7 +1356,7 @@ function UpdateQuestionsFinal(actions){
 	var pb = AKTBase64.decode(pbB64);
 	var an1 = document.getElementById("Q1Answer").value;  // *****   first question selected
 	var an2 = document.getElementById("Q2Answer").value;  // *****  second question selected
-	  console.log("1351 qn1=" + qn1 + " Q1=" + Q1);
+	console.log("1351 qn1=" + qn1 + " Q1=" + Q1);
 	console.log("1352 qn2=" + qn2 + " Q2=" + Q2);
 	console.log("1353 pb===", pb);
 	console.log("1354 an1====", an1);
@@ -1376,21 +1378,21 @@ function UpdateQuestionsFinal(actions){
 	variables[5] 	= "QN2";
 	variables[6] 	= "Q1";
 	variables[7] 	= "Q2";
-	variables[8] 	= "AN1";
-	variables[9] 	= "AN2";
+	variables[8] 	= "A1";
+	variables[9] 	= "A2";
 	variables[10]	= "AKTAPIID";
 	var an1 		= document.getElementById("Q1Answer").value;  // *****  Get first answer
 	var an2 		= document.getElementById("Q2Answer").value;  // *****  get second answer
 	values[0] 			= "UPDATEQUESTIONS";
 	values[1] 			= encpbu5;
 	values[2] 			= kppp;
-	values[3] 			= ks;
-	values[4] 			= qn1;
-	values[5] 			= qn2;
-	values[6] 			= Q1;
-	values[7] 			= Q2;
-	values[8] 			= an1;
-	values[9] 			= an2;
+	values[3] 			= encryptText(ks,  session);
+	values[4] 			= encryptText(qn1, session);
+	values[5] 			= encryptText(qn2, session);
+	values[6] 			= encryptText(Q1,  session);
+	values[7] 			= encryptText(Q2,  session);
+	values[8] 			= encryptText(an1, session);
+	values[9] 			= encryptText(an2, session);
 	values[10] 			= "UpdateFinal";
 	var server     		= getFromPingStore("server");
 	var port     		= getFromPingStore("socket");
