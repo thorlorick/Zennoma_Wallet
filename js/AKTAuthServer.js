@@ -38,8 +38,8 @@ function setupServerAndPort(server){
 	}
 }
 function setupRegisterServer(server, socket){
-ppp.setAKTLocal("regserver", server, 8);
-ppp.setAKTLocal("regsocket", socket, 8);
+//ppp.setAKTLocal("regserver", server, 8);
+//ppp.setAKTLocal("regsocket", socket, 8);
 addToPingStore("regserver",server);
 addToPingStore("regsocket",socket);
 //AKTPPP01("register");
@@ -183,7 +183,7 @@ var compressed 	= compressPublicKey(publicKey);
 var iceKey		= iceBerg(privateKey, serPubKey);
 	
 //   console.log("45 pong=" + pong);
-var pingTo             = ppp.secondPing(pong);  // *****  compute the final ping
+//var pingTo             = ppp.secondPing(pong);  // *****  compute the final ping
 //   document.getElementById('server03').value = ppp.getAKTLocal("local");
 //   document.getElementById('socket03').value = ppp.getAKTLocal("localsocket");
 var emailRaw    	= document.getElementById("email03").value;
@@ -192,11 +192,11 @@ var email        = emailRaw.toLowerCase();
 var pppeMail     = iceBergEncryptText(iceKey,email);
 //    document.getElementById("email03").value     = pppeMail;
 console.log("72 email=" + email );
-ppp.setAKTLocal("email", email, 8);                  // *****  save email for later
+//ppp.setAKTLocal("email", email, 8);                  // *****  save email for later
 addToPingStore("email", email);
 console.log("4323432 validate Email==", validateEmail(email))
 
-document.getElementById("emailx").value = email;
+//document.getElementById("emailx").value = email;
 if(x=validateEmail(email)){
 	console.log("x=====",x);
    values[0]   	= "AKTSFMICE03";
@@ -204,8 +204,8 @@ if(x=validateEmail(email)){
    values[2]	= compressed
    values[3]    = "en";
    values[4] 	= aktapiid;
-	var server 	= ppp.getAKTLocal("regserver");
-	var port	= ppp.getAKTLocal("regsocket");
+	var server 	= getFromPingStore("regserver");
+	var port	= getFromPingStore("regsocket");
 	console.log("673 validate email");
    sendToWebSocket(variables,values, server, port);
 //-->|AKTRequestID=AKTSFMICE03|EMAIL=E|PUBKEY=pub|LANG=en|AKTAPIID=aktapiid|
@@ -308,14 +308,11 @@ function registerFinal07(){
 	console.log("validate_status==", validate_status);
 	if (!validate_status) return;
 
-
-
-
   var kfn                = "ZecureIT.uky";
 //   var emailRaw           = ppp.getAKTLocal("email");
-var emailRaw = document.getElementById("email03").value;
+var emailRaw = getFromPingStore("email");
   console.log("emailRaw=", emailRaw)
-  var phone              = ppp.getAKTLocal("phone");
+  var phone              = getFromPingStore("phone");
   console.log("phone=",phone)
   var email              = emailRaw.toLowerCase();
   var cm                 = AKTCM;
@@ -324,10 +321,10 @@ console.log("cm==", cm)
   var u5                 = cm.makeU5(username);
   var u5B64              = AKTBase64.encode(u5);
   var k5B64              = AKTBase64.encode(k5); 
-  console.log("198 u=" + username + " p=" + pass + " U5=" + u5B64);
+  console.log("32 u=" + username + " p=" + pass + " U5=" + u5B64);
   
-	ppp.setAKTLocal("u5", u5, 8);  // *****  hold the U5 for 8 hours
-	ppp.setAKTLocal("k5", k5, 8);  // *****  hold the K5 for 8 hours
+	//ppp.setAKTLocal("u5", u5, 8);  // *****  hold the U5 for 8 hours
+	//ppp.setAKTLocal("k5", k5, 8);  // *****  hold the K5 for 8 hours
 	addToPingStore("U5", u5);
 	addToPingStore("K5", k5);
 	var variables=[]; values =[];
@@ -357,7 +354,7 @@ console.log("cm==", cm)
 // *****  here we have a problem if we are replicating
 // 
   if(document.getElementById("replicate").value == "true"){
-	  var pb = ppp.getAKTLocal("pb");
+	  var pb = getFromPingStore("pb");  // *****  how did this get to pingstore
 	  console.log("347 pb replicate=", pb)
   }else {
 	  var pbHex 		= mineCredentialsPB(username, pass);
@@ -369,7 +366,7 @@ console.log("cm==", cm)
 		var bitArray  	= sjcl.hash.sha256.hash(pb); // ***** bitData is an object
 		var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
 	  	console.log("357 hashHex=" + hashHex);
-	  
+  
   }
   
   var Xqn1 = document.getElementById("Q1").value;  // *****  exclude the first question selected
@@ -377,9 +374,9 @@ console.log("cm==", cm)
 	Xqn1 = "36=" + document.getElementById("customQ1Input").value;
   }
   console.log("234 AUTH Xqn1=" + Xqn1);
-  var tmp      = Xqn1.split("=");
-  var qn1      = tmp[0];
-  var Q1 	= tmp[1].trim();
+  var tmp      	= Xqn1.split("=");
+  var qn1      	= tmp[0];
+  var Q1 		= tmp[1].trim();
 
   
 //	  var qn2 = document.getElementById("Q2").value;  // *****  exclude the first question selected
@@ -388,9 +385,9 @@ console.log("cm==", cm)
 	Xqn2 = "37=" + document.getElementById("customQ2Input").value;
   }
   console.log("243 AUTH Xqn2=" + Xqn2);
-  var tmp      = Xqn2.split("=");
-  var qn2      = tmp[0];
-  var Q2 	= tmp[1].trim();
+  var tmp      	= Xqn2.split("=");
+  var qn2      	= tmp[0];
+  var Q2 		= tmp[1].trim();
  
   
   var sec = 1;
@@ -401,108 +398,108 @@ console.log("cm==", cm)
   console.log("387 an2====", an2);
 //  var ks     = makeKSWeb(pb, an1, an2);  // *****  This is early version 
   var ks     = makeKS(pb, an1, an2);  		 // *****  ks is text encrypted
-  console.log("244 ks=" + ks );
+  console.log("401 ks=" + ks );
   if(document.getElementById("qact").value =="1"){
-	  updateKS(ks, qn1, an1, qn2, an2, "local");
+	  	(ks, qn1, an1, qn2, an2, "local");
   } else {
-	  var pbrev 	= reverse(pb);
-	  console.log("57732 pbrev==", pbrev);
-	  var pbB64     = AKTBase64.encode(pb); 
-	  var hexu5 	= AKT.HEXFormat(u5);
-	  var hexk5 	= AKT.HEXFormat(k5);
-	  var hexnorm 	= AKT.HEXFormat(pb);
-	  var hexrev 	= AKT.HEXFormat(pbrev);
-	  sha256     	= AKTSha256;
-	  var pbu5   	= AKTSha1.GetHash(pb);		// *****  pbu5 is sha1 to be consistent with u5
-	  var pbu5B64 	= AKTBase64.encode(pbu5);
-	  var revWord = "";
-	  revWord += pbrev;
-	  var bitArray   	= sjcl.hash.sha256.hash(revWord);
-	  var pb5kHex    	= sjcl.codec.hex.fromBits(bitArray); 
-	  var pb5k		= AKTSha256.fromHex(pb5kHex);
-	  var pb5kB64 	= AKTBase64.encode(pb5k);
-	  var hexpb5k 	= AKT.HEXFormat(pb5k);
-  console.log("263 pb5k=" + pb5kHex );
-	 var ka     		= makeKA(pb, username, pass);  // *****  pb --> uK5
-	 var upkeyword 	= "";
-	 var error 			= false;
-	  var upkey  			= getRandomKey(32);
-	  upkeyword 			+= upkey;
-	  var bitArray   		= sjcl.hash.sha256.hash(upkeyword); // ***** bitData is an object
-	  var hashHex 		= sjcl.codec.hex.fromBits(bitArray);
-	  var upkeyhash 		= AKTSha256.fromHex(hashHex);
-	  var psk    			= getRandomKey(32);
-	  ppp.setAKTLocal("username",username, 8); 
-	  ppp.setAKTLocal("email",email, 8); 
-	  ppp.setAKTLocal("password",pass, 8);
-	  addToPingStore("username",username);
-	  addToPingStore("email",email);
-	  addToPingStore("password",pass);
-	  var sec = "1";
-	  var anonEmail 		= makeAnonEmail(email);
-	localPrivateKey 	= makePrivateKey();
-	var publicKey  		= makePublicKey(localPrivateKey);
-	var iceKey			= iceBerg(localPrivateKey, serPubKey);
-	var compressed		= compressPublicKey(publicKey);
-	console.log("293 pubKey=" + compressed);
-	  var EMAILppp    	= iceBergEncryptText(iceKey,anonEmail);
-	  var phoneppp    	= iceBergEncryptText(iceKey," ");
-	  var U5ppp       	= iceBergEncryptText(iceKey,u5B64);
-	  var K5ppp       	= iceBergEncryptText(iceKey,k5);
-	  var pbU5ppp     	= iceBergEncryptText(iceKey,pbu5);
-	  var pb5Kppp    		= iceBergEncryptText(iceKey,pb5k);
-	  var upKeyppp    	= iceBergEncryptText(iceKey,upkey);
-	  var upKeyHashppp 	= iceBergEncryptText(iceKey,upkeyhash);
-	  var KAppp        	= iceBergEncryptText(iceKey,ka);
-	  var KSppp        	= iceBergEncryptText(iceKey,ks);
-	  var KFNppp       	= iceBergEncryptText(iceKey,kfn);
-	  var secppp       	= iceBergEncryptText(iceKey,sec);
-	 var pppPsk       	= iceBergEncryptText(iceKey,psk);
-	  var QN1ppp       	= iceBergEncryptText(iceKey,qn1);
-	  var QN2ppp          = iceBergEncryptText(iceKey,qn2);
-	var Q1ppp       	= iceBergEncryptText(iceKey,Q1);
-	var Q2ppp        	= iceBergEncryptText(iceKey,Q2);
-	  var an1ppp          = iceBergEncryptText(iceKey,an1);
-	  var an2ppp          = iceBergEncryptText(iceKey,an2);
-	  var Uppp            = iceBergEncryptText(iceKey,username);
-	  var Pppp            = iceBergEncryptText(iceKey,pass);
+		var pbrev 	= reverse(pb);
+		console.log("57732 pbrev==", pbrev);
+		var pbB64     = AKTBase64.encode(pb); 
+		var hexu5 	= AKT.HEXFormat(u5);
+		var hexk5 	= AKT.HEXFormat(k5);
+		var hexnorm 	= AKT.HEXFormat(pb);
+		var hexrev 	= AKT.HEXFormat(pbrev);
+		sha256     	= AKTSha256;
+		var pbu5   	= AKTSha1.GetHash(pb);		// *****  pbu5 is sha1 to be consistent with u5
+		var pbu5B64 	= AKTBase64.encode(pbu5);
+		var revWord = "";
+		revWord += pbrev;
+		var bitArray   	= sjcl.hash.sha256.hash(revWord);
+		var pb5kHex    	= sjcl.codec.hex.fromBits(bitArray); 
+		var pb5k		= AKTSha256.fromHex(pb5kHex);
+		var pb5kB64 	= AKTBase64.encode(pb5k);
+		var hexpb5k 	= AKT.HEXFormat(pb5k);
+		console.log("263 pb5k=" + pb5kHex );
+		var ka     		= makeKA(pb, username, pass);  // *****  pb --> uK5
+		var upkeyword 	= "";
+		var error 			= false;
+		 var upkey  			= getRandomKey(32);
+		 upkeyword 			+= upkey;
+		 var bitArray   		= sjcl.hash.sha256.hash(upkeyword); // ***** bitData is an object
+		 var hashHex 		= sjcl.codec.hex.fromBits(bitArray);
+		 var upkeyhash 		= AKTSha256.fromHex(hashHex);
+		 var psk    			= getRandomKey(32);
+		 //ppp.setAKTLocal("username",username, 8); 
+		 //ppp.setAKTLocal("email",email, 8); 
+		 //ppp.setAKTLocal("password",pass, 8);
+		 addToPingStore("username",username);
+		 addToPingStore("email",email);
+		 addToPingStore("password",pass);
+		 var sec = "1";
+		 var anonEmail 		= makeAnonEmail(email);
+	   	 localPrivateKey 	= makePrivateKey();
+	   	 var publicKey  	= makePublicKey(localPrivateKey);
+	   	 var iceKey			= iceBerg(localPrivateKey, serPubKey);
+	   	 var compressed		= compressPublicKey(publicKey);
+	   	 console.log("444 pubKey=" + compressed);
+		 var EMAILppp    	= iceBergEncryptText(iceKey,anonEmail);
+		 var phoneppp    	= iceBergEncryptText(iceKey," ");
+		 var U5ppp       	= iceBergEncryptText(iceKey,u5B64);
+		 var K5ppp       	= iceBergEncryptText(iceKey,k5);
+		 var pbU5ppp     	= iceBergEncryptText(iceKey,pbu5);
+		 var pb5Kppp    	= iceBergEncryptText(iceKey,pb5k);
+		 var upKeyppp    	= iceBergEncryptText(iceKey,upkey);
+		 var upKeyHashppp 	= iceBergEncryptText(iceKey,upkeyhash);
+		 var KAppp        	= iceBergEncryptText(iceKey,ka);
+		 var KSppp        	= iceBergEncryptText(iceKey,ks);
+		 var KFNppp       	= iceBergEncryptText(iceKey,kfn);
+		 var secppp       	= iceBergEncryptText(iceKey,sec);
+		 var pppPsk       	= iceBergEncryptText(iceKey,psk);
+		 var QN1ppp       	= iceBergEncryptText(iceKey,qn1);
+		 var QN2ppp         = iceBergEncryptText(iceKey,qn2);
+	     var Q1ppp       	= iceBergEncryptText(iceKey,Q1);
+	     var Q2ppp        	= iceBergEncryptText(iceKey,Q2);
+		 var an1ppp         = iceBergEncryptText(iceKey,an1);
+	  	 var an2ppp         = iceBergEncryptText(iceKey,an2);
+	  	 var Uppp           = iceBergEncryptText(iceKey,username);
+	  	 var Pppp           = iceBergEncryptText(iceKey,pass);
 	  
 //	  	var kppp               = ppp.getAKTLocal("kppp");
-	values[0] 			= "AKTSFMReg01";
-	values[1] 			= EMAILppp;
-	values[2] 			= KAppp;
-	values[3] 			= secppp;
-	values[4] 			= KSppp;
-	values[5] 			= U5ppp;
-	values[6] 			= pbU5ppp;
-	values[7] 			= pb5Kppp;
-	values[8] 			= upKeyppp;
-	values[9] 			= upKeyHashppp;
-	values[10]			= "SFMReg01";
-	values[11] 			= KFNppp;
-	values[12] 			= QN1ppp;
-	values[13] 			= QN2ppp;
-	values[14] 			= pppPsk;
-	values[15] 			= K5ppp;
-	values[16] 			= an1ppp;
-	values[17] 			= an2ppp;
-	values[18] 			= Q1ppp;
-	values[19] 			= Q2ppp;
-	values[20] 			= Uppp;
-	values[21] 			= Pppp;
-	
-	var server 	= ppp.getAKTLocal("regserver");
-	var port	= ppp.getAKTLocal("regsocket");
-	makeForWebSocket(variables,values, server, port);
-
-	var i 				= toSend.indexOf("|");
-	var left  			= toSend.substring(0, i);
-	var right 			= toSend.substring(i, toSend.length);
-	toSend 				= left + "," + compressed + right;
-	console.log("401 toSend=" + toSend);
-	sendOnOpen();
-	//|AKTRequestID=AKTReg02|PONG=NAK| AKTAPIID="GR8Reg01"|
-  }
+	  	 values[0] 			= "AKTSFMReg01";
+		 values[1] 			= EMAILppp;
+		 values[2] 			= KAppp;
+		 values[3] 			= secppp;
+		 values[4] 			= KSppp;
+		 values[5] 			= U5ppp;
+		 values[6] 			= pbU5ppp;
+		 values[7] 			= pb5Kppp;
+		 values[8] 			= upKeyppp;
+		 values[9] 			= upKeyHashppp;
+		 values[10]			= "SFMReg01";
+		 values[11] 		= KFNppp;
+		 values[12] 		= QN1ppp;
+		 values[13] 		= QN2ppp;
+		 values[14] 		= pppPsk;
+		 values[15] 		= K5ppp;
+		 values[16] 		= an1ppp;
+		 values[17] 		= an2ppp;
+		 values[18] 		= Q1ppp;
+		 values[19] 		= Q2ppp;
+		 values[20] 		= Uppp;
+		 values[21] 		= Pppp;
+		 
+		 var server 		= getFromPingStore("regserver");
+		 var port			= getFromPingStore("regsocket");
+		 makeForWebSocket(variables,values, server, port);
+	 
+		 var i 				= toSend.indexOf("|");
+		 var left  			= toSend.substring(0, i);
+		 var right 			= toSend.substring(i, toSend.length);
+		 toSend 			= left + "," + compressed + right;
+		 console.log("401 toSend=" + toSend);
+		 sendOnOpen();
+		 //|AKTRequestID=AKTReg02|PONG=NAK| AKTAPIID="GR8Reg01"|
+  	}
 }
 
 function AKTAuthUser(aktapiid){
@@ -1273,12 +1270,15 @@ for(var i = 1; i<actions.length; i++){
 		var iceKey		= iceBerg(localPrivateKey, serPubKey);
 		var decrypted = iceBergDecryptText(iceKey, pong);
 		console.log("914 AUTH questions=" + decrypted);
+		addToPingStore("decrypted", decrypted);
 //	        var decrypted          = ppp.decryptUserData(pong);
 		break;
 	case "VERIFYCODE":
-		ppp.setAKTLocal("kppp", act[1], 8);
+		//ppp.setAKTLocal("kppp", act[1], 8);
+		addToPingStore("kppp", act[1]);
 		console.log("919 AUTH verify code ========================" + act[1]);
-		document.getElementById("verifyCodeVal").value =  act[1];
+//		document.getElementById("verifyCodeVal").value =  act[1];
+		addToPingStore("verifyCodeVal", act[1]);
 		break;
 	case "AKTAPIID":
 		var from = act[1];
@@ -1401,8 +1401,9 @@ function UpdateQuestionsFinal(actions){
 }
 
 function processQuestions() {
-	const codeVal = document.getElementById("verifyCodeVal").value;
-	if (document.getElementById("verifyCode").value.toLowerCase() === codeVal.toLowerCase()) {
+	const codeVal = document.getElementById("verifyCode").value;
+	console.log("1407 codeVal=" + codeVal);
+	if (getFromPingStore("verifyCodeVal").toLowerCase() === codeVal.toLowerCase()) {
 		const decrypted = getFromPingStore("decrypted");
 		getQuestions(1, decrypted);
 		setDOMStyle("verifyCodeSection", 'none');
@@ -1859,6 +1860,7 @@ function showSubmit() {
 }
 
 function getQuestions(action, decrypted) {
+	console.log("1865 decrypted=" + decrypted)
 	if(action == 1)
 	{
 //     var decrypted          = "1=A|2=B|3=C|4=D|5=E|6=F|7=G|";
