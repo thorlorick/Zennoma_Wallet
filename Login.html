@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+<style>
+	body, input, select, textarea {
+		color: #474747;
+		font-family: 'Source Sans Pro', sans-serif;
+		font-size: 12pt;
+		font-weight: 300;
+		line-height: 1.65em;
+	}
+	tr {
+    	margin-left: 10px;
+    	height: 30px;
+	}
+	#RegTable td.alt {
+    	width: 100px;
+    }
+label {
+    color: maroon;
+    margin-left: 10px;
+    height: 20px;
+}
+#Cell {
+    color: maroon;
+    margin-left: 10px;
+    height: 20px;
+}
+
+#Email {
+    color: maroon;
+    margin-left: 10px;
+    height: 20px;
+} 
+
+#initial {
+ display: none;
+ position: absolute;
+ top: 650px;
+ left: 100px;
+ z-index: 2;
+}/* Form */
+
+#login {
+ display: table-row;
+ position: absolute;
+ top: 100px;
+ left: 100px;
+ z-index: 2;
+}
+
+#header {
+ display: none;
+ position: absolute;
+ top: 100px;
+ left: 100px;
+ z-index: 2;
+}
+
+#utilities {
+ display: table-row;
+ position: absolute;
+ top: 300px;
+ left: 100px;
+ z-index: 2;
+}
+
+#delete {
+ display: table-row;
+ position: absolute;
+ top: 450px;
+ left: 100px;
+ z-index: 2;
+}
+#submitIt {
+ display: none;
+ position: absolute;
+ top: 800px;
+ left: 450px;
+ z-index: 2;
+}
+#getSecQ {
+ display: table-row;
+ position: absolute;
+ top: 100px;
+ left: 450px;
+ z-index: 2;
+}
+#questionPart {
+ display: table-row;
+ position: absolute;
+ top: 350px;
+ left: 450px;
+ z-index: 2;
+}
+
+#display {
+ display: table-row;
+ position: absolute;
+ top: 50px;
+ left: 100px;
+ z-index: 2;
+}
+ #Q2Q{
+	display: none;
+ }
+	#Q2A{
+	display: none;
+ }/* Form */
+
+	input[type="text"],
+	input[type="password"],
+	input[type="email"],
+	textarea {
+		-moz-appearance: none;
+		-webkit-appearance: none;
+		-o-appearance: none;
+		-ms-appearance: none;
+		appearance: none;
+		-moz-transition: border-color 0.2s ease-in-out;
+		-webkit-transition: border-color 0.2s ease-in-out;
+		-o-transition: border-color 0.2s ease-in-out;
+		-ms-transition: border-color 0.2s ease-in-out;
+		transition: border-color 0.2s ease-in-out;
+		background: #fff;
+		border: solid 1px #e0e0e0;
+		border-radius: 5px;
+		color: inherit;
+		display: block;
+		outline: 0;
+		padding: 0.75em;
+		text-decoration: none;
+		width: 100%;
+	}
+		input[type="text"]:focus,
+		input[type="password"]:focus,
+		input[type="email"]:focus,
+		textarea:focus {
+			border-color: #038c13;
+		}
+
+	input[type="text"],
+	input[type="password"],
+	input[type="email"] {
+		line-height: 1em;
+	}
+
+	input[type=button] {
+    padding:10px 15px; 
+    background:#3e779d;
+    color: #fff; 
+    border:0 none;
+    cursor:pointer;
+    -webkit-border-radius: 5px;
+    border-radius: 5px; 
+}
+
+	label {
+		display: block;
+		color: inherit;
+		font-weight: 600;
+		line-height: 1.75em;
+		margin-bottom: 0.5em;
+	}
+
+	::-webkit-input-placeholder {
+		color: #999999;
+		position: relative;
+		top: 3px;
+	}
+
+	:-moz-placeholder {
+		color: #999999;
+	}
+
+	::-moz-placeholder {
+		color: #999999;
+	}
+
+	:-ms-input-placeholder {
+		color: #999999;
+	}
+
+	.formerize-placeholder {
+		color: #999999;
+	}
+
+/* Header */
+
+	#header {
+		text-align: center;
+		padding: 0 0 0 0;
+		background-color: #000000;
+/*		background-image: url("images/bg02.png"), url("images/bg02.png"), url("images/bg01.png"); */
+		background-position: top left,					top left,					top left;
+		background-size: 100% 6em,					100% 6em,					auto;
+		background-repeat: no-repeat,					no-repeat,					repeat;
+	}
+
+		#header h1 {
+			padding: 0 0 2.75em 0;
+			margin: 0;
+		}
+
+			#header h1 a {
+				font-size: 1.5em;
+				letter-spacing: -0.025em;
+				border: 0;
+			}
+
+	#nav {
+		cursor: default;
+		background-color: #000000;
+		background-image: -moz-linear-gradient(top, rgba(0,0,0,0), rgba(0,0,0,0.3)), url("images/bg01.png");
+		background-image: -webkit-linear-gradient(top, rgba(0,0,0,0), rgba(0,0,0,0.3)), url("images/bg01.png");
+		background-image: -o-linear-gradient(top, rgba(0,0,0,0), rgba(0,0,0,0.3)), url("images/bg01.png");
+		background-image: -ms-linear-gradient(top, rgba(0,0,0,0), rgba(0,0,0,0.3)), url("images/bg01.png");
+		background-image: linear-gradient(top, rgba(0,0,0,0), rgba(0,0,0,0.3)), url("images/bg01.png");
+		padding: 0;
+	}
+
+		#nav:after {
+			content: '';
+			display: block;
+			width: 100%;
+			height: 0.75em;
+			background-color: #038c13;
+			background-image: url("images/bg01.png");
+		}
+
+		#nav > ul {
+			margin: 0;
+		}
+
+			#nav > ul > li {
+				position: relative;
+				display: inline-block;
+				margin-left: 1em;
+			}
+
+				#nav > ul > li a {
+					color: #c0c0c0;
+					text-decoration: none;
+					border: 0;
+					display: block;
+					padding: 1.5em 0.5em 1.35em 0.5em;
+				}
+
+				#nav > ul > li:first-child {
+					margin-left: 0;
+				}
+
+				#nav > ul > li:hover a {
+					color: #fff;
+				}
+
+				#nav > ul > li.current {
+					font-weight: 600;
+				}
+
+					#nav > ul > li.current:before {
+						-moz-transform: rotateZ(45deg);
+						-webkit-transform: rotateZ(45deg);
+						-o-transform: rotateZ(45deg);
+						-ms-transform: rotateZ(45deg);
+						transform: rotateZ(45deg);
+						width: 0.75em;
+						height: 0.75em;
+						content: '';
+						display: block;
+						position: absolute;
+						bottom: -0.5em;
+						left: 50%;
+						margin-left: -0.375em;
+						background-color: #038c13;
+						background-image: url("images/bg01.png");
+					}
+
+					#nav > ul > li.current a {
+						color: #fff;
+					}
+
+				#nav > ul > li.active a {
+					color: #fff;
+				}
+
+				#nav > ul > li > ul {
+					display: none;
+				}
+
+
+</style>
+
+</head>
+	<script src="https://use.fontawesome.com/0a5d40364b.js"></script>
+	<script src="js/AKTO.js"></script>
+	<script src="js/AKTAuthServer.js"></script>
+	<script src="js/AKTSafeProxy.js"></script>
+	<script src="js/Secp256k1.js"></script>
+	<script src="js/SOS.js"></script>
+	<script src="js/AKTUtils.js"></script><body>
+		<script>
+			//     var wsUri = 'wss://key.akcode.com:12317'
+			 //   var wsUri = 'wss://safemoon.akcode.com:12317'
+				 var wsUri = "wss://sostest1.akcode.com:12317";
+			//	 var wsUri = "wss://sostest1.akcode.com:12315";
+				 //var wsUri = "wss://sostest1.akcode.com:12318";
+			  </script>		
+<div id=initial>
+            <table>
+		  <tr><td>Username</td><td> <input type="text" id="usertest" name="usertest" value="username"></td></tr>
+		  <tr><td>Password</td><td> <input type="text" id="passtest" name="passtest" value="Password1#"></td></tr>
+            </table>
+			<button onClick="login();">Login</button>
+            <button onClick="proxy.logout();">Logout</button>
+           <button onClick="checkGetKC();">check get KA</button><br>
+            
+</div>
+
+<div id = "header">
+        <p>
+            <button onClick="proxy.login();">Connect</button>
+            <button onClick="proxy.logout();">Disconnect</button>
+            <button onClick="proxy.getStatus();">State</button>
+            <button onClick="getCookie('credentials');">get Cookie</button>
+            <button onClick="deleteAllCookies();">delete all Cookies</button>
+        </p>
+</div>  
+   
+ <div id="display">
+        <form id="frmdisplay">
+        <table "displaytable">
+<!-- 		  <tr><td>Status</td><td> <input type="textbox" width="600" id="status" name="status" value=""></td></tr>
+ -->
+            <textarea id="status" style="width:600px;height:20px;"></textarea>
+        </table>
+        </form>
+</div>
+
+<div id="login">
+     <p id="title">Aegis Systems Login</p>
+       <form id="frmlogin"   >
+     	<table id="logintable">
+		  <tr><td>Username</td><td> <input type="text" id="username" name="user" value="username"></td></tr>
+		  <tr><td>Password</td><td> <input type="text" id="password" name="pass" value="Password1#"></td></tr>
+   	  	  <tr><td colspan="2"><input id="LoginBTN" type="button" value="Login" onclick="login();"></td></tr>
+   		</table>
+      </form>
+</div>
+
+<div id="utilities">
+     <p id="title">Delete User -- First Step</p>
+       <form id="frmlogin"   >
+     	<table id="logintable">
+ 		  <tr><td>Email</td><td> <input type="text" id="email" name="email" value="abc@b.com"></td></tr> 
+		  <tr><td colspan="2"><input id="testBTN" type="button" value="Delete" onclick="deleteUser();"></td></tr>
+   		</table>
+      </form>
+</div>
+
+<div id="delete">
+	<p id="title">Delete User -- Final Step Permanent</p>
+	  <form id="frmdelete"   >
+		<table id="deletetable">
+		  <tr><td>Email</td><td> <input type="text" id="emailf" name="emailf" value="abc@b.com"></td></tr> 
+		 <tr><td colspan="2"><input id="deleteBTN" type="button" value="Delete Final" onclick="deleteUserFinal();"></td></tr>
+		 <tr><td colspan="2"><input id="stopBTN" type="button" value="Stop Socket" onclick="StopSocket();"></td></tr>
+		  </table>
+	 </form>
+</div>
+
+<div id="getSecQ">
+	<p id="title">New Security Questions -- Fetch Questions</p>
+	  <form id="frmsecq"   >
+		<table id="secqtable">
+			<tr><td>Email</td><td> <input type="text" id="emailSQ" name="emailSQ" value="abc@b.com"></td></tr> 
+			<tr><td>Language</td><td> <input type="text" id="lang" name="lang" value="en"></td></tr> 
+			<tr><td colspan="2"><input id="getsecqBTN" type="button" value="Get Questions" onclick="getSecurityQuestions();"></td></tr>
+		  </table>
+	 </form>
+</div>
+<div id="questionPart" class="container">
+	<p id="title">New Security Questions -- Answer Questions</p>
+	<div class="row justify-center">
+		<div class="col-8">					
+			<div class="mt-4"><label for="Q1">Security Question 1:</label></div>	
+			<div class="relative">
+				<input type="text" id="customQ1Input" placeholder="Create my own question 1" value="" autofocus>
+				<select id="Q1" onchange="createQueston1()" class="py-3 w-full">
+					<option id="customQ1">customQ1</option>
+					<option id="Q1a1" selected>Q1a1</option>
+					<option id="Q1a2">Q1a2</option>
+					<option id="Q1a3">Q1a3</option>
+					<option id="Q1a4">Q1a4</option>
+					<option id="Q1a5">Q1a5</option>
+					<option id="Q1a6">Q1a6</option>
+					<option id="Q1a7">Q1a7</option>
+				</select>
+			</div>
+		</div>
+	</div>
+
+	<div class="row justify-center">
+		<div class="col-8">
+			<div class="mt-4"><label for="Q1A">Security Answer:</label></div>
+			<div><input type="text" id="Q1Answer" placeholder="Answer 1" onfocus="getQuestions(2, 2)"></div>
+		</div>
+	</div>
+
+	<div id="Q2Q" class="row justify-center">
+		<div class="col-8">
+			<div class="mt-4"> <label for="Q2">Security Question2:</label></div>
+			<div class="relative">
+				<input type="text" id="customQ2Input" placeholder="Create my own question 2" value="" autofocus>
+				<select id="Q2" onchange="createQueston2()" class="py-3 w-full">
+					<option id="customQ2">customQ2</option>
+					<option id="Q2a1" selected>Q2a1</option>
+					<option id="Q2a2">Q2a2</option>
+					<option id="Q2a3">Q2a3</option>
+					<option id="Q2a4">Q2a4</option>
+					<option id="Q2a5">Q2a5</option>
+					<option id="Q2a6">Q2a6</option>
+					<option id="Q2a7">Q2a7</option>
+				</select>
+			</div>
+		</div>
+	</div>
+	<div id="Q2A"  class="row justify-center">
+		<div class="col-8">
+			<div class="mt-4"><label for="Q2A">Security Answer2:</label></div>
+			<div><input type="text" id="Q2Answer" placeholder="Answer 2" onfocus="showSubmit()"></div>
+			<table id="q1q2table">
+				<tr><td colspan="2"><input id="q1q2BTN" type="button" value="Update" onclick="UpdateQuestionsFinal();"></td></tr>
+				 </table>
+				</div>
+	</div>
+
+</div>
+
+<div id="submitIt" class="container">				
+	<!-- <div class="row"><a "registerFinal07(7);"> </a></div> -->
+	<div class="row justify-center mt-4">	
+		<div id="validate_status" class="text-red-500"></div>
+	</div>
+	
+	<div id="result_status" class="text-red-500 text-center"></div>
+	<div class="row justify-center mt-4">			
+		<input type="button" id="regFinal" value="Finalize Registration Here" onclick="registerFinal07('reg07');">
+		<input type="hidden" id="qact" name="qact" value="0">
+	</div>
+</div>
+
+
+</form>
+</div>
+
+<div id="variables">
+	<table id="topForm">
+		<form id="frmping03"   >
+			<!--
+		   <input type="hidden" id = "EMAILIN" 	name="EMAILIN" value="">
+		   <input type="hidden" id = "PBU5" 	name="PBU5" value=""> 
+		   <input type="hidden" id = "PB5K" 	name="PB5K"   value="">
+		   <input type="hidden" id = "AKTAPIID" name="AKTAPIID"   value="">
+		   <input type="hidden" id = "KPPP" 	name="KPPP" value="">         
+		   <input type="hidden" id = "SESSION" 	name="SESSION" value="">         
+		   <input type="hidden" id = "U5" 		name="U5" value="">         
+		   <input type="hidden" id = "K5" 		name="K5" value="">         
+		   <input type="hidden" id = "PB" 		name="PB" value="">         
+		   <input type="hidden" id = "user" 	name="user" value="">         
+		   <input type="hidden" id = "pass" 	name="pass" value="">         
+		   <input type="hidden" id = "K5Uni" 	name="server" value="">         
+		   <input type="hidden" id = "decrypted" 	name="decrypted" value="">  
+		   -->       
+		   <input type="hidden" id = "server03" 	name="server" value="127.0.0.1">         
+		   <input type="hidden" id = "port03" 	name="port" value="12312">         
+    </table>
+  
+</div>
+</body>
+</html>
