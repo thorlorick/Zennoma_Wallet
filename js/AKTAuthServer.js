@@ -167,7 +167,7 @@ if(x=validateEmail(email)){
 }
 
 function AKTSFMICE03(aktapiid) {
-console.log("7676767-AKTSFMICE03------------------------");
+console.log("170----AKTSFMICE03------------------------");
 var variables = [], values = [];
 variables[0] 	= "AKTRequestID";
 variables[1] 	= "EMAIL";
