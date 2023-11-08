@@ -14,6 +14,20 @@
 		addToPingStore("one", 5);
 		console.log("14 one="+getFromPingStore("one")); // ***** should give 5
 		console.log("16 two="+getFromPingStore("two")); // ***** should give 2
+		var key = "abcdefghijklmnopqrstuvwxyz123456"
+		var test1 = AKTBase64.encode(key)
+		var test2 = AKTBase64.decode(test1)
+		console.log("20 test1=" + test1, " test2=" + test2);
+		var PB5KB64 = "py1yNauX04NSLUAey9M[v.UtnFl.wVzJO.QRPi52tnk]"
+		var test3 = AKTBase64.decode(PB5KB64)
+		var testhex = AKT.HEXFormat(test3)
+		console.log("24 test3=" + testhex)
+		var test4 = AKTBase64.encode(test3)
+		console.log("26 test4=" + test4)
+		var test5 = AKT.HEXFormat(key);
+		console.log("28 test5=" + test5)
+
+	
 	}
 
 function addToPingStore(key,value){

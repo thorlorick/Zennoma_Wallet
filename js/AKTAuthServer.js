@@ -620,6 +620,22 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 	//var port		= ppp.getAKTLocal("socket");
 	var server     	= getFromPingStore("server");
 	var port     	= getFromPingStore("socket");
+	var pb5kHex		= AKT.HEXFormat(pb5k);
+	console.log("624 pb5kHex=" + pb5kHex);
+	var aesAKT               = new AKTaes();
+	aesAKT.setEDC(true);
+	aesAKT.initialize(pb5k);
+	var emailEDC            = aesAKT.encryptText(email);
+	console.log("628 emailEDC=" + emailEDC);
+	aesAKT.setEDC(false);
+	var emailNoEDC            = aesAKT.encryptText(email);
+	console.log("631 emailnoEDC=" + emailNoEDC);
+	aesAKT.setEDC(true);
+	var emailDecEDC            = aesAKT.decryptText(emailNoEDC);
+	console.log("633 emailecEDC=" + emailDecEDC);
+
+
+
 	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 	//-->|AKTRequestID=DELETE|SESSION=session|KPPP=kppp|AKTAPIID=DeleteU|
 		
