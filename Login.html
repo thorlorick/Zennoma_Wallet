@@ -18,6 +18,9 @@
 	#RegTable td.alt {
     	width: 100px;
     }
+	table {
+  border-spacing: 30px;
+}
 label {
     color: maroon;
     margin-left: 10px;
@@ -93,6 +96,14 @@ label {
  position: absolute;
  top: 350px;
  left: 450px;
+ z-index: 2;
+}
+
+#recover {
+ display: table-row;
+ position: absolute;
+ top: 700px;
+ left: 50px;
  z-index: 2;
 }
 
@@ -477,7 +488,19 @@ label {
 		   <input type="hidden" id = "server03" 	name="server" value="127.0.0.1">         
 		   <input type="hidden" id = "port03" 	name="port" value="12312">         
     </table>
-  
 </div>
+<div id="recover">
+	<p id="title">Recover Account From Mnemonics</p>
+	  <form id="frmrecover"   >
+		<table id="recovertable">
+		 <tr><td>1</td><td> <input type="text" id="one" name="one" value=""></td>
+			<td class="padding-right: 10px">2</td><td> <input type="text" id="two" name="two" value=""></td></tr>
+		 <tr><td>3</td><td> <input type="text" id="three" name="three" value=""></td>
+		 <td>4</td><td> <input type="text" id="four" name="four" value=""></td></tr>
+		 <tr><td colspan="2"><input id="RecoverBTN" type="button" value="Recover" onclick="Recover();"></td></tr>
+		  </table>
+	 </form>
+</div>
+
 </body>
 </html>
