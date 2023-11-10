@@ -539,6 +539,7 @@ function login() {  // *****  will come here only if credentials is NOT set
 	var socket = document.getElementById("port03").value;
 	addToPingStore("server", server);
 	addToPingStore("socket", socket);
+	console.log("542 user=", user, " pass=", pass);
 	var cm          = AKTCM;
 	var k5          = cm.makeK5(user, pass);
 	var u5          = cm.makeU5(user);

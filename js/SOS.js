@@ -19,6 +19,8 @@
 		var test2 = AKTBase64.decode(test1)
 		console.log("20 test1=" + test1, " test2=" + test2);
 		var PB5KB64 = "py1yNauX04NSLUAey9M[v.UtnFl.wVzJO.QRPi52tnk]"
+//		let PB5KB64 = "py1yNauX04NSLUAey9M[v.UtnFl.wVzJO.QRPi52tnk]"
+
 		var test3 = AKTBase64.decode(PB5KB64)
 		var testhex = AKT.HEXFormat(test3)
 		console.log("24 test3=" + testhex)
