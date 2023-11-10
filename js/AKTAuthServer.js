@@ -705,7 +705,7 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 		variables[7] 	= "A2";
 		variables[8] 	= "KS";
 		variables[9] 	= "AKTAPIID";
-		values[0]    	= "UPDATEQUESTIONS";
+		values[0]    	= "UPDATESECURITYQUESTIONS";
 		values[1]		= PBU5;
 		values[2]		= "Questions"
 		var server     	= getFromPingStore("server");
@@ -1400,7 +1400,7 @@ function UpdateQuestionsFinal(actions){
 	variables[10]	= "AKTAPIID";
 	var an1 		= document.getElementById("Q1Answer").value;  // *****  Get first answer
 	var an2 		= document.getElementById("Q2Answer").value;  // *****  get second answer
-	values[0] 			= "UPDATEQUESTIONS";
+	values[0] 			= "UPDATESECURITYQUESTIONS";
 	values[1] 			= encpbu5;
 	values[2] 			= kppp;
 	values[3] 			= encryptText(ks,  session);
