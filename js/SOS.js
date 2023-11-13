@@ -28,8 +28,17 @@
 		console.log("26 test4=" + test4)
 		var test5 = AKT.HEXFormat(key);
 		console.log("28 test5=" + test5)
+		var wordNow = "abandon"
+		var i = binarySearch(wordNow)
+		var j = binarySearch("zoo")
+		var k = binarySearch("zone")
+		var l = binarySearch("about")
+		console.log("33 i="+i + " j=" + j + " k=" + k, " l=" + l)
+		var username  ="username", password="Password1#";
+		var minedpb	  ="3baa1f4ee976ead3b5aa9a16ab4f18a6b8f80a2d1b68b63649fd4858824d231f";
+		var mnemonic2 = "yard|helmet|amazing|empower|cycle|hurdle|general|link|extend|meadow|around|phrase|detect|dilemma|reopen|hour|raven|hub|switch|thing|once|become|school|beyond";
+		getPBFromMnemonic( mnemonic2);
 
-	
 	}
 
 function addToPingStore(key,value){
@@ -255,5 +264,3 @@ function mineCredentialsPB( u,  p){
 
         return pbHex;
     }
-
-

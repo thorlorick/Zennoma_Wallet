@@ -18,11 +18,18 @@ function sleep(ms) {
 
 
 function setupServer(server, socket){
-ppp.setAKTLocal("server", server, 8);
-ppp.setAKTLocal("socket", socket, 8);
+//ppp.setAKTLocal("server", server, 8);
+//ppp.setAKTLocal("socket", socket, 8);
 addToPingStore("server",server);
 addToPingStore("socket",socket);
 console.log("8 server=" + server);
+
+var i = binarySearch(wordNow)
+var j = binarySearch("zoo")
+var k = binarySearch("zone")
+console.log("33 i="+i + " j=" + j + " k=" + k)
+
+
 }
 
 function setupServerAndPort(server){
