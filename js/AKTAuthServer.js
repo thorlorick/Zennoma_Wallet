@@ -649,6 +649,9 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 		var kppp     	= getFromPingStore("KPPP");
 		var sessionB64     = getFromPingStore("SESSION");
 		var session 	= AKTBase64.decode(sessionB64);
+		var sessionHex  = AKT.HEXFormat(session);
+		console.log("653 sessionHex=" + sessionHex);
+		console.log("654 KPPP      =" + kppp);
 		var PBU5Enc		= encryptText(pbu5B64, session);
 		console.log("601 PBU5Enc=" + PBU5Enc );
 		var variables 	= [], values = [];
@@ -679,7 +682,7 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 		variables[2] 	= "AKTAPIID";
 		variables[3]	= "EMAIL"
 		variables[4]	= "LANG"
-			values[0]    	= "GETQUESTIONS";
+		values[0]    	= "GETQUESTIONS";
 		values[1]		= pbu5B64;
 		values[2]		= "UpdateU"
 		var pb5kB64     = getFromPingStore("PB5K");
@@ -1293,9 +1296,9 @@ for(var i = 1; i<actions.length; i++){
 	case "VERIFYCODE":
 		//ppp.setAKTLocal("kppp", act[1], 8);
 		addToPingStore("kppp", act[1]);
-		console.log("919 AUTH verify code ========================" + act[1]);
-//		document.getElementById("verifyCodeVal").value =  act[1];
-		addToPingStore("verifyCodeVal", act[1]);
+		console.log("1299 AUTH verify code ========================" + act[1]);
+//		document.getElementById("VERIFYCODE").value =  act[1];
+		addToPingStore("VERIFYCODE", act[1]);
 		break;
 	case "AKTAPIID":
 		var from = act[1];
@@ -1319,36 +1322,57 @@ document.getElementById("verifyCode").focus();
 
 function processGetQuestionsForUpdate(actions){
 	console.log("1245 actions.length=" + actions.length);
+	var pb5k = "", action = "", session = "", verifyCode="", decrypted = "";
+	var QEnc = "", sessionEnc = "", verifyEnc="";
+	var kount = 0;
 	for(var i = 1; i<actions.length; i++){
 		act = actions[i].split("=");
 		console.log("1248 act=" + act[0]);
 		switch(act[0]){
 			case "KPPP":
 				addToPingStore("KPPP", act[1]);
+				kount += 1;
 				break;
 			case "SESSION":
-				var pb5kB64		= getFromPingStore("PB5K");
-				var pb5k		= AKTBase64.decode(pb5kB64);
-				var session 	= decryptText(act[1], pb5k);
-				var sessionB64	= AKTBase64.encode(session);
-				addToPingStore("SESSION", sessionB64);
-				console.log("1651 session=" + sessionB64);
+				sessionEnc 		= act[1];
+				kount += 1;
+				break;
+			case "VERIFYCODE":
+				kount += 1;
+				verifyEnc		= act[1];
 				break;
 			case "AKTAPIID":
 				addToPingStore("AKTAPIID", act[1]);
+				kount += 1;
 				break;
 			case "Q":
-				var pb5kB64 = getFromPingStore("PB5K");
-				var pb5k				= AKTBase64.decode(pb5kB64);
-				var encrypted = act[1];
-				var decrypted = decryptText(encrypted, pb5k);
-				console.log("1313 AUTH questions=" + decrypted);
-				addToPingStore("decrypted", decrypted);
-				getQuestions(1, decrypted);
-				getQuestions(2, decrypted); // *****  do this for now until get fill working
+				QEnc				= act[1];
+				kount += 1;
 				break;
 		}
 	}	
+	// ***** here we should decrypt
+	console.log("1355 kount=" + kount);
+	if(kount == 5){
+		var pb5kB64 = getFromPingStore("PB5K");
+		var pb5k			= AKTBase64.decode(pb5kB64);
+		var session 		= decryptText(sessionEnc, pb5k);
+		var verifyCode 		= decryptText(act[1], pb5k);
+		var decrypted 		= decryptText(QEnc, pb5k);
+		console.log("1379 AUTH questions=" + decrypted);
+		addToPingStore("VERIFYCODE", verifyCode);
+		addToPingStore("decrypted", decrypted);
+		var sessionB64		= AKTBase64.encode(session);
+		addToPingStore("SESSION", sessionB64);
+		console.log("1384 session=" + sessionB64);
+		console.log("1384 verifyCode=" + verifyCode);
+		getQuestions(1, decrypted);
+		getQuestions(2, decrypted); // *****  do this for now until get fill working
+
+	}else{
+		console.log("1395 problem with server return")
+		document.getElementById("verify_status").innerHTML = "1395 problem with server return";
+	}
 }
 
 function UpdateQuestionsFinal(actions){
@@ -1420,7 +1444,7 @@ function UpdateQuestionsFinal(actions){
 function processQuestions() {
 	const codeVal = document.getElementById("verifyCode").value;
 	console.log("1407 codeVal=" + codeVal);
-	if (getFromPingStore("verifyCodeVal").toLowerCase() === codeVal.toLowerCase()) {
+	if (getFromPingStore("VERIFYCODE").toLowerCase() === codeVal.toLowerCase()) {
 		const decrypted = getFromPingStore("decrypted");
 		getQuestions(1, decrypted);
 		setDOMStyle("verifyCodeSection", 'none');
