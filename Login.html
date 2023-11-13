@@ -310,8 +310,9 @@ label {
 	<script src="js/AKTAuthServer.js"></script>
 	<script src="js/AKTSafeProxy.js"></script>
 	<script src="js/Secp256k1.js"></script>
-	<script src="js/SOS.js"></script>
-	<script src="js/AKTUtils.js"></script><body>
+	<script src="js/AKTSecpUtils.js"></script><body>
+		<script src="js/AKTUtils.js"></script><body>
+			<script src="js/SOS.js"></script>
 		<script>
 			//     var wsUri = 'wss://key.akcode.com:12317'
 			 //   var wsUri = 'wss://safemoon.akcode.com:12317'
@@ -319,7 +320,8 @@ label {
 			//	 var wsUri = "wss://sostest1.akcode.com:12315";
 				 var wsUri = "wss://sostest1.akcode.com:12318";
 			  </script>		
-<div id=initial>
+ <!--   <body onLoad= "setupServer('127.0.0.1','12312')" >-->
+		<div id=initial>
             <table>
 		  <tr><td>Username</td><td> <input type="text" id="usertest" name="usertest" value="username"></td></tr>
 		  <tr><td>Password</td><td> <input type="text" id="passtest" name="passtest" value="Password1#"></td></tr>
@@ -443,7 +445,7 @@ label {
 			<div class="mt-4"><label for="Q2A">Security Answer2:</label></div>
 			<div><input type="text" id="Q2Answer" placeholder="Answer 2" onfocus="showSubmit()"></div>
 			<table id="q1q2table">
-				<tr><td colspan="2"><input id="q1q2BTN" type="button" value="Update" onclick="UpdateQuestionsFinal();"></td></tr>
+				<!--<tr><td colspan="2"><input id="q1q2BTN" type="button" value="Update" onclick="UpdateQuestionsFinal();"></td></tr>
 				 </table>
 				</div>
 	</div>
@@ -458,7 +460,7 @@ label {
 	
 	<div id="result_status" class="text-red-500 text-center"></div>
 	<div class="row justify-center mt-4">			
-		<input type="button" id="regFinal" value="Finalize Registration Here" onclick="registerFinal07('reg07');">
+		<input type="button" id="regFinal" value="Update Security Questions" onclick="UpdateQuestionsFinal()('reg07');">
 		<input type="hidden" id="qact" name="qact" value="0">
 	</div>
 </div>

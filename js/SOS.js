@@ -28,7 +28,12 @@
 		console.log("26 test4=" + test4)
 		var test5 = AKT.HEXFormat(key);
 		console.log("28 test5=" + test5)
-
+		var wordNow = "abandon"
+		var i = binarySearch(wordNow)
+		var j = binarySearch("zoo")
+		var k = binarySearch("zone")
+		var l = binarySearch("about")
+		console.log("33 i="+i + " j=" + j + " k=" + k, " l=" + l)
 	
 	}
 
@@ -255,5 +260,3 @@ function mineCredentialsPB( u,  p){
 
         return pbHex;
     }
-
-
