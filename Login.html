@@ -18,6 +18,9 @@
 	#RegTable td.alt {
     	width: 100px;
     }
+	table {
+  border-spacing: 30px;
+}
 label {
     color: maroon;
     margin-left: 10px;
@@ -62,7 +65,7 @@ label {
 #utilities {
  display: table-row;
  position: absolute;
- top: 300px;
+ top: 400px;
  left: 100px;
  z-index: 2;
 }
@@ -70,14 +73,14 @@ label {
 #delete {
  display: table-row;
  position: absolute;
- top: 450px;
+ top: 650px;
  left: 100px;
  z-index: 2;
 }
 #submitIt {
  display: none;
  position: absolute;
- top: 800px;
+ top: 950px;
  left: 450px;
  z-index: 2;
 }
@@ -91,8 +94,16 @@ label {
 #questionPart {
  display: table-row;
  position: absolute;
- top: 350px;
+ top: 450px;
  left: 450px;
+ z-index: 2;
+}
+
+#recover {
+ display: table-row;
+ position: absolute;
+ top: 1000px;
+ left: 50px;
  z-index: 2;
 }
 
@@ -304,9 +315,9 @@ label {
 		<script>
 			//     var wsUri = 'wss://key.akcode.com:12317'
 			 //   var wsUri = 'wss://safemoon.akcode.com:12317'
-				 var wsUri = "wss://sostest1.akcode.com:12317";
+			//	 var wsUri = "wss://sostest1.akcode.com:12317";
 			//	 var wsUri = "wss://sostest1.akcode.com:12315";
-				 //var wsUri = "wss://sostest1.akcode.com:12318";
+				 var wsUri = "wss://sostest1.akcode.com:12318";
 			  </script>		
 <div id=initial>
             <table>
@@ -474,10 +485,22 @@ label {
 		   <input type="hidden" id = "K5Uni" 	name="server" value="">         
 		   <input type="hidden" id = "decrypted" 	name="decrypted" value="">  
 		   -->       
-		   <input type="hidden" id = "server03" 	name="server" value="127.0.0.1">         
-		   <input type="hidden" id = "port03" 	name="port" value="12312">         
+		   <input type="hidden" id = "server03" 	name="server03" value="127.0.0.1">         
+		   <input type="hidden" id = "port03" 	name="port03" value="12312">         
     </table>
-  
 </div>
+<div id="recover">
+	<p id="title">Recover Account From Mnemonics</p>
+	  <form id="frmrecover"   >
+		<table id="recovertable">
+		 <tr><td>1</td><td> <input type="text" id="one" name="one" value=""></td>
+			<td class="padding-right: 10px">2</td><td> <input type="text" id="two" name="two" value=""></td></tr>
+		 <tr><td>3</td><td> <input type="text" id="three" name="three" value=""></td>
+		 <td>4</td><td> <input type="text" id="four" name="four" value=""></td></tr>
+		 <tr><td colspan="2"><input id="RecoverBTN" type="button" value="Recover" onclick="Recover();"></td></tr>
+		  </table>
+	 </form>
+</div>
+
 </body>
 </html>
