@@ -214,7 +214,20 @@ if(x=validateEmail(email)){
 	var server 	= getFromPingStore("regserver");
 	var port	= getFromPingStore("regsocket");
 	console.log("673 validate email");
-   sendToWebSocket(variables,values, server, port);
+	//
+	// *****  code for stress testing the server sending emails.
+	//
+	
+	var kount = 0;
+	var myInterval = setInterval(function () {
+		kount +=1;
+  		 sendToWebSocket(variables,values, server, port);
+		 if(kount > 100)
+		 	clearInterval(myInterval);
+    }, 1000);
+	
+//	sendToWebSocket(variables,values, server, port);
+
 //-->|AKTRequestID=AKTSFMICE03|EMAIL=E|PUBKEY=pub|LANG=en|AKTAPIID=aktapiid|
 } else {
 document.getElementById("register_status").innerHTML = "Please enter a valid email address.";

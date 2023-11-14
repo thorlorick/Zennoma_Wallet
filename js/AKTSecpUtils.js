@@ -166,13 +166,18 @@ function iceBergKey(privHex, pubKeyHex){
            M.inc(index);
             var x = 0;
             x = M.lastbits(11);
-            console.log("167 x=" + x + " index=" + index + " mne=" + mne[i] + " B=" + B + " x=" + x);
+            console.log("167 i=" + i + " x=" + x + " index=" + index + " mne=" + mne[i] + " B=" + B + " x=" + x);
     
             if(i < l-1){
                 pb.inc(x);
                 pb.toBytes(pbNow);
                 if(i < l-2)
                     pb.shl(11);
+                
+                var x = [];
+                pb.toBytes(x);
+                var prtX = AKT.HEXFormat(String.fromCharCode(...x));
+                console.log("100 pb=", prtX);
             }
         }
 
@@ -185,12 +190,13 @@ function iceBergKey(privHex, pubKeyHex){
         var checkint = X.lastbits(l/3); // *****  this will give us the last 8 bits
         var checksum = new ctx.BIG(0);
         checksum.inc(checkint);
+        
 /*
         var c = 0;
         c = pb.lastbits(l/3);
         console.log("174 c=" + c + " l=" + l + " l/3 =" + l/3);
         checksum.inc(c);
-        pb.shr(l/3);                    // *****  remove the checksum from the BIG Integer
+        pb.shr(l/3);                    
 */        
         var sum = []; // *****  will need to be 32
         checksum.toBytes(sum,0);
@@ -206,7 +212,7 @@ function iceBergKey(privHex, pubKeyHex){
         var keyHex	 = sjcl.codec.hex.fromBits(bitArray);
         var pbHash = AKTSha256.fromHex(keyHex);
         //var keyB64	 = AKTBase64.encode(keyBytes);
-    
+        
 
         pb.shl((64-8*l/3)*4);
         pb.toBytes(regen);
@@ -214,6 +220,8 @@ function iceBergKey(privHex, pubKeyHex){
         regenS = AKT.HEXFormat(regen);
         console.log("AKTSU 192  regenS=" + regenS);
 
+        
+        
     /*    
         BIG rhs = BIG.fromBytes(pbHash);
         byte[] rhsB = new byte[32];
@@ -233,7 +241,8 @@ function iceBergKey(privHex, pubKeyHex){
 //            int start = 64-regenS.length();
 //        int start = 64-8*l/3;
         return finalHex;
- */       
+  */ 
+
     }
 
 /*
