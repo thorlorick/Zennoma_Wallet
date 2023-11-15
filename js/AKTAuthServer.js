@@ -217,7 +217,7 @@ if(x=validateEmail(email)){
 	//
 	// *****  code for stress testing the server sending emails.
 	//
-	
+/*	
 	var kount = 0;
 	var myInterval = setInterval(function () {
 		kount +=1;
@@ -225,8 +225,8 @@ if(x=validateEmail(email)){
 		 if(kount > 100)
 		 	clearInterval(myInterval);
     }, 1000);
-	
-//	sendToWebSocket(variables,values, server, port);
+*/	
+	sendToWebSocket(variables,values, server, port);
 
 //-->|AKTRequestID=AKTSFMICE03|EMAIL=E|PUBKEY=pub|LANG=en|AKTAPIID=aktapiid|
 } else {

@@ -36,7 +36,7 @@
 		console.log("33 i="+i + " j=" + j + " k=" + k, " l=" + l)
 		var username  ="username", password="Password1#";
 		var minedpb	  ="3baa1f4ee976ead3b5aa9a16ab4f18a6b8f80a2d1b68b63649fd4858824d231f";
-		var mnemonic2 = "yard|helmet|amazing|empower|cycle|hurdle|general|link|extend|meadow|around|phrase|detect|dilemma|reopen|hour|raven|hub|switch|thing|once|become|school|beyond";
+		var mnemonic2 = "desert|extend|squirrel|spray|huge|hawk|stove|fashion|birth|foil|shiver|estate|moon|agree|refuse|home|renew|rather|leg|mouse|market|charge|midnight|volume";
 		getPBFromMnemonic( mnemonic2);
 
 	}
