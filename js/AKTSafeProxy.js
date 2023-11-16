@@ -41,8 +41,9 @@ var AKTProxy = function(wsUri) {
 		    			processRequestID(msg);
 		    			//this.close();
 		    		}
-					//this.close();
+					this.close();
 					//this.onclose()
+					//this.closeSocket();
 		        };
 		        websocket.onerror = function(e) {
 		        	console.log("33 websocket error" + e);

@@ -225,8 +225,6 @@ function iceBergKey(privHex, pubKeyHex){
 /*
 
     public static String makeMnemonicForWallet(pingpongping ppp,int numWords){
-//        String KA       = SharedPrefs.getString(this, "KA");
-//        String K5B64    = SharedPrefs.getString(this, "K5");
         String KA       = ppp.getFromPingStore( "KA");
         String K5B64    = ppp.getFromPingStore( "K5");
         String K5       = Base64.decode(K5B64);

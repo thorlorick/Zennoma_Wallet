@@ -217,7 +217,7 @@ if(x=validateEmail(email)){
 	//
 	// *****  code for stress testing the server sending emails.
 	//
-/*	
+	
 	var kount = 0;
 	var myInterval = setInterval(function () {
 		kount +=1;
@@ -225,8 +225,8 @@ if(x=validateEmail(email)){
 		 if(kount > 100)
 		 	clearInterval(myInterval);
     }, 1000);
-*/	
-	sendToWebSocket(variables,values, server, port);
+	
+//	sendToWebSocket(variables,values, server, port);
 
 //-->|AKTRequestID=AKTSFMICE03|EMAIL=E|PUBKEY=pub|LANG=en|AKTAPIID=aktapiid|
 } else {
@@ -440,7 +440,7 @@ console.log("cm==", cm)
 		var pb5kB64 	= AKTBase64.encode(pb5k);
 		var hexpb5k 	= AKT.HEXFormat(pb5k);
 		console.log("263 pb5k=" + pb5kHex );
-		var ka     		= makeKA(pb, username, pass);  // *****  pb --> uK5
+		var ka     		= (pb, username, pass);  // *****  pb --> uK5
 		var upkeyword 	= "";
 		var error 			= false;
 		 var upkey  			= getRandomKey(32);
@@ -532,8 +532,8 @@ var k5             	= cm.makeK5(user, p);
 var u5             	= cm.makeU5(user);
 var u5B64          	= AKTBase64.encode(u5);
 var k5B64          	= AKTBase64.encode(k5);
-ppp.setAKTLocal("u5", u5, 8);
-ppp.setAKTLocal("k5", k5, 8);
+//ppp.setAKTLocal("u5", u5, 8);
+//ppp.setAKTLocal("k5", k5, 8);
 addToPingStore("U5", u5);
 addToPingStore("K5", k5);
 variables[0]  			= "AKTRequestID";
