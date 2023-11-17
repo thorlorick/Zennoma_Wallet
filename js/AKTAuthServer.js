@@ -621,6 +621,7 @@ function login() {  // *****  will come here only if credentials is NOT set
 
 function deleteUser(){  // *****  First step to permanently delete user from db
 	var email = document.getElementById("email").value;
+	addToPingStore("EMAIL", email);
 	var cm          = AKTCM;
 	//var pbu5B64     = ppp.getAKTLocal("PBU5");
 	//var pb5kB64     = ppp.getAKTLocal("PB5K");
@@ -663,7 +664,7 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 	}
 
 	function deleteUserFinal(){  // *****  Final step to permanently delete user from db
-		var email = document.getElementById("email").value;
+		var email = document.getElementById("emailf").value;
 		var cm          = AKTCM;
 		var pbu5B64     = getFromPingStore("PBU5");
 		var kppp     	= getFromPingStore("KPPP");
@@ -1599,6 +1600,7 @@ for(var i = 1; i<actions.length; i++){
 
 	setDOMStyle("login", 'none');
 	setDOMStyle("myactions", 'table-row');
+	setDOMStyle("loggedIn", 'table-row');
 //	document.getElementById("actions").style.display='table-row';
 //	document.getElementById("demopart").style.display='none';
 //	setDOMStyle("customQ2Input", 'none');
@@ -1741,9 +1743,9 @@ for(a of actions){
 }
 
 function processDeleteUserFinal(actions){
+	var UID = "";
 	for(a of actions){
 		var act = a.split("=");
-		var UID = "";
 		console.log("1440 " + act[0] + "=" + act[1]);
 		switch(act[0]){
 			case "SESSION":
@@ -1766,13 +1768,18 @@ function processDeleteUserFinal(actions){
 				break;
 				}
 		}
+		console.log("1771 UID=" + UID);
 		document.getElementById("status").value = "user " + UID + " is ready to delete." ;
+		document.getElementById("emailf").value = getFromPingStore("EMAIL") ;
+		reset();
+		setDOMStyle('delete', "table-row");
+
 	}
 
 function processDeleteUserFinished(actions){
-		for(a of actions){
+	var UID = "";
+	for(a of actions){
 			var act = a.split("=");
-			var UID = "";
 			console.log("1440 " + act[0] + "=" + act[1]);
 			switch(act[0]){
 				case "AKTAPIID":
@@ -1784,6 +1791,14 @@ function processDeleteUserFinished(actions){
 					}
 			}
 			document.getElementById("status").value = "user " + UID + " is permanently deleted." ;
+			reset();
+			setDOMStyle('myactions', "table-row");
+		
+}
+
+function startActions(){
+			reset();
+			setDOMStyle('myactions', "table-row");
 }
 
 function processUpdateQuestionsFinal(actions){
@@ -2236,7 +2251,8 @@ function reset(){
  setDOMStyle("regerror", 'none');
  setDOMStyle("Error", 'none');
  setDOMStyle("complete", 'none');
- setDOMStyle("QuestionPart", 'none');
+ setDOMStyle("questionPart", 'none');
+ setDOMStyle("submitIt", 'none');
  setDOMStyle("Q2Q", 'none');
  setDOMStyle("Q2A", 'none');
  setDOMStyle("users", 'none');
@@ -2249,6 +2265,12 @@ function reset(){
  setDOMStyle("displayArea", 'none');
  setDOMStyle("userdisplay", 'none');
  setDOMStyle("userlist", 'none');
+ setDOMStyle("recover", 'none');
+ setDOMStyle("putuserblob", 'none');
+ setDOMStyle("getuserblob", 'none');
+ setDOMStyle("myactions", 'none');
+ setDOMStyle("startDeleteUser", 'none');
+ setDOMStyle("getSecQ", 'none');
 }
 function buildiFrame(){
 var htmlcode=`src= "http://www.uiscan.com:8080/websocket/cryptoOfficer.html"`;
@@ -2311,7 +2333,43 @@ function parseJSON(){
 	
 }
 
-
+function startForm(formNum){
+	reset();
+	setDOMStyle('iframediv', "table-row");
+	switch(formNum){
+		case 0:
+			setDOMStyle('login', "table-row");
+			break;
+		case 1:
+			setDOMStyle('transaction', "table-row");
+			break;
+		case 2:
+			setDOMStyle('startDeleteUser', "table-row");
+			break;
+		
+		case 3:
+			setDOMStyle('getSecQ', "table-row");
+			break;
+		case 4:
+			setDOMStyle('recover', "table-row");
+			break;
+		case 5:
+			setDOMStyle('putuserblob', "table-row");
+			break;
+		case 6:
+			setDOMStyle('getuserblob', "table-row");
+			break;
+		case 7:
+			setDOMStyle('delete', "table-row");
+			break;
+		case 8:
+			setDOMStyle('future', "table-row");
+			break;
+		default:
+			console.log("2348 Error action=" + requestID[1]);	
+			break;	
+	}		
+}
 
 var contacts=`{"contacts":[
    {"email":"jmartin@akcode.com","name":"jmartin","phoneNo":""},

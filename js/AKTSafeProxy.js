@@ -51,7 +51,7 @@ var AKTProxy = function(wsUri) {
 		        websocket.onclose = function(e) {
 		        	console.log("36 Close websocket=" + websocket);
 		        	websocket = null;
-			        document.getElementById("status").value = "closing socket";
+//			        document.getElementById("status").value = "closing socket";
 		    		this.close();
 		        };
 			}
