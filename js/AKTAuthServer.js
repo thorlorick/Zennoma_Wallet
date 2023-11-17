@@ -1596,6 +1596,12 @@ for(var i = 1; i<actions.length; i++){
 	addToPingStore("PB5K", pb5kB64); 
 	addToPingStore("PB", pb1B64); 
 	document.getElementById("status").value = "user " + uid +" is logged in." ;
+
+	setDOMStyle("login", 'none');
+	setDOMStyle("myactions", 'table-row');
+//	document.getElementById("actions").style.display='table-row';
+//	document.getElementById("demopart").style.display='none';
+//	setDOMStyle("customQ2Input", 'none');
 	//document.getElementById("PBU5").value 	= pbu5B64 ;
 	//document.getElementById("PB5K").value 	= pb5kB64 ;
 	//document.getElementById("PB").value 	= pb1B64 ;

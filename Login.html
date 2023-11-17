@@ -47,9 +47,17 @@ label {
 }/* Form */
 
 #login {
- display: table-row;
+ display: none;
  position: absolute;
  top: 100px;
+ left: 100px;
+ z-index: 2;
+}
+
+#myactions {
+ display: table-row;
+ position: absolute;
+ top: 200px;
  left: 100px;
  z-index: 2;
 }
@@ -63,7 +71,7 @@ label {
 }
 
 #utilities {
- display: table-row;
+ display: none;
  position: absolute;
  top: 400px;
  left: 100px;
@@ -71,7 +79,7 @@ label {
 }
 
 #delete {
- display: table-row;
+ display: none;
  position: absolute;
  top: 650px;
  left: 100px;
@@ -85,14 +93,14 @@ label {
  z-index: 2;
 }
 #getSecQ {
- display: table-row;
+ display: none;
  position: absolute;
  top: 100px;
  left: 450px;
  z-index: 2;
 }
 #questionPart {
- display: table-row;
+ display: none;
  position: absolute;
  top: 450px;
  left: 450px;
@@ -100,7 +108,7 @@ label {
 }
 
 #recover {
- display: table-row;
+ display: none;
  position: absolute;
  top: 1000px;
  left: 50px;
@@ -114,6 +122,23 @@ label {
  left: 100px;
  z-index: 2;
 }
+
+#putblob {
+ display: none;
+ position: absolute;
+ top: 50px;
+ left: 100px;
+ z-index: 2;
+}
+
+#getblob {
+ display: none;
+ position: absolute;
+ top: 50px;
+ left: 100px;
+ z-index: 2;
+}
+
  #Q2Q{
 	display: none;
  }
@@ -394,6 +419,7 @@ label {
 		  </table>
 	 </form>
 </div>
+
 <div id="questionPart" class="container">
 	<p id="title">New Security Questions -- Answer Questions</p>
 	<div class="row justify-center">
@@ -472,25 +498,26 @@ label {
 <div id="variables">
 	<table id="topForm">
 		<form id="frmping03"   >
-			<!--
-		   <input type="hidden" id = "EMAILIN" 	name="EMAILIN" value="">
-		   <input type="hidden" id = "PBU5" 	name="PBU5" value=""> 
-		   <input type="hidden" id = "PB5K" 	name="PB5K"   value="">
-		   <input type="hidden" id = "AKTAPIID" name="AKTAPIID"   value="">
-		   <input type="hidden" id = "KPPP" 	name="KPPP" value="">         
-		   <input type="hidden" id = "SESSION" 	name="SESSION" value="">         
-		   <input type="hidden" id = "U5" 		name="U5" value="">         
-		   <input type="hidden" id = "K5" 		name="K5" value="">         
-		   <input type="hidden" id = "PB" 		name="PB" value="">         
-		   <input type="hidden" id = "user" 	name="user" value="">         
-		   <input type="hidden" id = "pass" 	name="pass" value="">         
-		   <input type="hidden" id = "K5Uni" 	name="server" value="">         
-		   <input type="hidden" id = "decrypted" 	name="decrypted" value="">  
-		   -->       
 		   <input type="hidden" id = "server03" 	name="server03" value="127.0.0.1">         
 		   <input type="hidden" id = "port03" 	name="port03" value="12312">         
     </table>
 </div>
+
+<div id="myactions">
+	<p id="title">Select an action</p>
+<!--	  <form id="frmaction"   >
+		<table id="actiontable">
+		<tr><td colspan="2"><input id="txBTN" type="button" value="Transaction" onclick="startTransact();"></td></tr>
+		<tr><td colspan="2"><input id="deleteBTN" type="button" value="Delete User" onclick="startDeleteUser();"></td></tr>
+		<tr><td colspan="2"><input id="updateBTN" type="button" value="Update Security" onclick="startUpdateQuestions();"></td></tr>
+		<tr><td colspan="2"><input id="recoverBTN" type="button" value="Recover" onclick="startRecover();"></td></tr>
+		<tr><td colspan="2"><input id="putBlobBTN" type="button" value="Put User Blob" onclick="startPutBlob();"></td></tr>
+		<tr><td colspan="2"><input id="getBlobBTN" type="button" value="get User Blob" onclick="startGetBlob();"></td></tr>
+	
+	</table>-->
+<!--	 </form>-->
+</div>
+
 <div id="recover">
 	<p id="title">Recover Account From Mnemonics</p>
 	  <form id="frmrecover"   >
@@ -500,6 +527,22 @@ label {
 		 <tr><td>3</td><td> <input type="text" id="three" name="three" value=""></td>
 		 <td>4</td><td> <input type="text" id="four" name="four" value=""></td></tr>
 		 <tr><td colspan="2"><input id="RecoverBTN" type="button" value="Recover" onclick="Recover();"></td></tr>
+		  </table>
+	 </form>
+</div>
+<div id="putblob">
+	<p id="title">Store user blob on server</p>
+	  <form id="frmputblob"   >
+		<table id="putblobtable">
+		 <tr><td colspan="2"><input id="getblobBTN" type="button" value="Store User Blob" onclick="putBlob();"></td></tr>
+		  </table>
+	 </form>
+</div>
+<div id="putblob">
+	<p id="title">Retrieve user blob from server</p>
+	  <form id="frmputblob"   >
+		<table id="putblobtable">
+		 <tr><td colspan="2"><input id="putblobBTN" type="button" value="Get User Blob" onclick="getBlob();"></td></tr>
 		  </table>
 	 </form>
 </div>
