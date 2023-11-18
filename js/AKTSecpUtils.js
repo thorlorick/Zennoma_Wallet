@@ -74,7 +74,7 @@ function makePublicKey(){
 	var bitArray   = sjcl.hash.sha256.hash(toHash); // ***** bitData is an object
     var pb5khex = sjcl.codec.hex.fromBits(bitArray);
 	console.log("76 hash=",pb5khex);
-	var ice = iceBergKey(pbHex, hex);
+	var ice = iceBerg(pbHex, hex);
 	
 	
 }

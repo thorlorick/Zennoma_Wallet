@@ -330,7 +330,7 @@ function makeLSON(msg) {
   console.log("136 chainPubKey=" + ChainPublicKey);
   console.log("137 serpublicKey=" + serPubKey);
   var compressed = compressPublicKey(publicKey);
-  var iceKey = iceBergKey(localPrivateKey, ChainPublicKey);
+  var iceKey = iceBerg(localPrivateKey, ChainPublicKey);
   console.log("139 iceKey=" + iceKey);
   console.log("140 compressed=" + compressed);
 //				console.log("141 msg=" + msg);
@@ -411,19 +411,19 @@ function sendHttpNew(LSON) {
               break;
             case "PUBKEY":
               var junk = actions[1].split("{");
-              console.log('ChainPublicKey: ', ChainPublicKey)
               ChainPublicKey = junk[0];
-              SOSUtilities.addToPingStore("CHAINPUBKEY", junk[0])
+              console.log('ChainPublicKey: ', ChainPublicKey)
+              addToPingStore("CHAINPUBKEY", junk[0])
               console.log("45 pubkey=" + junk[0]);
-              var pubKey = SOSUtilities.getFromPingStore("CHAINPUBKEY");
+              var pubKey = getFromPingStore("CHAINPUBKEY");
               console.log("46 pubkey=" + pubKey);
               break;
 
           }
         }
       }
-      //reset();
-      document.getElementById("initial").style.display = 'table-row';
+      reset();
+      document.getElementById("transaction").style.display = 'table-row';
     }
   });
 }

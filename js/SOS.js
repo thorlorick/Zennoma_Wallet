@@ -264,3 +264,363 @@ function mineCredentialsPB( u,  p){
 
         return pbHex;
     }
+	function SOSHash256(toHash){ 
+		var ctx = new CTX("SECP256K1")
+        var hashit = new ctx.HASH256();
+        hashit.init();
+        var ser = AKT.getBytesFromString(toHash)
+        hashit.process_array(ser);
+        var hash256 = hashit.hash();
+        var hash256hex = AKT.HEXFormat(hash256)
+		return hash256hex
+	}
+
+/* IEEE ECDSA Signature, C and D are signature on F using private key S */
+function signMessage (privateKey, message, C, D) {
+			var ctx = new CTX("SECP256K1")
+			var egs = ctx.ECDH.EGS;
+			var efs = ctx.ECDH.EFS;
+			var sha = ctx.ECP.HASH_TYPE;
+			console.log("395 efs=" + efs + " egs=" + egs)
+			var T = [],
+				i, r, s, f, c, d, u, vx, w,
+				G, V, B, S;
+				var F =[];
+				F = AKT.getBytesFromString(message)
+			//B = ctx.HMAC.GPhashit(ctx.HMAC.MC_SHA2, sha, this.EGS, 0, F, -1, null);
+			console.log("276 message=" + message + "||")
+			BS = SOSHash256(message); // *****  this will come back as a hex string
+			BB = AKT.fromHex(BS)
+			B = AKT.getBytesFromString(BB);
+			G = ctx.ECP.generator();
+		//	BHex =  AKT.HEXFormat(BS);
+			console.log("282 BHex      =" + BS);
+			r = new ctx.BIG(0);
+			r.rcopy(ctx.ROM_CURVE.CURVE_Order);
+			console.log("285 privateKey=" + privateKey)
+			var S = AKT.fromHex(privateKey);
+			var SB = [];
+			SB = AKT.getBytesFromString(S);
+			console.log("289 S type=" + typeof(S) + " SB type=" + typeof(SB)  + " B type=" + typeof(B));
+			var SHex = AKT.HEXFormat(S);
+			console.log("291 sHex      =" + SHex);
+			s = ctx.BIG.fromBytes(SB); // *****  private key
+			f = ctx.BIG.fromBytes(B); // *****  hash of message
+			var X =[];
+			s.toBytes(X);
+			var H =[];
+			f.toBytes(H);
+			XHex = AKT.HEXFormat(X);
+			HHex = AKT.HEXFormat(H);
+			console.log("300 XHex=" + XHex)
+			console.log("301 HHex=" + HHex)
+			c = new ctx.BIG(0);
+			d = new ctx.BIG(0);
+			V = new ctx.ECP();
+			var count = 0;
+			do {
+				count++;
+				//u = ctx.BIG.randomnum(r, RNG);
+				//w = ctx.BIG.randomnum(r, RNG); /* IMPORTANT - side channel masking to protect invmodp() */
+				var uGar = getRandomKey(32);
+				u = ctx.BIG.fromBytes(AKT.getBytesFromString(uGar))
+				printBinaryBIG(u);
+				//var wGar = getGarbage();
+				var wGar = getRandomKey(32);
+				w = ctx.BIG.fromBytes(AKT.getBytesFromString(wGar))
+				printBinaryBIG(w);
+				V.copy(G);
+				V = V.clmul(u,r);
+				vx = V.getX();
+				c.copy(vx);
+				c.mod(r);
+				if (c.iszilch()) {
+					continue;
+				}
+				u = ctx.BIG.modmul(u, w, r);
+				u.invmodp(r);
+				d = ctx.BIG.modmul(s, c, r);
+//				printBinaryBIG(u);
+//				printBinaryBIG(d);
+//				d = ctx.BIG.modadd(d, f, r);
+                d.add(f);
+//				printBinaryBIG(f);
+				d = ctx.BIG.modmul(d, w, r);
+//				printBinaryBIG(d);
+				d = ctx.BIG.modmul(u, d, r);
+//				printBinaryBIG(d);
+			} while (d.iszilch());
+			console.log("283 EGS=" + egs + " count=" + count)
+			c.toBytes(T);
+			for (i = 0; i < egs; i++) {
+				C[i] = T[i];
+			}
+			d.toBytes(T);
+			for (i = 0; i < egs; i++) {
+				D[i] = T[i];
+			}
+			console.log("284 C=" + C)
+	
+			return 0;
+		}
+	
+/* IEEE1363 ECDSA Signature Verification. Signature C and D on message is verified using publicKey */
+function verifySign ( publicKey, message, C, D) {
+		var ctx = new CTX("SECP256K1")
+		var sha = ctx.ECP.HASH_TYPE;
+		var res = 0;
+		
+		var B = [],
+				r, f, c, d, h2,
+				G, WP, P, W;
+	
+		var F =[];
+		F = AKT.getBytesFromString(message)
+//			B = ctx.HMAC.GPhashit(ctx.HMAC.MC_SHA2, sha, this.EGS, 0, F, -1, null);
+			BS = SOSHash256(message); // *****  this will come back as a hex string
+			console.log("365 hash=" + BS);
+			BB = AKT.fromHex(BS)
+			B = AKT.getBytesFromString(BB);
+			pub = publicKey.substring( 2, publicKey.length);
+			console.log("310 pub=" + pub);
+			pubB = AKT.getBytesFromString(publicKey)
+//			pubB = AKT.getBytesFromString(pub)
+
+			W = AKT.fromHex(pubB);
+			G = ctx.ECP.generator();
+			r = new ctx.BIG(0);
+			r.rcopy(ctx.ROM_CURVE.CURVE_Order);
+			c = ctx.BIG.fromBytes(C);
+			
+			printBinaryBIG(c);
+			d = ctx.BIG.fromBytes(D);
+			printBinaryBIG(d);
+			f = ctx.BIG.fromBytes(B);
+			printBinaryBIG(f);
+	
+			if (c.iszilch() || ctx.BIG.comp(c, r) >= 0 || d.iszilch() || ctx.BIG.comp(d, r) >= 0) {
+				res = -1;
+			}
+	
+			if (res === 0) {
+				d.invmodp(r);
+				f = ctx.BIG.modmul(f, d, r);
+				h2 = ctx.BIG.modmul(c, d, r);
+
+				var xHex = publicKey.substring(2,66);
+				var yHex = publicKey.substring(66, publicKey.length);
+				var x    = AKT.fromHex(xHex);
+				var y	 = AKT.fromHex(yHex);
+				var xBytes = AKT.getBytesFromString(x);
+				var yBytes = AKT.getBytesFromString(y);
+				
+				var xB = ctx.BIG.fromBytes(xBytes);
+				var yB = ctx.BIG.fromBytes(yBytes);
+				var xBO = [];
+				var yBO = [];
+				xB.toBytes(xBO);
+				yB.toBytes(yBO);
+				
+				var xss = [];
+				xB.toBytes(xss);
+				var WP = new ctx.ECP();
+				WP.setxy(xB,yB);
+
+				var Ps= [];
+				WP.toBytes(Ps, false);
+				var psHex = AKT.HEXFormat(Ps);
+				console.log("333 wp=" + psHex + " ---------------------------------");
+
+				if (WP.is_infinity()) {
+					res = -2;
+				} else {
+					P = new ctx.ECP();
+
+					P.copy(WP);
+					P = P.mul2(h2, G, f);
+	
+					if (P.is_infinity()) {
+						res = -3;
+					} else {
+						d = P.getX();
+						d.mod(r);
+						if (ctx.BIG.comp(d, c) !== 0) {
+							res = -4;
+						}
+					}
+				}
+			}
+	
+			return res;
+		}
+	
+function ECCSignSOS(sha, RNG, S, F, C, D) {
+			var ctx = new CTX("SECP256K1")
+			var egs = ctx.ECDH.EGS;
+			var efs = ctx.ECDH.EFS;
+			console.log("425 efs=" + efs)
+			console.log("3426 F=" + F)
+            var T = [],
+                i, r, s, f, c, d, u, vx, w,
+                G, V, B;
+
+            B = ctx.HMAC.GPhashit(ctx.HMAC.MC_SHA2, sha, ctx.BIG.MODBYTES, 0, F, -1, null);
+
+            G = ctx.ECP.generator();
+
+            r = new ctx.BIG(0);
+            r.rcopy(ctx.ROM_CURVE.CURVE_Order);
+
+            s = ctx.BIG.fromBytes(S);
+            f = ctx.BIG.fromBytes(B);
+			var X =[];
+			s.toBytes(X);
+			var H =[];
+			f.toBytes(H);
+			XHex = AKT.HEXFormat(X);
+			HHex = AKT.HEXFormat(H);
+			console.log("420 XHex=" + XHex)
+			console.log("421 HHex=" + HHex)
+
+            c = new ctx.BIG(0);
+            d = new ctx.BIG(0);
+            V = new ctx.ECP();
+
+            do {
+                u = ctx.BIG.randomnum(r, RNG);
+                w = ctx.BIG.randomnum(r, RNG); /* side channel masking */
+//				printBinaryBIG(u);
+//				printBinaryBIG(w);
+                V.copy(G);
+                V = V.mul(u);
+                vx = V.getX();
+                c.copy(vx);
+                c.mod(r);
+                if (c.iszilch()) {
+                    continue;
+                }
+                u = ctx.BIG.modmul(u, w, r);
+                u.invmodp(r);
+                d = ctx.BIG.modmul(s, c, r);
+//				printBinaryBIG(u);
+//				printBinaryBIG(d);
+                d.add(f);
+//				printBinaryBIG(f);
+                d = ctx.BIG.modmul(d, w, r);
+//				printBinaryBIG(d);
+                d = ctx.BIG.modmul(u, d, r);
+//				printBinaryBIG(d);
+            } while (d.iszilch());
+
+            c.toBytes(T);
+            for (i = 0; i < efs; i++) {
+                C[i] = T[i];
+            }
+            d.toBytes(T);
+            for (i = 0; i < efs; i++) {
+                D[i] = T[i];
+            }
+
+            return 0;
+        }
+
+function  ECCVerifySOS (sha, W, F, C, D) {
+			var ctx = new CTX("SECP256K1")
+            var B = [],
+                res = 0,
+                r, f, c, d, h2,
+                G, WP, P;
+
+            B = ctx.HMAC.GPhashit(ctx.HMAC.MC_SHA2, sha, ctx.BIG.MODBYTES, 0, F, -1, null);
+
+            G = ctx.ECP.generator();
+
+            r = new ctx.BIG(0);
+            r.rcopy(ctx.ROM_CURVE.CURVE_Order);
+
+            c = ctx.BIG.fromBytes(C);
+            d = ctx.BIG.fromBytes(D);
+            f = ctx.BIG.fromBytes(B);
+
+            if (c.iszilch() || ctx.BIG.comp(c, r) >= 0 || d.iszilch() || ctx.BIG.comp(d, r) >= 0) {
+                res = -1;
+            }
+
+            if (res === 0) {
+                d.invmodp(r);
+                f = ctx.BIG.modmul(f, d, r);
+                h2 = ctx.BIG.modmul(c, d, r);
+
+                WP = ctx.ECP.fromBytes(W);
+                if (WP.is_infinity()) {
+                    res = -2;
+                } else {
+                    P = new ctx.ECP();
+
+                    P.copy(WP);
+                    P = P.mul2(h2, G, f);
+
+                    if (P.is_infinity()) {
+                        res = -3;
+                    } else {
+                        d = P.getX();
+                        d.mod(r);
+                        if (ctx.BIG.comp(d, c) !== 0) {
+                            res = -4;
+                        }
+                    }
+                }
+            }
+
+            return res;
+        }
+
+function getGarbage(){
+	var ctx = new CTX("SECP256K1")
+	var prng = AKTPRNG;
+	var R = [];
+	var i = Date.now();
+	console.log("554 time=" + i);
+	var s = new ctx.BIG(i);
+	var bUserSeed = [];
+	s.toBytes(bUserSeed);
+	printBinaryBIG(s);
+	prng.initialize();
+
+	prng.SetGeneratorSeedBytes(bUserSeed);
+	R = prng.GetRandomString();
+	var toSend = AKT.getStringFromBytes(R);
+	return toSend;
+}
+function getBytesFromHexString(hexStrIn){
+	var ret = [];
+	var str = AKT.fromHex(hexStrIn);
+	ret 	= AKT.getBytesFromString(str);
+	return ret;
+}
+function getKeccak256(message) {
+	var hash = keccak256.create();
+	var hashHex = AKT.HEXFormat(hash)
+	console.log("590 toHash=" + hashHex)
+	hash.update(message);
+	var hashed = hash.hex();
+	console.log("594 hashed=" + hashed)
+	return hashed;
+  }
+  //
+  // *****  send public key uncompressed as 04+x+y (130 hex bytes)
+  function getEthereumAddress(publicKey){  
+	var public = publicKey.substring(2,130)  // *****  strip off the leading 0x04
+	var pub = getBytesFromHexString(public)  // *****  convert to ascii
+	var hashed = getKeccak256(pub)			 // *****  hash returned as hex
+//	console.log("598 hashed="+hashed)
+	var address =  hashed.substring( 24, 64) // *****  address is last 40 hex bytes
+	return address
+  }
+  function printBinaryBIG(B){
+	var w = [];
+	B.toBytes(w);
+	var z = AKT.getStringFromBytes(w);
+	var x = AKT.HEXFormat(z);
+	console.log(x);
+  }       
