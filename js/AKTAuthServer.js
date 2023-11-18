@@ -2270,6 +2270,7 @@ function reset(){
  setDOMStyle("getuserblob", 'none');
  setDOMStyle("myactions", 'none');
  setDOMStyle("startDeleteUser", 'none');
+ setDOMStyle("starttrans", 'none');
  setDOMStyle("getSecQ", 'none');
 }
 function buildiFrame(){
@@ -2341,7 +2342,7 @@ function startForm(formNum){
 			setDOMStyle('login', "table-row");
 			break;
 		case 1:
-			setDOMStyle('transaction', "table-row");
+			setDOMStyle('starttrans', "table-row");
 			break;
 		case 2:
 			setDOMStyle('startDeleteUser', "table-row");

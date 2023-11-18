@@ -154,6 +154,22 @@ label {
  z-index: 2;
 }
 
+#transaction {
+ display: none;
+ position: absolute;
+ top: 100px;
+ left: 100px;
+ z-index: 2;
+}
+
+#starttrans{
+ display: none;
+ position: absolute;
+ top: 100px;
+ left: 100px;
+ z-index: 2;
+}
+
  #Q2Q{
 	display: none;
  }
@@ -346,13 +362,17 @@ label {
 
 </head>
 	<script src="https://use.fontawesome.com/0a5d40364b.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+
 	<script src="js/AKTO.js"></script>
 	<script src="js/AKTAuthServer.js"></script>
 	<script src="js/AKTSafeProxy.js"></script>
 	<script src="js/Secp256k1.js"></script>
 	<script src="js/AKTSecpUtils.js"></script><body>
-		<script src="js/AKTUtils.js"></script><body>
-			<script src="js/SOS.js"></script>
+	<script src="js/AKTUtils.js"></script><body>
+	<script src="js/SOS.js"></script>
+	<script src="js/SOSHttp.js"></script>
+	<script src="js/keccak.js"></script>
 		<script>
 			//     var wsUri = 'wss://key.akcode.com:12317'
 			 //   var wsUri = 'wss://safemoon.akcode.com:12317'
@@ -580,6 +600,49 @@ label {
 		  </table>
 	 </form>
 </div>
+
+<div id=transaction>
+    <table>
+        <h3>Safemoon Simple Transaction System</h3><br>
+        <div id=transactions>
+            <p id="title">SafeMoon Transaction</p>
+            <table>
+                <tr>
+                    <td>To</td>
+                    <td><input type="text" id="to" name="to" value="0x137053dfbe6c0a43f915ad2efefefdcc2708e975"></td>
+                </tr>
+                <tr>
+                    <td>From</td>
+                    <td><input type="text" id="from" name="from" value="0x85b74d1285d97a291d400ea37b22bf74fa10cebd">
+                    </td>
+                </tr>
+                <tr>
+                    <td>Value</td>
+                    <td><input type="text" id="value" name="value" value="1001"></td>
+                </tr>
+                <br>
+            </table>
+            <input type="button" id="trans" value="sendTransaction" onclick="sendTransaction('trans');"><br><br>
+        </div>
+	</table>
+</div>
+	
+<div id="starttrans">
+    <table>
+		<h3>Define the Node </h3><br>
+		<tr>
+                    <td>Node IP</td>
+                    <td><input type="text" id="nodeIP" name="node" value="192.168.3.208"></td>
+                </tr>
+                <br>
+                <tr>
+                    <td>Chain tag</td>
+                    <td><input type="text" id="chain" name="chain" value="50"></td>
+                </tr>
+                <br>
+            </table>
+            <input type="button" id="pub" value="Start" onclick="getChainPublicKey();"><br><br>
+        </div>  
 
 </body>
 </html>
