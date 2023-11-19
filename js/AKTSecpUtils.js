@@ -74,7 +74,7 @@ function makePublicKey(){
 	var bitArray   = sjcl.hash.sha256.hash(toHash); // ***** bitData is an object
     var pb5khex = sjcl.codec.hex.fromBits(bitArray);
 	console.log("76 hash=",pb5khex);
-	var ice = iceBergKey(pbHex, hex);
+	var ice = iceBerg(pbHex, hex);
 	
 	
 }
@@ -149,71 +149,82 @@ function iceBergKey(privHex, pubKeyHex){
 	return prtG;
 }
 
-function getPBFromMnemonic(mnemonic){
-//	var ctx 	= new CTX("SECP256K1");
-	var tmp      	= mnemonic.split(" ");
-	var l = tmp.length;
-	var ctx 	= new CTX("SECP256K1");
-	var pb		= new ctx.BIG(0);
-	var pbNow = [];
-	for(i=0; i<l; i++){
-
-	}
-}
 	function getPBFromMnemonic( mnemonic){
-        var mne = mnemonic.split(" ");
+        var mne = mnemonic.split("|");
         var l = mne.length;
-        BIG pb = new BIG(0);
-        byte[] pbNow    = new byte[32];
-        for(int i=0; i<l; i++){
-            int index = binarySearch(mne[i]) ;
-            String mStr = Integer.toHexString(index);
-            BIG M = new BIG(index);
-            pb =  pb.plus(new BIG(M.lastbits(11)));
-            pb.toBytes(pbNow);
-            if(i <l-1)
-                pb.shl(11);
+        var index = 0;
+    //    var ctx 	= new CTX("SECP256K1");
+        var pb		= new ctx.BIG(0);
+        var pbNow = [];
+        for(var i=0; i<l; i++){
+            index = binarySearch(mne[i]) ;
+         //   var hex = Integer.toHexString(index);
+            const hexValue = index.toString(16);
+            var B			= AKTSha256.fromHex(hexValue);
+            var M = new ctx.BIG(0);
+           // M = ctx.BIG.fromBytes(B);
+           M.inc(index);
+            var x = 0;
+            x = M.lastbits(11);
+//            console.log("167 i=" + i + " x=" + x + " index=" + index + " mne=" + mne[i] + " B=" + B + " x=" + x);
+    
+            if(i < l-1){
+                pb.inc(x);
+                pb.toBytes(pbNow);
+                if(i < l-2)
+                    pb.shl(11);
+ /*               
+                var z = [];
+                pb.toBytes(z);
+                var prtX = AKT.HEXFormat(String.fromCharCode(...z));
+                console.log("100 pb=", prtX);
+ */               
+            }
         }
-        int checkint = pb.lastbits(l/3);
-        BIG checksum = new BIG(checkint);
-        byte[] sum = new byte[32];
-        checksum.toBytes(sum);
-        pb.shr(l/3);                    // *****  remove the checksum from the BIG Integer
-        byte[] regen = new byte[32];
-        pb.toBytes(regen);
-        String regenS = byteArrayToHexString(regen);
-        System.out.println("AKTSU 656  regenS=" + regenS);
-        byte[] pbHash = SHA2.AKTsha256(regen);
-        pb.shl((64-8*l/3)*4);
-        pb.toBytes(regen);
-        regenS = byteArrayToHexString(regen);
-        System.out.println("AKTSU 661  regenS=" + regenS);
-        
-        BIG rhs = BIG.fromBytes(pbHash);
-        byte[] rhsB = new byte[32];
-        rhs.toBytes(rhsB);
-        
-        int n, j=0, k;
-        k = (32-4*(8-l/3)); 	// ***** number of pb bytes
-        n = 32 -k;			// ***** number of fill bytes
-        System.out.println("AKTSU 663 k=" + k + " n=" + n);
-        byte[] pbFinal = new byte[32];
-        for(int i=0; i<k; i++)
-        	pbFinal[j++] = regen[i];
-        for(int i=0; i<n; i++)
-        	pbFinal[j++] = pbHash[i];
-        String finalHex = byteArrayToHexString(pbFinal);
-            System.out.println("AKTSU 669 l=" + j + " finalPB=" + finalHex);
-//            int start = 64-regenS.length();
-//        int start = 64-8*l/3;
-        return finalHex;
+
+        var M = new ctx.BIG(0);
+        M.inc(index); // *****  this is the last 11 bits keep 3 throw away 8
+        M.shr(8);     // *****  this will give us the last 3 bits for pb
+        pb.shl(3);      // *****  make room for the 3 bits
+/*        
+        var strHex = M.toString(); // *****  this will be a hex string
+        console.log("189 strHex=", strHex);
+        var bits3 = parseInt(strHex,16);
+        console.log("197 y=", strHex, " bits3=" + bits3);
+        pb.inc(bits3);
+ */        
+        pb.add(M);
+        var X = new ctx.BIG(0);
+        X.inc(index); // we will use this for the checksum
+        var checkint = X.lastbits(l/3); // *****  this will give us the last 8 bits
+        var checksum = new ctx.BIG(0);
+        checksum.inc(checkint);
+       
+        var sum = []; // *****  will need to be 32
+        checksum.toBytes(sum,0);
+        var checkHex = AKT.HEXFormat(sum);
+        console.log("197 check=" + checkHex);
+        var regenPB = "";  // *****  for some reason we need to do this to get correct hash
+        regenPB = pb.toString(); // *****  comes back as a hex string
+        console.log("AKTSU 201  regenPB=" + regenPB);
+//
+// *****  hash check not needed here
+//        
+        var toHash = AKTSha256.fromHex(regenPB);
+        var bitArray = sjcl.hash.sha256.hash(toHash); // ***** bitData is an object
+        var keyHex	 = sjcl.codec.hex.fromBits(bitArray);
+//        var pbHash = AKTSha256.fromHex(keyHex);
+        console.log("AKTSU 219  hash=" + keyHex);
+
+        pb.shl((64-8*l/3)*4); // *****  only need for less than 24 words
+        regenPB = pb.toString(); // *****  comes back as a hex string
+        console.log("AKTSU 233  regenPB=" + regenPB);
+        return regenPB;
     }
 
 /*
 
     public static String makeMnemonicForWallet(pingpongping ppp,int numWords){
-//        String KA       = SharedPrefs.getString(this, "KA");
-//        String K5B64    = SharedPrefs.getString(this, "K5");
         String KA       = ppp.getFromPingStore( "KA");
         String K5B64    = ppp.getFromPingStore( "K5");
         String K5       = Base64.decode(K5B64);
@@ -223,7 +234,7 @@ function getPBFromMnemonic(mnemonic){
         cmK5.setCipherKey(K5);
         String PB       = cmK5.DecryptText(KA);
         byte[] pb       = LIB.GetBytesFromString(PB);
-        String pbHex        = byteArrayToHexString(pb);
+        String pbHex    = byteArrayToHexString(pb);
         System.out.println("AKTAF 518 pbHex   =" + pbHex);
 //
 // *****  we remove the hash on a random number to generate a pb from the mnemonics  // *****  Nov 5, 2021
@@ -310,12 +321,12 @@ function getPBFromMnemonic(mnemonic){
         var match = false;
         bottom = 0;
         top = words.length -1;
-		console.log("312 wordIn=" + wordIn);
+//		console.log("312 wordIn=" + wordIn);
         while(!match){
             current = Math.floor((top + bottom)/2);
             var toCheck = words[current];
             var l = toCheck.localeCompare(wordIn);
-			console.log("315 l=" + l + " current=" + current + " tocheck=" + toCheck +" top=" + top + " bot=" + bottom);
+//			console.log("315 l=" + l + " current=" + current + " tocheck=" + toCheck +" top=" + top + " bot=" + bottom);
 			if(l == 0){
                 match = true;
                 return current;

@@ -214,7 +214,20 @@ if(x=validateEmail(email)){
 	var server 	= getFromPingStore("regserver");
 	var port	= getFromPingStore("regsocket");
 	console.log("673 validate email");
-   sendToWebSocket(variables,values, server, port);
+	//
+	// *****  code for stress testing the server sending emails.
+	//
+	
+	var kount = 0;
+	var myInterval = setInterval(function () {
+		kount +=1;
+  		 sendToWebSocket(variables,values, server, port);
+		 if(kount > 100)
+		 	clearInterval(myInterval);
+    }, 2000);
+	
+//	sendToWebSocket(variables,values, server, port);
+
 //-->|AKTRequestID=AKTSFMICE03|EMAIL=E|PUBKEY=pub|LANG=en|AKTAPIID=aktapiid|
 } else {
 document.getElementById("register_status").innerHTML = "Please enter a valid email address.";
@@ -427,7 +440,7 @@ console.log("cm==", cm)
 		var pb5kB64 	= AKTBase64.encode(pb5k);
 		var hexpb5k 	= AKT.HEXFormat(pb5k);
 		console.log("263 pb5k=" + pb5kHex );
-		var ka     		= makeKA(pb, username, pass);  // *****  pb --> uK5
+		var ka     		= (pb, username, pass);  // *****  pb --> uK5
 		var upkeyword 	= "";
 		var error 			= false;
 		 var upkey  			= getRandomKey(32);
@@ -519,8 +532,8 @@ var k5             	= cm.makeK5(user, p);
 var u5             	= cm.makeU5(user);
 var u5B64          	= AKTBase64.encode(u5);
 var k5B64          	= AKTBase64.encode(k5);
-ppp.setAKTLocal("u5", u5, 8);
-ppp.setAKTLocal("k5", k5, 8);
+//ppp.setAKTLocal("u5", u5, 8);
+//ppp.setAKTLocal("k5", k5, 8);
 addToPingStore("U5", u5);
 addToPingStore("K5", k5);
 variables[0]  			= "AKTRequestID";
@@ -608,6 +621,7 @@ function login() {  // *****  will come here only if credentials is NOT set
 
 function deleteUser(){  // *****  First step to permanently delete user from db
 	var email = document.getElementById("email").value;
+	addToPingStore("EMAIL", email);
 	var cm          = AKTCM;
 	//var pbu5B64     = ppp.getAKTLocal("PBU5");
 	//var pb5kB64     = ppp.getAKTLocal("PB5K");
@@ -650,7 +664,7 @@ function deleteUser(){  // *****  First step to permanently delete user from db
 	}
 
 	function deleteUserFinal(){  // *****  Final step to permanently delete user from db
-		var email = document.getElementById("email").value;
+		var email = document.getElementById("emailf").value;
 		var cm          = AKTCM;
 		var pbu5B64     = getFromPingStore("PBU5");
 		var kppp     	= getFromPingStore("KPPP");
@@ -1583,6 +1597,13 @@ for(var i = 1; i<actions.length; i++){
 	addToPingStore("PB5K", pb5kB64); 
 	addToPingStore("PB", pb1B64); 
 	document.getElementById("status").value = "user " + uid +" is logged in." ;
+
+	setDOMStyle("login", 'none');
+	setDOMStyle("myactions", 'table-row');
+	setDOMStyle("loggedIn", 'table-row');
+//	document.getElementById("actions").style.display='table-row';
+//	document.getElementById("demopart").style.display='none';
+//	setDOMStyle("customQ2Input", 'none');
 	//document.getElementById("PBU5").value 	= pbu5B64 ;
 	//document.getElementById("PB5K").value 	= pb5kB64 ;
 	//document.getElementById("PB").value 	= pb1B64 ;
@@ -1722,9 +1743,9 @@ for(a of actions){
 }
 
 function processDeleteUserFinal(actions){
+	var UID = "";
 	for(a of actions){
 		var act = a.split("=");
-		var UID = "";
 		console.log("1440 " + act[0] + "=" + act[1]);
 		switch(act[0]){
 			case "SESSION":
@@ -1747,13 +1768,18 @@ function processDeleteUserFinal(actions){
 				break;
 				}
 		}
+		console.log("1771 UID=" + UID);
 		document.getElementById("status").value = "user " + UID + " is ready to delete." ;
+		document.getElementById("emailf").value = getFromPingStore("EMAIL") ;
+		reset();
+		setDOMStyle('delete', "table-row");
+
 	}
 
 function processDeleteUserFinished(actions){
-		for(a of actions){
+	var UID = "";
+	for(a of actions){
 			var act = a.split("=");
-			var UID = "";
 			console.log("1440 " + act[0] + "=" + act[1]);
 			switch(act[0]){
 				case "AKTAPIID":
@@ -1765,6 +1791,14 @@ function processDeleteUserFinished(actions){
 					}
 			}
 			document.getElementById("status").value = "user " + UID + " is permanently deleted." ;
+			reset();
+			setDOMStyle('myactions', "table-row");
+		
+}
+
+function startActions(){
+			reset();
+			setDOMStyle('myactions', "table-row");
 }
 
 function processUpdateQuestionsFinal(actions){
@@ -2217,7 +2251,8 @@ function reset(){
  setDOMStyle("regerror", 'none');
  setDOMStyle("Error", 'none');
  setDOMStyle("complete", 'none');
- setDOMStyle("QuestionPart", 'none');
+ setDOMStyle("questionPart", 'none');
+ setDOMStyle("submitIt", 'none');
  setDOMStyle("Q2Q", 'none');
  setDOMStyle("Q2A", 'none');
  setDOMStyle("users", 'none');
@@ -2230,6 +2265,15 @@ function reset(){
  setDOMStyle("displayArea", 'none');
  setDOMStyle("userdisplay", 'none');
  setDOMStyle("userlist", 'none');
+ setDOMStyle("recover", 'none');
+ setDOMStyle("putuserblob", 'none');
+ setDOMStyle("getuserblob", 'none');
+ setDOMStyle("myactions", 'none');
+ setDOMStyle("startDeleteUser", 'none');
+ setDOMStyle("starttrans", 'none');
+ setDOMStyle("getSecQ", 'none');
+ setDOMStyle("showID", 'none');
+ setDOMStyle("transaction", 'none');
 }
 function buildiFrame(){
 var htmlcode=`src= "http://www.uiscan.com:8080/websocket/cryptoOfficer.html"`;
@@ -2292,7 +2336,43 @@ function parseJSON(){
 	
 }
 
-
+function startForm(formNum){
+	reset();
+	setDOMStyle('iframediv', "table-row");
+	switch(formNum){
+		case 0:
+			setDOMStyle('login', "table-row");
+			break;
+		case 1:
+			setDOMStyle('starttrans', "table-row");
+			break;
+		case 2:
+			setDOMStyle('startDeleteUser', "table-row");
+			break;
+		
+		case 3:
+			setDOMStyle('getSecQ', "table-row");
+			break;
+		case 4:
+			setDOMStyle('recover', "table-row");
+			break;
+		case 5:
+			setDOMStyle('putuserblob', "table-row");
+			break;
+		case 6:
+			setDOMStyle('getuserblob', "table-row");
+			break;
+		case 7:
+			setDOMStyle('delete', "table-row");
+			break;
+		case 8:
+			setDOMStyle('future', "table-row");
+			break;
+		default:
+			console.log("2348 Error action=" + requestID[1]);	
+			break;	
+	}		
+}
 
 var contacts=`{"contacts":[
    {"email":"jmartin@akcode.com","name":"jmartin","phoneNo":""},
