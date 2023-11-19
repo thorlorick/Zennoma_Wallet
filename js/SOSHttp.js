@@ -41,7 +41,7 @@ function sendHttp(J) {
       console.log('30 ------------', parseInt(data.id.substr(64, 2), 16))
  */
       console.log("38 J=" + JSON.stringify(J));
-      if(J.includes("GETPUBKEY")){
+      if(JSON.stringify(J).includes("GETPUBKEY")){
           LSON = J;
       } else{
           LSON = makeLSON(JSON.stringify(J));
@@ -98,7 +98,7 @@ function sendHttp(J) {
                   var pubKey = SOSUtilities.getFromPingStore("CHAINPUBKEY");
                   console.log("81 Node pubkey=" + pubKey);
                   reset();
-                  document.getElementById("transactions").style.display = 'table-row';
+                  document.getElementById("transaction").style.display = 'table-row';
                   break;
                 case "ID":
                   var junk = actions[1].split(":");
