@@ -94,7 +94,14 @@ function sendHttp(J) {
                   reset();
                   document.getElementById("transactions").style.display = 'table-row';
                   break;
-
+                case "ID":
+                  var junk = actions[1].split(":");
+                  console.log("186 ID=", junk[1]);
+                  document.getElementById('txID').value = junk[1];
+                  reset();
+                  document.getElementById("showID").style.display = 'table-row';
+                  break;
+      
               }
             }
           }
@@ -177,6 +184,13 @@ function sendHttpNew(LSON) {
               console.log("159 pubkey=" + pubKey);
               document.getElementById("initial").style.display = 'table-row';
               document.getElementById("start").style.display = 'hidden';
+              break;
+            case "TX":
+              break;
+            case "ID":
+              var junk = actions[1].split(":");
+              var part= junk[1].split('"');
+              console.log("186 ID=", part[0]);
               break;
 
           }

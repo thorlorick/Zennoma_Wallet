@@ -2272,6 +2272,8 @@ function reset(){
  setDOMStyle("startDeleteUser", 'none');
  setDOMStyle("starttrans", 'none');
  setDOMStyle("getSecQ", 'none');
+ setDOMStyle("showID", 'none');
+ setDOMStyle("transaction", 'none');
 }
 function buildiFrame(){
 var htmlcode=`src= "http://www.uiscan.com:8080/websocket/cryptoOfficer.html"`;
