@@ -104,6 +104,7 @@ function sendHttp(J) {
                   var junk = actions[1].split(":");
                   console.log("186 ID=", junk[1]);
                   document.getElementById('txID').value = junk[1];
+                  addToPingStore("txID", junk[1]);
                   reset();
                   document.getElementById("showID").style.display = 'table-row';
                   break;
