@@ -160,6 +160,14 @@ label {
  z-index: 2;
 }
 
+#checkuserblob {
+ display: none;
+ position: absolute;
+ top: 100px;
+ left: 100px;
+ z-index: 2;
+}
+
 #transaction {
  display: none;
  position: absolute;
@@ -582,8 +590,9 @@ label {
 		<tr><td colspan="2"><input id="deleteBTN" type="button" value="Delete User" onclick="startForm(2);"></td></tr>
 		<tr><td colspan="2"><input id="updateBTN" type="button" value="Update Security" onclick="startForm(3);"></td></tr>
 		<tr><td colspan="2"><input id="recoverBTN" type="button" value="Recover" onclick="startForm(4);"></td></tr>
-		<tr><td colspan="2"><input id="putBlobBTN" type="button" value="Put User Blob" onclick="startForm(5)();"></td></tr>
-		<tr><td colspan="2"><input id="getBlobBTN" type="button" value="get User Blob" onclick="startForm(6)();"></td></tr>
+		<tr><td colspan="2"><input id="putBlobBTN" type="button" value="Put User Blob" onclick="startForm(5);"></td></tr>
+		<tr><td colspan="2"><input id="getBlobBTN" type="button" value="Get User Blob" onclick="startForm(6);"></td></tr>
+		<tr><td colspan="2"><input id="checkBlobBTN" type="button" value="Check User Blob" onclick="startForm(7);"></td></tr>
 		<tr><td colspan="2"><input id="txBTN" type="button" value="Transaction" onclick="startForm(1);"></td></tr>
 
 		</table>
@@ -607,7 +616,8 @@ label {
 	<p id="title">Store user blob on server</p>
 	  <form id="frmputblob"   >
 		<table id="putblobtable">
-		 <tr><td colspan="2"><input id="putblobBTN" type="button" value="Store User Blob" onclick="putBlob();"></td></tr>
+			<tr><td>put blob</td><td> <input type="text" id="put" name="put" value="this is a test blob"></td>
+			<tr><td colspan="2"><input id="putblobBTN" type="button" value="Store User Blob" onclick="putUserBlob();"></td></tr>
 		  </table>
 	 </form>
 </div>
@@ -616,7 +626,16 @@ label {
 	<p id="title">Retrieve user blob from server</p>
 	  <form id="frmgetblob"   >
 		<table id="getblobtable">
-		 <tr><td colspan="2"><input id="getblobBTN" type="button" value="Get User Blob" onclick="getBlob();"></td></tr>
+		 <tr><td colspan="2"><input id="getblobBTN" type="button" value="Get User Blob" onclick="getUserBlob();"></td></tr>
+		  </table>
+	 </form>
+</div>
+
+<div id="checkuserblob">
+	<p id="title">Check user blob hash on server</p>
+	  <form id="frmcheckblob"   >
+		<table id="checkblobtable">
+			<tr><td colspan="2"><input id="checkblobBTN" type="button" value="Check User Blob" onclick="checkUserBlob();"></td></tr>
 		  </table>
 	 </form>
 </div>
