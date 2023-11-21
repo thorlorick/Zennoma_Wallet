@@ -136,6 +136,13 @@ label {
  z-index: 2;
 }
 
+#recoverFinal {
+ display: none;
+ position: absolute;
+ top: 100px;
+ left: 100px;
+ z-index: 2;
+}
 #display {
  display: table-row;
  position: absolute;
@@ -600,6 +607,20 @@ label {
 </div>
 
 <div id="recover">
+ <p id="title">Enter recover email address  </p>
+	<table id="topForm">
+		<tr><td>Email Address</td><td> <input type="text" id="emailrec" name="emailrec" value="abcd@safemoon.ltd"></td></tr> 
+	 	<input type="hidden" name="AKTRequestID" value="AKTSFMICE03">
+	   	<input type="hidden" id="PUBKEY" name="PUBKEY" value=""> 
+	 	<input type="hidden" id = "LANG" name="en"   value="">
+	 	<input type="hidden" id = "AKTAPIID" name="AKTAPIID"   value="RECOVER">
+	 <tr><td colspan="2"><input id="recoverBTN" type="button" value="Recover" onclick="AKTSFMICE03('RECOVER');"></td></tr><br><br>
+   </table>
+  </form>
+</div>
+
+
+<div id="recoverFinal">
 	<p id="title">Recover Account From Mnemonics</p>
 	  <form id="frmrecover"   >
 		<table id="recovertable">
@@ -607,7 +628,7 @@ label {
 			<td class="padding-right: 10px">2</td><td> <input type="text" id="two" name="two" value=""></td></tr>
 		 <tr><td>3</td><td> <input type="text" id="three" name="three" value=""></td>
 		 <td>4</td><td> <input type="text" id="four" name="four" value=""></td></tr>
-		 <tr><td colspan="2"><input id="RecoverBTN" type="button" value="Recover" onclick="Recover();"></td></tr>
+		 <tr><td colspan="2"><input id="recFinalBTN" type="button" value="Recover Final" onclick=recoverFinal;"></td></tr>
 		  </table>
 	 </form>
 </div>

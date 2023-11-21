@@ -1279,8 +1279,11 @@ switch(requestID[1]){
 		case "CHECKUSERBLOB02":
 			processCheckUserBlobFinal(actions);
 			break;
-		default:
-		console.log("759 action=" + requestID[1]);	
+	case "RCOVER02":
+		processRECOVER02(actions);
+		break;
+	default:
+		console.log("759 unknown action=" + requestID[1]);	
 		break;	
 	}
 
@@ -1294,7 +1297,6 @@ reset();
 //	document.getElementById("initial").style.display='none';
 setDOMStyle("complete", 'table-row');
 setDOMStyle("initial", 'none');
-
 }
 
 function processPong(actions){
@@ -1527,6 +1529,7 @@ function processQuestions() {
 	}
 
 }
+
 
 function createQueston1() {
 	const q1Val = document.getElementById("Q1").value;
@@ -2017,6 +2020,66 @@ function processCheckUserBlobFinal(actions){
 
 }
 
+function recoverFinal() { 
+	const codeVal = document.getElementById("verifyCode").value;
+	console.log("1407 codeVal=" + codeVal);
+	if (getFromPingStore("VERIFYCODE").toLowerCase() === codeVal.toLowerCase()) {
+		const decrypted = getFromPingStore("decrypted");
+		getQuestions(1, decrypted);
+		setDOMStyle("recoverFinal", 'none');
+	} else {
+		document.getElementById("verify_status").innerHTML = "Verification Code is not correct.";
+	}
+
+}
+
+function processRECOVER02(actions) {
+	console.log("2037 actions.length=" + actions.length);
+	var pb5k = "", action = "", session = "", verifyCode="", decrypted = "";
+	var QEnc = "", sessionEnc = "", verifyEnc="";
+	var kount = 0;
+	for(var i = 1; i<actions.length; i++){
+		act = actions[i].split("=");
+		console.log("1248 act=" + act[0]);
+		switch(act[0]){
+			case "KPPP":
+				addToPingStore("KPPP", act[1]);
+				kount += 1;
+				break;
+			case "SESSION":
+				sessionEnc 		= act[1];
+				kount += 1;
+				break;
+			case "VERIFYCODE":
+				kount += 1;
+				verifyEnc		= act[1];
+				break;
+			case "AKTAPIID":
+				addToPingStore("AKTAPIID", act[1]);
+				kount += 1;
+				break;
+		}
+}	
+// ***** here we should decrypt
+	console.log("2063 kount=" + kount);
+	if(kount == 4){
+		var pb5kB64 = getFromPingStore("PB5K");
+		var pb5k			= AKTBase64.decode(pb5kB64);
+		var session 		= decryptText(sessionEnc, pb5k);
+		var verifyCode 		= decryptText(act[1], pb5k);
+		addToPingStore("VERIFYCODE", verifyCode);
+		var sessionB64		= AKTBase64.encode(session);
+		addToPingStore("SESSION", sessionB64);
+		console.log("1384 session=" + sessionB64);
+		console.log("1384 verifyCode=" + verifyCode);
+		reset();
+		setDOMStyle("recoverFinal", 'none');
+	
+	}else{
+		console.log("1395 problem with server return")
+		document.getElementById("verify_status").innerHTML = "1395 problem with server return";
+	}
+}
 function processContacts(actions){
 for(a of actions){
 	var act = a.split("=");
@@ -2374,6 +2437,7 @@ function reset(){
  setDOMStyle("userdisplay", 'none');
  setDOMStyle("userlist", 'none');
  setDOMStyle("recover", 'none');
+ setDOMStyle("recoverFinal", 'none');
  setDOMStyle("putuserblob", 'none');
  setDOMStyle("getuserblob", 'none');
  setDOMStyle("checkuserblob", 'none');
