@@ -22,17 +22,17 @@ function processNext(){
 	// Start the AKCode Registration process
 	server 		= document.getElementById("serverhold").value;
 	port		= document.getElementById("sockethold").value;
-	 ppp.setAKTLocal("server", server, 8);
-	 ppp.setAKTLocal("socket", port, 8);
+	 addToPingStore("server", server, 8);
+	 addToPingStore("socket", port, 8);
 	 document.getElementById("pppcheck").value ="pppDecrypt";
 	document.getElementById("action").value = "patient";
 	registerPHCFinal08();
 	
 }	
 function setupRegisterServer(server, port) {
-	 ppp.setAKTLocal("server", server, 8);
-	 ppp.setAKTLocal("socket", port, 8);
-	var serv = "port=" +  ppp.getAKTLocal("socket") + "!server=" + ppp.getAKTLocal("server");
+	 addToPingStore("server", server, 8);
+	 addToPingStore("socket", port, 8);
+	var serv = "port=" +  getFromPingStore("socket") + "!server=" + getFromPingStore("server");
 	console.log("15 PHCRegister.js server=" + serv);
 	document.getElementById("serverhold").value = server;
 	document.getElementById("sockethold").value = port;
@@ -51,9 +51,9 @@ function setupIframe(){
 }
 /*
 function setupRegisterServer(server, port) {
-	 ppp.setAKTLocal("server", server, 8);
-	 ppp.setAKTLocal("socket", port, 8);
-	var serv = "port=" +  ppp.getAKTLocal("socket") + "!server=" + ppp.getAKTLocal("server");
+	 addToPingStore("server", server, 8);
+	 addToPingStore("socket", port, 8);
+	var serv = "port=" +  getFromPingStore("socket") + "!server=" + getFromPingStore("server");
 	console.log("934 PHCRegister.js server=" + serv);
 //		readTextFile("file:///c:/00this/testTextFile.txt");
 		
@@ -113,7 +113,7 @@ function setupRegisterServer(server, port) {
 	    var pb                  = aesAKT.decryptText(KA);
 	    var hexpb		 = AKT.HEXFormat(pb);
 		  console.log("1064 pb=" + hexpb );
-		ppp.setAKTLocal("pb", pb);  
+		addToPingStore("pb", pb);  
 	    return pb;
 	}
 
@@ -143,7 +143,7 @@ function setupRegisterServer(server, port) {
 	    var pb                  = aesAKT.decryptText(KA);
 	    var hexpb		 = AKT.HEXFormat(pb);
 		  console.log("1064 pb=" + hexpb );
-		ppp.setAKTLocal("pb", pb);  
+		addToPingStore("pb", pb);  
 	    return pb;
 	}
 
@@ -215,7 +215,7 @@ function setupRegisterServer(server, port) {
 	
 		function verifyUser(KPPP) {
 	      var cm                 = AKTCM;
-	      var k5B64 = ppp.getAKTLocal("k5");
+	      var k5B64 = getFromPingStore("k5");
 	      
 	      var k5    = AKTBase64.decode(k5B64);
 	      cm.initializeCM(k5);
@@ -273,7 +273,7 @@ function setupRegisterServer(server, port) {
 		}
 		
 	function getPB5k(){
-		var pb5kB64 	= ppp.getAKTLocal("pb5k");
+		var pb5kB64 	= getFromPingStore("pb5k");
 		var pb5k		= AKTBase64.decode(pb5kB64);
 	    return pb5k;
 	}
@@ -327,7 +327,7 @@ function setupRegisterServer(server, port) {
 	function base64EncodeCM( b64)   // *****  new file will be created
 	{
 	  var encoded = AKTBase64.encode(b64);
-	//  ppp.setAKTLocal("test","cookie test", 2); 
+	//  addToPingStore("test","cookie test", 2); 
 	  return(encoded);
 	}
 
@@ -365,7 +365,7 @@ function setupRegisterServer(server, port) {
 	}
 	
 	function testNull() {
-	    var maybe = ppp.getAKTLocal("isanull", "");
+	    var maybe = getFromPingStore("isanull", "");
 	    if(maybe == null)
 	    	console.log("1055 maybe is null");
 	    else
@@ -395,13 +395,13 @@ function setupRegisterServer(server, port) {
 			  console.log("40 logintime=" + ppp.ifExistsAKTLocal('logintime'));
 			  if (document.cookie.indexOf('logintime') < 0 ) {
 				  var dateStr = date.toString();
-				  ppp.setAKTLocal("logintime", dateStr);
+				  addToPingStore("logintime", dateStr);
 				  console.log("41 Action2=" + action + " date=" + dateStr );
 					var formData = getLoginForm();
 					document.getElementById('contacts').innerHTML = formData;
 				}	   
 			else{
-				var oldDateStr = ppp.getAKTLocal("logintime");
+				var oldDateStr = getFromPingStore("logintime");
 				var oldDate = parseInt(oldDateStr);
 				var delta = date - oldDate;
 				var timeToLog = 2*60*1000;
@@ -409,7 +409,7 @@ function setupRegisterServer(server, port) {
 				console.log("47 Action3=" + action + " date=" + date + " old=" + oldDate
 						+ " delta=" + delta + " logtime=" + timeToLog + " isKA=" + isKA);
 				if(delta > timeToLog || isKA < 0){ // *****  login timer to be set larger
-					ppp.setAKTLocal("logintime", date.toString());
+					addToPingStore("logintime", date.toString());
 					var formData = getLoginForm();
 					document.getElementById('contacts').innerHTML = formData;
 				} else {
@@ -419,13 +419,13 @@ function setupRegisterServer(server, port) {
 				}
 			}
 		    if(action != 1){
-		        ppp.setAKTLocal("server","207.81.189.121");  // ***** Dev server
+		        addToPingStore("server","207.81.189.121");  // ***** Dev server
 		        action =1;
 		    }
 		    else
-		    	ppp.setAKTLocal("server","67.212.168.34"); // ***** Chicago
-		   ppp.setAKTLocal("socket","12312"); 
-		   console.log("69 server=" + ppp.getAKTLocal("server"));
+		    	addToPingStore("server","67.212.168.34"); // ***** Chicago
+		   addToPingStore("socket","12312"); 
+		   console.log("69 server=" + getFromPingStore("server"));
 		   console.log("70 cookie=" + document.cookie); // *****  retrieves the cookie list
 		//
 		// *****  if we were doing this correctly, this would trigger the pingfct function to do the 
@@ -552,7 +552,7 @@ function setupRegisterServer(server, port) {
 		    	    var hexpb		 = AKT.HEXFormat(pb);
 		    		  console.log("1728 pb=" + hexpb );
 			    	    aesAKT.setEDC(true);
-		    		var checkKS = aesAKT.encryptText(ppp.getAKTLocal("pb"))
+		    		var checkKS = aesAKT.encryptText(getFromPingStore("pb"))
 		    		  console.log("1802 checkKS=" + checkKS );
 		    		  console.log("1803      KS=" + ks );
 		    		var check2KS = makeKS(ks,ans1In, ans2In );
@@ -622,7 +622,7 @@ function processPong(actions){
 //	console.log("175 action[1]=" + actions[1]);
 	var pong = actions[1].split("=");
 //	console.log("176 pong=" + pong[1]);
-	ppp.setAKTLocal("pong", pong[1], 8)
+	addToPingStore("pong", pong[1], 8)
 //	document.getElementById("setupSite").style.display='none';
 //	document.getElementById("initial").style.display='table-row';
 	if(actions.length >2){
@@ -656,7 +656,7 @@ function processFinalPong(actions){
 	        var decrypted          = ppp.decryptUserData(pong);
 			break;
 		case "KPPP":
-	        ppp.setAKTLocal("kppp", act[1], 8);
+	        addToPingStore("kppp", act[1], 8);
 			break;
 		case "AKTAPIID":
 			var from = act[1];
@@ -675,7 +675,7 @@ function PHCprocessRegister(actions){
 	var l = actions.length;
 	var uid = actions[l-1].split("=");
 	console.log("637 UID=" + uid[1]);
-//	document.getElementById("registeremail").value=ppp.getAKTLocal("email");
+//	document.getElementById("registeremail").value=getFromPingStore("email");
 //	document.getElementById("valueRet").innerHTML = "uid=" + uid[1];
 	var action = document.getElementById("action").value;
 	   document.getElementById('regstatus').value 			= "Registration successful uid=" + uid[1];
@@ -703,16 +703,16 @@ function processError(actions, aktapiid){
 	if(error.localeCompare("536870942")== 0)  // ***** could be U5, PBU5 or Email
 	{
 			if(aktapiid.localeCompare("STCppp03") == 0){
-					document.getElementById("valueRet").innerHTML = "email=" + ppp.getAKTLocal("email") + " already used for server=" 
-							+ ppp.getAKTLocal("server" + " error=" + decrypted);
-			   document.getElementById('regstatus').value 			= ppp.getAKTLocal("email") + " already used for server=" 
-				+ ppp.getAKTLocal("server");
+					document.getElementById("valueRet").innerHTML = "email=" + getFromPingStore("email") + " already used for server=" 
+							+ getFromPingStore("server" + " error=" + decrypted);
+			   document.getElementById('regstatus').value 			= getFromPingStore("email") + " already used for server=" 
+				+ getFromPingStore("server");
 			}
 			else{
 					document.getElementById("valueRet").innerHTML = "duplicate credential" +  " for server=" 
-							+ ppp.getAKTLocal("server") + " error=" + decrypted;
+							+ getFromPingStore("server") + " error=" + decrypted;
 					   document.getElementById('regstatus').value 	=  " duplicate credential for server=" 
-						+ ppp.getAKTLocal("server");
+						+ getFromPingStore("server");
 			}
 	}
 	if(error.localeCompare("5368709402")== 0)
@@ -729,9 +729,9 @@ function pingError(actions){
 }
 
 function regEmailError(actions){	
-	var error = ppp.getAKTLocal("servererror");
-	document.getElementById("email").value = ppp.getAKTLocal("email");
-	document.getElementById("cell").value = ppp.getAKTLocal("phone");
+	var error = getFromPingStore("servererror");
+	document.getElementById("email").value = getFromPingStore("email");
+	document.getElementById("cell").value = getFromPingStore("phone");
 	console.log("920 error="+ error + " =" + errorCodes[error]);
  	setDOMStyle("regerror", 'table-row');
 }
@@ -744,11 +744,11 @@ function registerPHCFinal08(){
 //		var local = '192.168.2.221';
 //	   var local = '207.81.189.121';
 	   var localsocket = '12312';
-//		ppp.setAKTLocal("server",local); 				// ***** register server
-//	   ppp.setAKTLocal("socket",localsocket); 
+//		addToPingStore("server",local); 				// ***** register server
+//	   addToPingStore("socket",localsocket); 
 		AKTPPP01(aktapiid); // *****  perform first ping and then wait for response
-		var server 		= ppp.getAKTLocal("server");
-		var port		= ppp.getAKTLocal("socket");
+		var server 		= getFromPingStore("server");
+		var port		= getFromPingStore("socket");
 	   console.log("712 local server =" + server);		// ***** input parameter
 	   console.log("713 ping sent");
 	   console.log("714 local server =" + server + " port=" + port);	
@@ -768,10 +768,10 @@ function AKTPPP01(aktapiid){
 	var port;
 	server 		= document.getElementById("serverhold").value;
 	port		= document.getElementById("sockethold").value;
-//	server 		= ppp.getAKTLocal("server");
-//	port		= ppp.getAKTLocal("socket");
-	 ppp.setAKTLocal("server", server, 8);
-	 ppp.setAKTLocal("socket", port, 8);
+//	server 		= getFromPingStore("server");
+//	port		= getFromPingStore("socket");
+	 addToPingStore("server", server, 8);
+	 addToPingStore("socket", port, 8);
 	console.log("720 server=" + server + " port=" + port);
 	sendToPHCWebSocket(variables, values, server, port);
 	document.getElementById('regstatus').value 			= "Pinging";
@@ -791,7 +791,7 @@ function AKTPPP03(aktapiid) {
 //		 
 // *****  first, set up the return variables	    
 //
-   var pong            	  = ppp.getAKTLocal("pong");    
+   var pong            	  = getFromPingStore("pong");    
    console.log("786 pong=" + pong);
    var pingTo             = ppp.secondPing(pong);  // *****  compute the final ping
    var emailRaw           = document.getElementById("email").value;
@@ -810,8 +810,8 @@ function AKTPPP03(aktapiid) {
 //   document.getElementById("email03").value     = pppeMail;
 //   document.getElementById("phone03").value     = pppPhone;
    console.log("797 email=" + email + " phone=" + phone);
-   ppp.setAKTLocal("email", email, 8);                  // *****  save email for later
-   ppp.setAKTLocal("phone", phone, 8);                  // *****  save phone for later
+   addToPingStore("email", email, 8);                  // *****  save email for later
+   addToPingStore("phone", phone, 8);                  // *****  save phone for later
    console.log("800 pong=" + pong);
    var day=0, month=0, year=0;
    	var dob			= document.getElementById("DOB").value;
@@ -843,8 +843,8 @@ function AKTPPP03(aktapiid) {
 	   		values[3]    		= pppPhone;
 	   		values[4]    		= pppCheck;
 	   		values[5] 			= aktapiid;
-			var server 			= ppp.getAKTLocal("server");
-			var port			= ppp.getAKTLocal("socket");
+			var server 			= getFromPingStore("server");
+			var port			= getFromPingStore("socket");
 	   		document.getElementById('regstatus').value 			= "Please wait";
 	   		sendToPHCWebSocket(variables,values, server, port);
 //-->|AKTRequestID=GR8PPP04|PONG=Q|KPPP=Kppp|AKTAPIID=aktapiid|
@@ -859,8 +859,8 @@ function AKTPPP03(aktapiid) {
 
 function PHCRegisterFinal(){
 	var kfn                	= "ZecureIT.uky";
-	var emailRaw           	= ppp.getAKTLocal("email");
-	var phone             	= ppp.getAKTLocal("phone");
+	var emailRaw           	= getFromPingStore("email");
+	var phone             	= getFromPingStore("phone");
 	var email              	= emailRaw.toLowerCase();
 	var action 				= document.getElementById('action').value;	
 	var username			= "";
@@ -883,8 +883,8 @@ function PHCRegisterFinal(){
 	var k5B64              = AKTBase64.encode(k5); 
 	console.log("842 u=" + username + " p=" + pass + " phone=" + phone);
 	console.log("843 email=" + email);
-	ppp.setAKTLocal("u5", u5, 8);  // *****  hold the U5 for 8 hours
-	ppp.setAKTLocal("k5", k5, 8);  // *****  hold the K5 for 8 hours
+	addToPingStore("u5", u5, 8);  // *****  hold the U5 for 8 hours
+	addToPingStore("k5", k5, 8);  // *****  hold the K5 for 8 hours
 	var variables=[]; values =[];
 	variables[0]  = "AKTRequestID";
 	variables[1]  = "EMAIL";
@@ -945,9 +945,9 @@ function PHCRegisterFinal(){
 	  var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
 	  var upkeyhash = AKTSha256.fromHex(hashHex);
 	  var psk    	= getRandomKey(32);
-	  ppp.setAKTLocal("username",username, 8); 
-	  ppp.setAKTLocal("email",email, 8); 
-	  ppp.setAKTLocal("password",pass, 8);
+	  addToPingStore("username",username, 8); 
+	  addToPingStore("email",email, 8); 
+	  addToPingStore("password",pass, 8);
 	  console.log("889 a1=" + an1 + " an2=" + an2 + " q1=" + qn1 + " qn2=" + qn2);
 	  var Uppp               = ppp.pingUserData(username);
 	  var EMAILppp           = ppp.pingUserData(email);
@@ -968,7 +968,7 @@ function PHCRegisterFinal(){
 	  var an1ppp             = ppp.pingUserData(an1);
 	  var an2ppp             = ppp.pingUserData(an2);
 	  var pppPsk             = ppp.pingUserData(psk);
-	  var kppp               = ppp.getAKTLocal("kppp");
+	  var kppp               = getFromPingStore("kppp");
 	  values[0]        		 = "GR8Reg01";
 	  console.log("911 k5=" + K5ppp);
 	values[1]        = EMAILppp;
@@ -992,8 +992,8 @@ function PHCRegisterFinal(){
 	values[19]       = pppPsk; 
 	values[20]       =  K5ppp;
 	values[21]       = phoneppp;
-		var server 	= ppp.getAKTLocal("server");
-		var port	= ppp.getAKTLocal("socket");
+		var server 	= getFromPingStore("server");
+		var port	= getFromPingStore("socket");
 	    sendToPHCWebSocket(variables,values, server, port);
 		//|AKTRequestID=AKTReg02|PONG=NAK| AKTAPIID="GR8Reg01"|
 	   document.getElementById('regstatus').value 			= "Registering";
@@ -1004,9 +1004,9 @@ function PHCRegisterFinal(){
 // *****  Login Functions
 //
 function setupLoginServer(server, port) {
-	 ppp.setAKTLocal("server", server, 8);
-	 ppp.setAKTLocal("socket", port, 8);
-	var serv = "port=" +  ppp.getAKTLocal("socket") + "!server=" + ppp.getAKTLocal("server");
+	 addToPingStore("server", server, 8);
+	 addToPingStore("socket", port, 8);
+	var serv = "port=" +  getFromPingStore("socket") + "!server=" + getFromPingStore("server");
 	console.log("934 PHCRegister.js server=" + serv);
 //	checkSSNUnique();
 	buildLoginForm();
@@ -1034,8 +1034,8 @@ function PHClogin(){
 	values[2] 		= "login02";
 	var server;
 	var port;
-	server 		= ppp.getAKTLocal("server");
-	port		= ppp.getAKTLocal("socket");
+	server 		= getFromPingStore("server");
+	port		= getFromPingStore("socket");
 	console.log("936 server=" + server + " port=" + port);
 	sendToPHCWebSocket(variables, values, server, port);
 	document.getElementById('regstatus').value 			= "Logging into PHC Auth server";
@@ -1064,8 +1064,8 @@ function AKTlogin(){
 	values[2] 		= "login02";
 	var server;
 	var port;
-	server 		= ppp.getAKTLocal("server");
-	port		= ppp.getAKTLocal("socket");
+	server 		= getFromPingStore("server");
+	port		= getFromPingStore("socket");
 	console.log("936 server=" + server + " port=" + port);
 	sendToPHCWebSocket(variables, values, server, port);
 	document.getElementById('regstatus').value 			= "Logging into AKT Auth server";
@@ -1127,7 +1127,7 @@ function PHCprocessLogin(actions){
 		var parts = actions[i].split("=");
 		if(parts[0].localeCompare("UID") == 0){
 			uid = parseInt(parts[1]);
-			ppp.setAKTLocal("UID", uid, 8);
+			addToPingStore("UID", uid, 8);
 			document.getElementById('regstatus').value = uid;
 			document.getElementById('clinicianid').value = uid;
 			console.log("1058 uid=" + uid);

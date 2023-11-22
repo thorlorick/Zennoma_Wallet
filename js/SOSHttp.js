@@ -210,27 +210,27 @@ function sendHttpNew(LSON) {
 }
 
 
-function processError(actions) {
+function processErrorX(actions) {
   var error = null;
   for (i = 1; i < actions.length; i++) {					// ****  iterate over all key=value pairs
     var keyvalue = actions[i].split("=");
     switch (keyvalue[0]) {
       case "ERROR":
         console.log("870 ERROR=" + keyvalue[1]);
-        ppp.setAKTLocal("servererror", keyvalue[1], 1);
+        addToPingStore("servererror", keyvalue[1], 1);
 //		if(error == "536870942")
         if (keyvalue[1].localeCompare("536870942") == 0) {
-          document.getElementById("regstatus").value = "email=" + ppp.getAKTLocal("email") + " already used";
+          document.getElementById("regstatus").value = "email=" + getFromPingStore("email") + " already used";
         }
         break;
       case "ERRORMSG":
-        var enc = keyvalue[1];
-        var error = decryptText(enc, ppp.getAKTLocal("pb5k"));
+        var error = keyvalue[1];
+//        var error = decryptText(enc, getFromPingStore("pb5k"));
         console.log("1088 error=" + error);
         break;
       case "AKTAPIID":
         console.log("734 AKTAPIID=" + keyvalue[1]);
-        ppp.setAKTLocal("aktapiid", keyvalue[1], 1);
+        addToPingStore("aktapiid", keyvalue[1], 1);
         var toSwitch = keyvalue[1];
         if (keyvalue[1].includes("!")) {
           var i = keyvalue[1].indexOf("!");
@@ -247,7 +247,10 @@ function processError(actions) {
           case "reg07":
             regError(actions);
             break;
-        }
+            case "CheckR":
+              recError(actions);
+              break;
+          }
         break;
     }
   }
@@ -462,7 +465,7 @@ function getChainPublicKey(aktappid) {
     var hashed =  getKeccak256("The quick brown fox jumps over the lazy dog")
     console.log("404 hashed=" + hashed)
    */
-//	var chainPubKey = ppp.getAKTLocal("CHAINPUBKEY");
+//	var chainPubKey = getFromPingStore("CHAINPUBKEY");
 //	console.log("273 chainPubKey=" + ChainPublicKey);
 //	if (ChainPublicKey == "" || ChainPublicKey == null || ChainPublicKey == undefined) {
   console.log("418 nonce =" + getNonce());

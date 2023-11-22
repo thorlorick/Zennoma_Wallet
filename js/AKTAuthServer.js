@@ -31,8 +31,8 @@ function test2(){
 }
 
 function setupServer(server, socket){
-//ppp.setAKTLocal("server", server, 8);
-//ppp.setAKTLocal("socket", socket, 8);
+//addToPingStore("server", server, 8);
+//addToPingStore("socket", socket, 8);
 addToPingStore("server",server);
 addToPingStore("socket",socket);
 console.log("8 server=" + server);
@@ -49,8 +49,8 @@ function setupServerAndPort(server){
 	var sp = servers[server].split(",");
 	console.log("23 sp=" + sp);
 	if(sp.length >1){
-		ppp.setAKTLocal("server", sp[0], 8);
-		ppp.setAKTLocal("socket", sp[1], 8);
+		addToPingStore("server", sp[0], 8);
+		addToPingStore("socket", sp[1], 8);
 		addToPingStore("server",server);
 		addToPingStore("socket",socket);
 		document.getElementById('server03').value 	= getFromPingStore("server");
@@ -58,8 +58,8 @@ function setupServerAndPort(server){
 	}
 }
 function setupRegisterServer(server, socket){
-//ppp.setAKTLocal("regserver", server, 8);
-//ppp.setAKTLocal("regsocket", socket, 8);
+//addToPingStore("regserver", server, 8);
+//addToPingStore("regsocket", socket, 8);
 addToPingStore("regserver",server);
 addToPingStore("regsocket",socket);
 //AKTPPP01("register");
@@ -162,9 +162,9 @@ var pppCheck           = ppp.pingUserData(pppdec);
 document.getElementById("email03").value     = pppeMail;
 //   document.getElementById("phone03").value     = pppPhone;
 console.log("72 email=" + email );
-ppp.setAKTLocal("email", email, 8);                  // *****  save email for later
+addToPingStore("email", email, 8);                  // *****  save email for later
 addToPingStore("email", email);
-//   ppp.setAKTLocal("phone", phone, 8);                  // *****  save phone for later
+//   addToPingStore("phone", phone, 8);                  // *****  save phone for later
 //   document.getElementById("emailg").value      = email;  
 //   document.getElementById("phoneg").value      = phone;  
 //   document.getElementById("ping03").value      = pingTo;
@@ -212,7 +212,7 @@ var email        = emailRaw.toLowerCase();
 var pppeMail     = iceBergEncryptText(iceKey,email);
 //    document.getElementById("email03").value     = pppeMail;
 console.log("72 email=" + email );
-//ppp.setAKTLocal("email", email, 8);                  // *****  save email for later
+//addToPingStore("email", email, 8);                  // *****  save email for later
 addToPingStore("email", email);
 console.log("4323432 validate Email==", validateEmail(email))
 
@@ -355,15 +355,15 @@ var emailRaw = getFromPingStore("email");
   console.log("phone=",phone)
   var email              = emailRaw.toLowerCase();
   var cm                 = AKTCM;
-console.log("cm==", cm)
+//console.log("cm==", cm)
   var k5                 = cm.makeK5(username, pass);
   var u5                 = cm.makeU5(username);
   var u5B64              = AKTBase64.encode(u5);
   var k5B64              = AKTBase64.encode(k5); 
   console.log("32 u=" + username + " p=" + pass + " U5=" + u5B64);
   
-	//ppp.setAKTLocal("u5", u5, 8);  // *****  hold the U5 for 8 hours
-	//ppp.setAKTLocal("k5", k5, 8);  // *****  hold the K5 for 8 hours
+	//addToPingStore("u5", u5, 8);  // *****  hold the U5 for 8 hours
+	//addToPingStore("k5", k5, 8);  // *****  hold the K5 for 8 hours
 	addToPingStore("U5", u5);
 	addToPingStore("K5", k5);
 	var variables=[]; values =[];
@@ -459,18 +459,21 @@ console.log("cm==", cm)
 		var pb5kB64 	= AKTBase64.encode(pb5k);
 		var hexpb5k 	= AKT.HEXFormat(pb5k);
 		console.log("263 pb5k=" + pb5kHex );
-		var ka     		= (pb, username, pass);  // *****  pb --> uK5
-		var upkeyword 	= "";
-		var error 			= false;
-		 var upkey  			= getRandomKey(32);
-		 upkeyword 			+= upkey;
-		 var bitArray   		= sjcl.hash.sha256.hash(upkeyword); // ***** bitData is an object
-		 var hashHex 		= sjcl.codec.hex.fromBits(bitArray);
-		 var upkeyhash 		= AKTSha256.fromHex(hashHex);
-		 var psk    			= getRandomKey(32);
-		 //ppp.setAKTLocal("username",username, 8); 
-		 //ppp.setAKTLocal("email",email, 8); 
-		 //ppp.setAKTLocal("password",pass, 8);
+		var ka     		= makeKA(pb, username, pass);  // *****  pb --> uK5
+        var up 			= username + " " + pass;
+		var error 		= false;
+		 var upkey  	= getRandomKey(32);
+		 var aesAKT     = new AKTaes();
+		 aesAKT.setEDC(true);
+		 aesAKT.initialize(pb);
+		 upkeyword 		= aesAKT.encryptText(up);  
+		 var bitArray  	= sjcl.hash.sha256.hash(upkeyword); // ***** bitData is an object
+		 var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
+		 var upkeyhash 	= AKTSha256.fromHex(hashHex);
+		 var psk    	= getRandomKey(32);
+		 //addToPingStore("username",username, 8); 
+		 //addToPingStore("email",email, 8); 
+		 //addToPingStore("password",pass, 8);
 		 addToPingStore("username",username);
 		 addToPingStore("email",email);
 		 addToPingStore("password",pass);
@@ -551,8 +554,8 @@ var k5             	= cm.makeK5(user, p);
 var u5             	= cm.makeU5(user);
 var u5B64          	= AKTBase64.encode(u5);
 var k5B64          	= AKTBase64.encode(k5);
-//ppp.setAKTLocal("u5", u5, 8);
-//ppp.setAKTLocal("k5", k5, 8);
+//addToPingStore("u5", u5, 8);
+//addToPingStore("k5", k5, 8);
 addToPingStore("U5", u5);
 addToPingStore("K5", k5);
 variables[0]  			= "AKTRequestID";
@@ -586,11 +589,11 @@ function login() {  // *****  will come here only if credentials is NOT set
 	var k5B64       = AKTBase64.encode(k5); 
 	console.log("528 U5B64=" + u5B64 + " \n   k5b64=" + k5B64);
 	var k5uniB64	= makeK5Uni(user, pass);		// *****  returned B64
-	//ppp.setAKTLocal("user", user, 8);
-	//ppp.setAKTLocal("pass", pass, 8);
-	//ppp.setAKTLocal("u5", u5B64, 8);
-	//ppp.setAKTLocal("k5", k5B64, 8);
-	//ppp.setAKTLocal("k5unib64", k5uniB64, 8);
+	//addToPingStore("user", user, 8);
+	//addToPingStore("pass", pass, 8);
+	//addToPingStore("u5", u5B64, 8);
+	//addToPingStore("k5", k5B64, 8);
+	//addToPingStore("k5unib64", k5uniB64, 8);
 	addToPingStore("user", user);
 	addToPingStore("pass", pass);
 	addToPingStore("U5", u5B64);
@@ -846,9 +849,9 @@ function cryptoLogin(){
 	var u5B64       = AKTBase64.encode(u5);
 	var k5B64       = AKTBase64.encode(k5); 
 	console.log("433 U5B64=" + u5B64 + " \n   k5b64=" + k5B64);
-	ppp.setAKTLocal("u5", u5, 8);
-	ppp.setAKTLocal("k5", u5, 8);
-	ppp.setAKTLocal("k5unib64", k5uniB64, 8);
+	addToPingStore("u5", u5, 8);
+	addToPingStore("k5", u5, 8);
+	addToPingStore("k5unib64", k5uniB64, 8);
 	var variables 	= [], values = [];
 	variables[0] 	= "AKTRequestID";
 	variables[1] 	= "U5";
@@ -924,8 +927,8 @@ function checkGetKC(){  		// *****  will come here only if credentials is NOT se
 	var u5          = cm.makeU5(user);
 	var u5B64       = AKTBase64.encode(u5);
 	var k5B64       = AKTBase64.encode(k5); 
-	ppp.setAKTLocal("u5", u5, 8);
-	ppp.setAKTLocal("k5", u5, 8);
+	addToPingStore("u5", u5, 8);
+	addToPingStore("k5", u5, 8);
 	var variables 	= [], values = [];
 	variables[0]	= "AKTRequestID";
 	variables[1] 	= "U5";
@@ -1323,7 +1326,7 @@ function processPong(actions){
 //	console.log("175 action[1]=" + actions[1]);
 var pong = actions[1].split("=");
 //	console.log("176 pong=" + pong[1]);
-ppp.setAKTLocal("pong", pong[1], 8)
+addToPingStore("pong", pong[1], 8)
 //	document.getElementById("setupSite").style.display='none';
 //	document.getElementById("initial").style.display='table-row';
 if(actions.length >2){
@@ -1354,7 +1357,7 @@ for(var i = 1; i<actions.length; i++){
 		var decrypted          = ppp.decryptUserData(pong);
 		break;
 	case "KPPP":
-		ppp.setAKTLocal("kppp", act[1], 8);
+		addToPingStore("kppp", act[1], 8);
 		break;
 	case "AKTAPIID":
 		var from = act[1];
@@ -1387,7 +1390,7 @@ for(var i = 1; i<actions.length; i++){
 //	        var decrypted          = ppp.decryptUserData(pong);
 		break;
 	case "VERIFYCODE":
-		//ppp.setAKTLocal("kppp", act[1], 8);
+		//addToPingStore("kppp", act[1], 8);
 		addToPingStore("kppp", act[1]);
 		console.log("1299 AUTH verify code ========================" + act[1]);
 //		document.getElementById("VERIFYCODE").value =  act[1];
@@ -1703,7 +1706,7 @@ for(var i = 1; i<actions.length; i++){
 		aesAKT.initialize(k5);
 		var email            = aesAKT.decryptText(act[1]);
 		console.log("253 email=" + email);
-		ppp.setAKTLocal("email", email, 8);   // *****  we will need this for later
+		addToPingStore("email", email, 8);   // *****  we will need this for later
 		break;
 	case "AKTAPIID":
 		console.log("331 AKTAPIID=" + act[1]);
@@ -1734,7 +1737,7 @@ function processGetKC(actions) {
 		{
 		case "KA":
 			var ka = ppp.decryptUserData(act[1]); // ***** this is ppp decryption
-			ppp.setAKTLocal("KA", ka, 10000);
+			addToPingStore("KA", ka, 10000);
 			getPBCredentialsUsingKA();
 			break;
 		case "UPKEY":
@@ -1758,7 +1761,7 @@ for(a of actions){
 	switch(act[0]){
 	case "KA":
 		var KA = act[1];
-		ppp.setAKTLocal("KA", KA, 10000);
+		addToPingStore("KA", KA, 10000);
 		console.log("895 KA=" + KA);
 		var k5UniB64 	= getFromPingStore("k5unib64");
 		var pbB64 		= getPBUsingK5Uni(KA, k5UniB64);
@@ -1770,9 +1773,9 @@ for(a of actions){
 		var pb5kB64		= creds[1].split("=")[1];
 		var pbu5		= AKTBase64.decode(pbu5B64);
 		var pb5k		= AKTBase64.decode(pb5kB64);
-		ppp.setAKTLocal("pb5k", pb5k, 8);
-		ppp.setAKTLocal("pbu5", pbu5, 8);
-		ppp.setAKTLocal("pb", pb, 8);
+		addToPingStore("pb5k", pb5k, 8);
+		addToPingStore("pbu5", pbu5, 8);
+		addToPingStore("pb", pb, 8);
 		var k5 		= getFromPingStore("k5");
 			setDOMStyle("cryptologin", 'none');
 			setDOMStyle("main", 'table-row');
@@ -2053,22 +2056,26 @@ function recoverVerify() {
 	console.log("2053 code=" + getFromPingStore("VERIFYCODE"));
 	if (getFromPingStore("VERIFYCODE").toLowerCase() === codeVal.toLowerCase()) {
 		console.log("2055 code verified");
-		setDOMStyle('recoverVerify', "none");
-		//setFormOn("recoverVerify");
-		setDOMStyle("recoverFinal", 'table_row');
+		//setDOMStyle('recoverVerify', "none");
+		setFormOff("verify_status");
+		setFormOff("recoverVerify");
+		setFormOn("recoverFinal");
+		//setDOMStyle("recoverFinal", 'table-row');
 	} else {
 		console.log("2059 code not verified");
-		setDOMStyle("verify_status", 'table_row');
+		setDOMStyle("verify_status", 'table-row');
 		document.getElementById("verifystatus").value = "Verification Code is not correct.";
 	}
 
 }
+
 function setFormOn(formName){
-	setDOMStyle(formName, 'table_row');
+	setDOMStyle(formName, 'table-row');
 }
 function setFormOff(formName){
 	setDOMStyle(formName, 'none');
 }
+
 function processRECOVER02(actions) {
 	var state = 0;
 	console.log("2037 actions.length=" + actions.length);
@@ -2113,6 +2120,20 @@ function processRECOVER02(actions) {
 
 	}
 //	setFormOn("recoverVerify");
+}
+
+function recoverFinal(){
+	// *****  assemble the words here from the form
+	var mnemonic2 = "desert|extend|squirrel|spray|huge|hawk|stove|fashion|birth|foil|shiver|estate|moon|agree|refuse|home|renew|rather|leg|mouse|market|charge|midnight|volume";
+	var regen = getPBFromMnemonic( mnemonic2);
+	console.log("2125 regen=" + regen);
+// ***** we need pbU5 then a new username and password to get u5, KA
+	var k5                 = cm.makeK5(username, pass);
+	var u5                 = cm.makeU5(username);
+	var u5B64              = AKTBase64.encode(u5);
+	var k5B64              = AKTBase64.encode(k5); 
+	console.log("32 u=" + username + " p=" + pass + " U5=" + u5B64);
+
 }
 
 function processContacts(actions){
@@ -2262,84 +2283,90 @@ function removeLoginForm(){
 }
 
 function processError(actions){		
-var error = null;
-console.log("actions==", actions)
-for(i=1; i<actions.length; i++){					// ****  iterate over all key=value pairs
-	var keyvalue = actions[i].split("="); 
-	console.log("3447687678 keyvalue==", keyvalue)
-	switch(keyvalue[0]){
-	case "ERROR":
-		console.log("870 ERROR=" + keyvalue[1]);			
-		// document.getElementById("status").value = "ERROR= " + keyvalue[1] ;
-		ppp.setAKTLocal("servererror", keyvalue[1], 1);
-		break;
-	case "ERRORMSG":
-		var enc = keyvalue[1];
-		var res = "";
-		if (enc == "email exists")
-			res = "This email is already registered."
-		document.getElementById("register_status").innerHTML = res;
-		var error = decryptText(enc, getFromPingStore("pb5k"));
-		console.log("1088 error=" + error);
-		break;
-	case "AKTAPIID":
-		console.log("734 AKTAPIID=" + keyvalue[1]);
-		ppp.setAKTLocal("aktapiid", keyvalue[1], 1);
-		var toSwitch=keyvalue[1];
-		if(keyvalue[1].includes("!")){
-			var i = keyvalue[1].indexOf("!");
-			toSwitch = keyvalue[1].substring(0, i);
+	var error = null;
+	console.log("actions==", actions)
+	for(i=1; i<actions.length; i++){					// ****  iterate over all key=value pairs
+		var keyvalue = actions[i].split("="); 
+		console.log("2269 keyvalue==", keyvalue)
+		switch(keyvalue[0]){
+		case "ERROR":
+			console.log("870 ERROR=" + keyvalue[1]);			
+			// document.getElementById("status").value = "ERROR= " + keyvalue[1] ;
+			addToPingStore("servererror", keyvalue[1], 1);
+			break;
+			case "ERRORMSG":
+				var error = keyvalue[1];
+	/*		
+			var res = "";
+			if (enc == "email exists")
+				res = "This email is already registered."
+			document.getElementById("register_status").innerHTML = res;
+			var error = decryptText(enc, getFromPingStore("pb5k"));
+	 */		
+			console.log("1088 error=" + error);
+			addToPingStore("errorMsg", error);
+			break;
+		case "AKTAPIID":
+			console.log("734 AKTAPIID=" + keyvalue[1]);
+			addToPingStore("aktapiid", keyvalue[1], 1);
+			var toSwitch=keyvalue[1];
+			if(keyvalue[1].includes("!")){
+				var i = keyvalue[1].indexOf("!");
+				toSwitch = keyvalue[1].substring(0, i);
+			}
+			console.log("1780 toSwitch=" + toSwitch);
+			switch(toSwitch){
+			case "GR8PPP01":
+				pingError(actions);
+				break;
+			case "reg03":
+				regEmailError(actions);
+				break;
+			case "reg07":
+				regError(actions);
+				break;
+			case "GetEmail":
+				getEmailError(actions);
+				break;
+			case "GetKA":
+				getKAError(actions);
+				break;
+			case "GetKC":
+				getKCError(actions);
+				break;
+			case "AuthCo":
+				getAuthCoError(actions);
+				break;
+			case "coSec":
+				getCoSecLevelError(actions);
+				break;
+			case "coDelete":
+				getCoDeleteError(actions);
+				break;
+			case "oneSec":
+				getOneSecLevelError(actions);
+				break;
+			case "Login02":
+				document.getElementById("status").value = "Username or passowrd is invalid";
+				break;
+			case "ChangeSQ":
+				document.getElementById("status").value = "Unknown error in security questions";
+				break;
+			case "DeleteU":
+				document.getElementById("status").value = "Email or Anonymous user not found";
+				break;
+			case "DeleteKS":
+				document.getElementById("status").value = "Delete User Failed. Unknown reason.";
+				break;
+			case "CheckR":
+				document.getElementById("status").value = "Recover Failed. Email not found";
+				break;
+											
+			}
+			break;
 		}
-		console.log("1780 toSwitch=" + toSwitch);
-		switch(toSwitch){
-		case "GR8PPP01":
-			pingError(actions);
-			break;
-		case "reg03":
-			regEmailError(actions);
-			break;
-		case "reg07":
-			regError(actions);
-			break;
-		case "GetEmail":
-			getEmailError(actions);
-			break;
-		case "GetKA":
-			getKAError(actions);
-			break;
-		case "GetKC":
-			getKCError(actions);
-			break;
-		case "AuthCo":
-			getAuthCoError(actions);
-			break;
-		case "coSec":
-			getCoSecLevelError(actions);
-			break;
-		case "coDelete":
-			getCoDeleteError(actions);
-			break;
-		case "oneSec":
-			getOneSecLevelError(actions);
-			break;
-		case "Login02":
-			document.getElementById("status").value = "Username or passowrd is invalid";
-			break;
-		case "ChangeSQ":
-			document.getElementById("status").value = "Unknown error in security questions";
-			break;
-		case "DeleteU":
-			document.getElementById("status").value = "Email or Anonymous user not found";
-			break;
-		case "DeleteKS":
-			document.getElementById("status").value = "Delete User Failed. Unknown reason.";
-			break;
-									
-		}
-		break;
-	}
-}	
-return error;
+	}	
+	return error;
 }
 
 function makepb5k(pb){
@@ -2372,6 +2399,9 @@ console.log("920 error="+ error + " =" + errorCodes[error]);
 function regError(actions){		
 }
 
+function recoverEmailError(actions){		
+	document.getElementById("status").value = errorCodes[error];
+}
 function getEmailError(actions){		
 var error = getFromPingStore("servererror");
 document.getElementById("username").value = getFromPingStore("user");

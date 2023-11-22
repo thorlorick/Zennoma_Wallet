@@ -42,7 +42,7 @@
 	    aesAKT.initialize(k5);
 	    var pb                  = aesAKT.decryptText(KA);
 	    var hexpb		 = AKT.HEXFormat(pb);
-		//ppp.setAKTLocal("pb", pb, 8);  // *****  set time for 8 hours, saved as hex
+		//addToPingStore("pb", pb, 8);  // *****  set time for 8 hours, saved as hex
 		document.getElementById("PB").value = pb ;
 	
 		var pbB64 = AKTBase64.encode(pb);
@@ -82,7 +82,7 @@
 	    var pb                  = aesAKT.decryptText(KA);
 	    var hexpb		 = AKT.HEXFormat(pb);
 		var pbB64 = AKTBase64.encode(pb);
-		//ppp.setAKTLocal("pb", pb, 8);  // *****  set time for 8 hours, saved as hex
+		//addToPingStore("pb", pb, 8);  // *****  set time for 8 hours, saved as hex
 		addToPingStore("PB", pbB64) ;
 	
 	    return pbB64;
@@ -212,8 +212,8 @@
 	}
 	
 	function getPBCredentialsUsingKA(){
-		var k5UniB64 	= ppp.getAKTLocal("k5unib64");
-		var KA 			= ppp.getAKTLocal("KA");
+		var k5UniB64 	= getFromPingStore("k5unib64");
+		var KA 			= getFromPingStore("KA");
 		var pbB64 		= getPBUsingK5Uni(KA, k5UniB64);
 		var pb			= AKTBase64.decode(pbB64);
 		var pbcred		=makePBU5andPB5K(pb);
@@ -222,9 +222,9 @@
 		var pb5kB64		= creds[1].split("=")[1];
 		var pbu5		= AKTBase64.decode(pbu5B64);
 		var pb5k		= AKTBase64.decode(pb5kB64);
-		ppp.setAKTLocal("pb5k", pb5k, 8);
-		ppp.setAKTLocal("pbu5", pbu5, 8);
-		ppp.setAKTLocal("pb", pb, 8);
+		addToPingStore("pb5k", pb5k, 8);
+		addToPingStore("pbu5", pbu5, 8);
+		addToPingStore("pb", pb, 8);
 	}
 
 	function decryptText(data, key){
@@ -274,18 +274,18 @@
 	}
 	
 	function setCompositeSession(Session, key){
-//		var key		= ppp.getAKTLocal("compositekey");
+//		var key		= getFromPingStore("compositekey");
 		var session = decryptText(Session, key);
-		ppp.setAKTLocal("session", session,1);
-		var pb5k 	= ppp.getAKTLocal("pb5k");
-		var key		= ppp.getAKTLocal("session");
+		addToPingStore("session", session,1);
+		var pb5k 	= getFromPingStore("pb5k");
+		var key		= getFromPingStore("session");
 		var composite = pb5k.concat(key);
 		var bitArray   		= sjcl.hash.sha256.hash(composite);
 		var pb5kHex    		= sjcl.codec.hex.fromBits(bitArray); 
 		var compositeKey	= AKTSha256.fromHex(pb5kHex);
 		var comprt			= AKT.HEXFormat(compositeKey);
 		console.log("204 utils composite=" + comprt);
-		ppp.setAKTLocal("compositekey", compositeKey, 1);
+		addToPingStore("compositekey", compositeKey, 1);
 	}
 
 	function validateEmail(email) {
@@ -386,8 +386,8 @@
 	}  
 
 	function makeCompositeKey(){
-		  var session 	= ppp.getAKTLocal("session");
-		  var pb5kB64	= ppp.getAKTLocal("pb5k");
+		  var session 	= getFromPingStore("session");
+		  var pb5kB64	= getFromPingStore("pb5k");
 		  var pb5k		= AKTBase64.decode(pb5kB64);
 		  var composite = "";
 		  composite += pb5k + session;

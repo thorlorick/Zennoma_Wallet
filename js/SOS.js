@@ -37,7 +37,8 @@
 		var username  ="username", password="Password1#";
 		var minedpb	  ="3baa1f4ee976ead3b5aa9a16ab4f18a6b8f80a2d1b68b63649fd4858824d231f";
 		var mnemonic2 = "desert|extend|squirrel|spray|huge|hawk|stove|fashion|birth|foil|shiver|estate|moon|agree|refuse|home|renew|rather|leg|mouse|market|charge|midnight|volume";
-		getPBFromMnemonic( mnemonic2);
+		var regen = getPBFromMnemonic( mnemonic2);
+		console.log("41 regen=" + regen);
 
 	}
 

@@ -126,7 +126,7 @@ function sendToWebSocket(vars, vals, server, port){
 	console.log("93 server=" + server);
     toSend=server + ",00#";
     toSend = toSend.concat(msg.length).concat("#").concat(msg).concat("|");
-//	ppp.setAKTLocal("tosend", toSend, 1);
+//	addToPingStore("tosend", toSend, 1);
 	var j = 0;
 	sendOnOpen();
 }
@@ -141,7 +141,7 @@ function makeForWebSocket(vars, vals, server, port){
 	console.log("93 server=" + server);
     toSend=server + ",00#";
     toSend = toSend.concat(msg.length).concat("#").concat(msg).concat("|");
-//	ppp.setAKTLocal("tosend", toSend, 1);
+//	addToPingStore("tosend", toSend, 1);
 //	var j = 0;
 //	sendOnOpen();
 	
@@ -154,7 +154,7 @@ function sendOnOpen(){
 		proxy.login();	
 	setTimeout(function(){
 		if(proxy.websocket.readyState == 1){ // ***** 1 = open
-//			var toSend = ppp.getAKTLocal("tosend");
+//			var toSend = getFromPingStore("tosend");
 			console.log("154 sending=" + toSend);
 			proxy.sendMessage(toSend);
 			console.log("156 kount=" + kount);
@@ -187,11 +187,11 @@ function closeSocket(){
 	
 }
  function setupPHCServer(server, port) {
-	 ppp.setAKTLocal("server", server, 8);
-	 ppp.setAKTLocal("socket", port, 8);
+	 addToPingStore("server", server, 8);
+	 addToPingStore("socket", port, 8);
      document.getElementById("server03").value = server;
      document.getElementById("port03").value = port;
-		var server = "port=" +  ppp.getAKTLocal("socket") + "!server=" + ppp.getAKTLocal("server");
+		var server = "port=" +  getFromPingStore("socket") + "!server=" + getFromPingStore("server");
 		console.log("130 server=" + server);
 //		readTextFile("file:///c:/00this/testTextFile.txt");
 		
