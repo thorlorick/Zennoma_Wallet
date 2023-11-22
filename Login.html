@@ -37,6 +37,13 @@ label {
     margin-left: 10px;
     height: 20px;
 } 
+#testing {
+ display: none;
+ position: absolute;
+ top: 200px;
+ left: 500px;
+ z-index: 2;
+}/* Form */
 
 #initial {
  display: none;
@@ -45,6 +52,7 @@ label {
  left: 100px;
  z-index: 2;
 }/* Form */
+
 #showID {
  display: none;
  position: absolute;
@@ -606,7 +614,11 @@ label {
 </div>
 <div id="validate_status" class="text-red-500"></div>
 <div id="result_status" class="text-red-500 text-center"></div>
-<div id="verify_status" class="text-red-500 text-center"></div>
+
+<div id="verify_status" >
+	<textarea id="verifystatus" name="verifystatus" value="" style="width:600px;height:20px; "></textarea>
+
+</div>
 <div id="register_status" class="text-red-500 text-center"></div>
 
 <div id="submitIt" class="container">				
@@ -633,6 +645,18 @@ label {
 		   <input type="hidden" id = "server03" 	name="server03" value="127.0.0.1">         
 		   <input type="hidden" id = "port03" 	name="port03" value="12312">         
     </table>
+</div>
+
+<div id="testing">
+	<p id="title">Select an action</p>
+	  <form id="testaction"   >
+		<table id="testtable">
+			<tr><td>K value</td><td> <input type="text" id="K" name="K" value="0"></td></tr> 
+			<tr><td colspan="2"><input id="logXBTN" type="button" value="test1" onclick="test1();"></td></tr>
+		<tr><td colspan="2"><input id="deleteXBTN" type="button" value="test2" onclick="test2();"></td></tr>
+		</table>
+	</form>
+
 </div>
 
 <div id="myactions">

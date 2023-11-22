@@ -15,7 +15,20 @@ var pStore 		= "";
 function sleep(ms) {
   return new Promise(resolve =>setTimeout(resolve, ms));
 }
-
+function test1(){
+	reset();
+	setDOMStyle('recoverVerify', "table-row");
+}
+function test2(){
+	var k = document.getElementById("K").value;
+	if(k == 0) {
+		reset();
+		setDOMStyle('recoverVerify', "table-row");
+	}else{
+		reset();
+		setDOMStyle('recover', "table-row");
+	}
+}
 
 function setupServer(server, socket){
 //ppp.setAKTLocal("server", server, 8);
@@ -2036,14 +2049,17 @@ function processCheckUserBlobFinal(actions){
 
 function recoverVerify() { 
 	const codeVal = document.getElementById("verifyCode").value;
-	console.log("1407 codeVal=" + codeVal);
+	console.log("2052 codeVal=" + codeVal);
+	console.log("2053 code=" + getFromPingStore("VERIFYCODE"));
 	if (getFromPingStore("VERIFYCODE").toLowerCase() === codeVal.toLowerCase()) {
+		console.log("2055 code verified");
 		setDOMStyle('recoverVerify', "none");
-		setFormOn("recoverVerify");
+		//setFormOn("recoverVerify");
 		setDOMStyle("recoverFinal", 'table_row');
 	} else {
+		console.log("2059 code not verified");
 		setDOMStyle("verify_status", 'table_row');
-		document.getElementById("verify_status").innerHTML = "Verification Code is not correct.";
+		document.getElementById("verifystatus").value = "Verification Code is not correct.";
 	}
 
 }
@@ -2081,9 +2097,9 @@ function processRECOVER02(actions) {
 		state = 1;
 		var verifyCode = getFromPingStore("VERIFYCODE");
 		reset();
-		console.log("2077 verifyCode=" + verifyCode);
-//		setDOMStyle('recoverVerify', "table-row");
-		setFormOn("recoverVerify");
+		console.log("2097 verifyCode=" + verifyCode);
+		setDOMStyle('recoverVerify', "table-row");
+//		setFormOn("recoverVerify");
 	}else{
 		state = 2;
 		console.log("2081 problem with server return")
