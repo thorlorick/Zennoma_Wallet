@@ -113,6 +113,38 @@ label {
  left: 400px;
  z-index: 2;
 }
+#result_status {
+ display: none;
+ position: absolute;
+ top: 650px;
+ left: 400px;
+ z-index: 2;
+}
+
+#validate_status {
+ display: none;
+ position: absolute;
+ top: 650px;
+ left: 400px;
+ z-index: 2;
+}
+
+#verify_status {
+ display: none;
+ position: absolute;
+ top: 650px;
+ left: 400px;
+ z-index: 2;
+}
+
+#register_status {
+ display: none;
+ position: absolute;
+ top: 650px;
+ left: 400px;
+ z-index: 2;
+}
+
 #getSecQ {
  display: none;
  position: absolute;
@@ -136,6 +168,14 @@ label {
  z-index: 2;
 }
 
+#recoverVerify {
+ display: none;
+ position: absolute;
+ top: 100px;
+ left: 200px;
+ z-index: 2;
+}
+
 #recoverFinal {
  display: none;
  position: absolute;
@@ -143,6 +183,7 @@ label {
  left: 100px;
  z-index: 2;
 }
+
 #display {
  display: table-row;
  position: absolute;
@@ -563,14 +604,19 @@ label {
 	</div>
 
 </div>
+<div id="validate_status" class="text-red-500"></div>
+<div id="result_status" class="text-red-500 text-center"></div>
+<div id="verify_status" class="text-red-500 text-center"></div>
+<div id="register_status" class="text-red-500 text-center"></div>
 
 <div id="submitIt" class="container">				
-	<!-- <div class="row"><a "registerFinal07(7);"> </a></div> -->
+	<!-- <div class="row"><a "registerFinal07(7);"> </a></div> 
 	<div class="row justify-center mt-4">	
 		<div id="validate_status" class="text-red-500"></div>
 	</div>
 	
 	<div id="result_status" class="text-red-500 text-center"></div>
+	<div id="verify_status" class="text-red-500 text-center"></div>-->
 	<div class="row justify-center mt-4">			
 		<input type="button" id="regFinal" value="Update Security Questions" onclick="UpdateQuestionsFinal()('reg07');">
 		<input type="hidden" id="qact" name="qact" value="0">
@@ -578,8 +624,8 @@ label {
 </div>
 
 
-</form>
-</div>
+<!--</form>
+</div>-->
 
 <div id="variables">
 	<table id="topForm">
@@ -609,16 +655,25 @@ label {
 <div id="recover">
  <p id="title">Enter recover email address  </p>
 	<table id="topForm">
-		<tr><td>Email Address</td><td> <input type="text" id="emailrec" name="emailrec" value="abcd@safemoon.ltd"></td></tr> 
-	 	<input type="hidden" name="AKTRequestID" value="AKTSFMICE03">
+		<tr><td>Email Address</td><td> <input type="text" id="email03" name="email03" value="abcd@safemoon.ltd"></td></tr> 
+<!--	 	<input type="hidden" name="AKTRequestID" value="AKTSFMICE03">
 	   	<input type="hidden" id="PUBKEY" name="PUBKEY" value=""> 
 	 	<input type="hidden" id = "LANG" name="en"   value="">
-	 	<input type="hidden" id = "AKTAPIID" name="AKTAPIID"   value="RECOVER">
-	 <tr><td colspan="2"><input id="recoverBTN" type="button" value="Recover" onclick="AKTSFMICE03('RECOVER');"></td></tr><br><br>
+	 	<input type="hidden" id = "AKTAPIID" name="AKTAPIID"   value="CheckR">-->
+	 <tr><td colspan="2"><input id="recoverBTN" type="button" value="Recover" onclick="AKTSFMICE03('CheckR');"></td></tr><br><br>
    </table>
   </form>
 </div>
 
+<div id="recoverVerify">
+	<p id="title">Verify Email Validation Code</p>
+	<form id="verify04" >
+		<table id="recVerifytable">
+			<tr><td><input type="text" id="verifyCode" name="verifyCode" placeholder="Enter Verification Code"></td></tr>
+			<tr><td colspan="2"><input id="recVerifyBTN" type="button" value="Verify" onclick="recoverVerify();"></td></tr>
+		</table>
+	</form>		
+</div>
 
 <div id="recoverFinal">
 	<p id="title">Recover Account From Mnemonics</p>
@@ -628,7 +683,7 @@ label {
 			<td class="padding-right: 10px">2</td><td> <input type="text" id="two" name="two" value=""></td></tr>
 		 <tr><td>3</td><td> <input type="text" id="three" name="three" value=""></td>
 		 <td>4</td><td> <input type="text" id="four" name="four" value=""></td></tr>
-		 <tr><td colspan="2"><input id="recFinalBTN" type="button" value="Recover Final" onclick=recoverFinal;"></td></tr>
+		 <tr><td colspan="2"><input id="recFinalBTN" type="button" value="Recover Final" onclick=recoverFinal();"></td></tr>
 		  </table>
 	 </form>
 </div>

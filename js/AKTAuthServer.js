@@ -222,7 +222,7 @@ if(x=validateEmail(email)){
 	var myInterval = setInterval(function () {
 		kount +=1;
   		 sendToWebSocket(variables,values, server, port);
-		 if(kount > 100)
+		 if(kount > 0)
 		 	clearInterval(myInterval);
     }, 2000);
 	
@@ -230,7 +230,8 @@ if(x=validateEmail(email)){
 
 //-->|AKTRequestID=AKTSFMICE03|EMAIL=E|PUBKEY=pub|LANG=en|AKTAPIID=aktapiid|
 } else {
-document.getElementById("register_status").innerHTML = "Please enter a valid email address.";
+	setDOMStyle("register_status", 'table_row');
+	document.getElementById("register_status").innerHTML = "Please enter a valid email address.";
 }
 }
 
@@ -295,20 +296,24 @@ myInput.onkeyup = function() {
 
 function validateInput(username, password, answer1, answer2) {
 	if (!username) {
+		setDOMStyle("validate_status", 'table_row');
 		document.getElementById("validate_status").innerHTML = "Username is empty";
 		return false;
 	}
 	if (!answer1) {
+		setDOMStyle("validate_status", 'table_row');
 		document.getElementById("validate_status").innerHTML = "Answer 1 is empty";
 		return false;
 	}
 	if (!answer2) {
+		setDOMStyle("validate_status", 'table_row');
 		document.getElementById("validate_status").innerHTML = "Answer 2 is empty";
 		return false;
 	}
 
 	const pattern = /^(?=.*[0-9])(?=.*[A-Z])(?=.*[`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~])[a-zA-Z0-9`!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~]{8,}$/;
 	if (!pattern.test(password)) {
+		setDOMStyle("validate_status", 'table_row');
 		document.getElementById("validate_status").innerHTML = 'password is invalid';
 		setDOMStyle("message", "block");
 		return false;
@@ -325,6 +330,7 @@ function registerFinal07(){
   var an1 = document.getElementById("Q1Answer").value;  // *****  exclude the first question selected
   var an2 = document.getElementById("Q2Answer").value;  // *****  exclude the first question selected
 	const validate_status =	validateInput(username, pass, an1, an2);
+	setDOMStyle("validate_status", 'table_row');
 	console.log("validate_status==", validate_status);
 	if (!validate_status) return;
 
@@ -1279,7 +1285,7 @@ switch(requestID[1]){
 		case "CHECKUSERBLOB02":
 			processCheckUserBlobFinal(actions);
 			break;
-	case "RCOVER02":
+	case "RECOVER02":
 		processRECOVER02(actions);
 		break;
 	default:
@@ -1445,6 +1451,7 @@ function processGetQuestionsForUpdate(actions){
 
 	}else{
 		console.log("1395 problem with server return")
+		setDOMStyle("verify_status", 'table_row');
 		document.getElementById("verify_status").innerHTML = "1395 problem with server return";
 	}
 }
@@ -1525,6 +1532,7 @@ function processQuestions() {
 		getQuestions(1, decrypted);
 		setDOMStyle("verifyCodeSection", 'none');
 	} else {
+		setDOMStyle("verify_status", 'table_row');
 		document.getElementById("verify_status").innerHTML = "Verification Code is not correct.";
 	}
 
@@ -1574,7 +1582,8 @@ function processAKTSFMReg02(actions){
 	}
 	console.log("1095 UID=" + UID );
 	// document.getElementById("status").value = "user " + UID ;
-		document.getElementById("result_status").innerHTML = "Registered User: user " + UID ;
+	setDOMStyle("result_status", 'table_row');
+	document.getElementById("result_status").innerHTML = "Registered User: user " + UID ;
 	//    document.getElementById("decrypted").value  = decrypted;
 	//    document.getElementById("qact").value  = "0";
 	//    getQuestions(1, decrypted );
@@ -1966,16 +1975,21 @@ function processUpdateSVS(actions){
 }
 
 function processPutUserBlobFinal(actions){
+	var UID="", aktapiid = "";
 	for(a of actions){
 		var act = a.split("=");
 		console.log("1955 " + act[0] + "=" + act[1]);
 		switch(act[0]){
-			case "SUCCESS":
+			case "UID":
+					UID = act[1]
 				break;
 			case "AKTAPIID":
+					aktapiid = act[1];
 				break;
 		}
 	}
+	document.getElementById("status").value = "1991 UID= " + UID + " blob stored" ;
+
 }
 
 function processGetUserBlobFinal(actions){
@@ -1995,7 +2009,7 @@ function processGetUserBlobFinal(actions){
 				break;
 		}
 	}
-	document.getElementById("status").value = "1978 UID= " + UID + " blob retrieved" ;
+	document.getElementById("status").value = "2012 UID= " + UID + " blob retrieved" ;
 
 }
 
@@ -2005,7 +2019,7 @@ function processCheckUserBlobFinal(actions){
 		var act = a.split("=");
 		console.log("1967 " + act[0] + "=" + act[1]);
 		switch(act[0]){
-			case "BLOBHASH":
+			case "HASHBLOB":
 				blobHash = act[1];
 				break;
 			case "UID":
@@ -2020,20 +2034,27 @@ function processCheckUserBlobFinal(actions){
 
 }
 
-function recoverFinal() { 
+function recoverVerify() { 
 	const codeVal = document.getElementById("verifyCode").value;
 	console.log("1407 codeVal=" + codeVal);
 	if (getFromPingStore("VERIFYCODE").toLowerCase() === codeVal.toLowerCase()) {
-		const decrypted = getFromPingStore("decrypted");
-		getQuestions(1, decrypted);
-		setDOMStyle("recoverFinal", 'none');
+		setDOMStyle('recoverVerify', "none");
+		setFormOn("recoverVerify");
+		setDOMStyle("recoverFinal", 'table_row');
 	} else {
+		setDOMStyle("verify_status", 'table_row');
 		document.getElementById("verify_status").innerHTML = "Verification Code is not correct.";
 	}
 
 }
-
+function setFormOn(formName){
+	setDOMStyle(formName, 'table_row');
+}
+function setFormOff(formName){
+	setDOMStyle(formName, 'none');
+}
 function processRECOVER02(actions) {
+	var state = 0;
 	console.log("2037 actions.length=" + actions.length);
 	var pb5k = "", action = "", session = "", verifyCode="", decrypted = "";
 	var QEnc = "", sessionEnc = "", verifyEnc="";
@@ -2042,44 +2063,42 @@ function processRECOVER02(actions) {
 		act = actions[i].split("=");
 		console.log("1248 act=" + act[0]);
 		switch(act[0]){
-			case "KPPP":
-				addToPingStore("KPPP", act[1]);
-				kount += 1;
-				break;
-			case "SESSION":
-				sessionEnc 		= act[1];
-				kount += 1;
+			case "UPKEY":
+				addToPingStore("UPKEY", act[1]);
 				break;
 			case "VERIFYCODE":
 				kount += 1;
-				verifyEnc		= act[1];
+				addToPingStore("VERIFYCODE", act[1]);
 				break;
 			case "AKTAPIID":
 				addToPingStore("AKTAPIID", act[1]);
 				kount += 1;
 				break;
 		}
-}	
-// ***** here we should decrypt
+	}	
 	console.log("2063 kount=" + kount);
-	if(kount == 4){
-		var pb5kB64 = getFromPingStore("PB5K");
-		var pb5k			= AKTBase64.decode(pb5kB64);
-		var session 		= decryptText(sessionEnc, pb5k);
-		var verifyCode 		= decryptText(act[1], pb5k);
-		addToPingStore("VERIFYCODE", verifyCode);
-		var sessionB64		= AKTBase64.encode(session);
-		addToPingStore("SESSION", sessionB64);
-		console.log("1384 session=" + sessionB64);
-		console.log("1384 verifyCode=" + verifyCode);
+	if(kount == 2){
+		state = 1;
+		var verifyCode = getFromPingStore("VERIFYCODE");
 		reset();
-		setDOMStyle("recoverFinal", 'none');
-	
+		console.log("2077 verifyCode=" + verifyCode);
+//		setDOMStyle('recoverVerify', "table-row");
+		setFormOn("recoverVerify");
 	}else{
-		console.log("1395 problem with server return")
-		document.getElementById("verify_status").innerHTML = "1395 problem with server return";
+		state = 2;
+		console.log("2081 problem with server return")
+		setDOMStyle("verify_status", 'table_row');
+		document.getElementById("verify_status").innerHTML = "2083 problem with server return";
 	}
+	if( state == 1)
+		setDOMStyle('recoverVerify', "table-row");
+	if(state == 2){
+		setDOMStyle("verify_status", 'table_row');
+
+	}
+//	setFormOn("recoverVerify");
 }
+
 function processContacts(actions){
 for(a of actions){
 	var act = a.split("=");
@@ -2438,6 +2457,7 @@ function reset(){
  setDOMStyle("userlist", 'none');
  setDOMStyle("recover", 'none');
  setDOMStyle("recoverFinal", 'none');
+ setDOMStyle("recoverVerify", 'none');
  setDOMStyle("putuserblob", 'none');
  setDOMStyle("getuserblob", 'none');
  setDOMStyle("checkuserblob", 'none');
@@ -2447,6 +2467,11 @@ function reset(){
  setDOMStyle("getSecQ", 'none');
  setDOMStyle("showID", 'none');
  setDOMStyle("transaction", 'none');
+ setDOMStyle("result_status", 'none');
+ setDOMStyle("verify_status", 'none');
+ setDOMStyle("validate_status", 'none');
+ setDOMStyle("register_status", 'none');
+ 
 }
 function buildiFrame(){
 var htmlcode=`src= "http://www.uiscan.com:8080/websocket/cryptoOfficer.html"`;
