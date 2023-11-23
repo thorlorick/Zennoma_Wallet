@@ -1040,6 +1040,45 @@ var port	= getFromPingStore("socket");
 sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
 }
 
+function recoverFinal(){
+	// *****  assemble the words here from the form
+	var username 			= document.getElementById("userrec").value;  // *****  Get username
+	var pass 				= document.getElementById("passrec").value;  // *****  Get password
+	var mnemonic2 = "desert|extend|squirrel|spray|huge|hawk|stove|fashion|birth|foil|shiver|estate|moon|agree|refuse|home|renew|rather|leg|mouse|market|charge|midnight|volume";
+	var pbHex = getPBFromMnemonic( mnemonic2);
+	var pb		= AKTSha256.fromHex(pbHex);
+	console.log("2125 regen=" + regen);
+// ***** we need pbU5 then a new username and password to get u5, KA
+	var k5                 = cm.makeK5(username, pass);
+	var u5                 = cm.makeU5(username);
+	var u5B64              = AKTBase64.encode(u5);
+	var k5B64              = AKTBase64.encode(k5); 
+	console.log("32 u=" + username + " p=" + pass + " U5=" + u5B64);
+	var KA					=makeKA(pb,username, pass);
+	var pbu5   				= AKTSha1.GetHash(pb);		// *****  pbu5 is sha1 to be consistent with u5
+	var pbu5B64 			= AKTBase64.encode(pbu5);
+	var variables 	= [], values = [];
+	variables[0]	= "AKTRequestID";
+	variables[1] 	= "PBU5";
+	variables[2] 	= "KA";
+	variables[3] 	= "U";
+	variables[4] 	= "P";
+	variables[5] 	= "AKTAPIID";
+	variables[6] 	= "U5";
+	values[0]    	= "UPDATEKA";
+	values[1]		= pbu5B64;
+	values[2]		= KA;
+	values[3]		= username;
+	values[4]		= pass;
+	values[5]		= "RecoverF";
+	values[5]		= u5B64;
+	console.log("1073 pbU5=" + pbu5B64 );
+	var server 		= getFromPingStore("server");
+	var port		= getFromPingStore("socket");
+	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+	
+}
+
 function updateOneSecurity(){
 var email 	= document.getElementById("email01").value;
 var uid		= document.getElementById("uid01").value;
@@ -2122,19 +2161,7 @@ function processRECOVER02(actions) {
 //	setFormOn("recoverVerify");
 }
 
-function recoverFinal(){
-	// *****  assemble the words here from the form
-	var mnemonic2 = "desert|extend|squirrel|spray|huge|hawk|stove|fashion|birth|foil|shiver|estate|moon|agree|refuse|home|renew|rather|leg|mouse|market|charge|midnight|volume";
-	var regen = getPBFromMnemonic( mnemonic2);
-	console.log("2125 regen=" + regen);
-// ***** we need pbU5 then a new username and password to get u5, KA
-	var k5                 = cm.makeK5(username, pass);
-	var u5                 = cm.makeU5(username);
-	var u5B64              = AKTBase64.encode(u5);
-	var k5B64              = AKTBase64.encode(k5); 
-	console.log("32 u=" + username + " p=" + pass + " U5=" + u5B64);
 
-}
 
 function processContacts(actions){
 for(a of actions){
