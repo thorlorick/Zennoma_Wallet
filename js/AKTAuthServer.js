@@ -1047,7 +1047,8 @@ function recoverFinal(){
 	var mnemonic2 = "desert|extend|squirrel|spray|huge|hawk|stove|fashion|birth|foil|shiver|estate|moon|agree|refuse|home|renew|rather|leg|mouse|market|charge|midnight|volume";
 	var pbHex = getPBFromMnemonic( mnemonic2);
 	var pb		= AKTSha256.fromHex(pbHex);
-	console.log("2125 regen=" + regen);
+	console.log("2125 pbHex=" + pbHex);
+	var cm = AKTCM;
 // ***** we need pbU5 then a new username and password to get u5, KA
 	var k5                 = cm.makeK5(username, pass);
 	var u5                 = cm.makeU5(username);
@@ -1596,6 +1597,7 @@ function processQuestions() {
 
 function createQueston1() {
 	const q1Val = document.getElementById("Q1").value;
+	console.log("1599 q1Val=" + q1Val);
 	if (q1Val == "0=Create my own question 1") {
 		setDOMStyle("customQ1Input", 'block');
 		document.getElementById("customQ1Input").focus();
@@ -1643,7 +1645,7 @@ function processAKTSFMReg02(actions){
 	//    document.getElementById("qact").value  = "0";
 	//    getQuestions(1, decrypted );
 	
-		location.href = "https://www.safemoon.com/SOSLogin.html";
+	//	location.href = "https://www.safemoon.com/SOSLogin.html";
 }
 
 
@@ -1695,6 +1697,7 @@ for(var i = 1; i<actions.length; i++){
 	}
 	var pb1				= AKTBase64.decode(pb1B64);
 	var pb1Hex			= AKT.HEXFormat(pb1);
+	console.log("1061 pb1Hex=" + pb1Hex);''
 	var pb5k1x			= makepb5k(pb1);
 	var uid 			= decryptText(uidEnc, pb5k1x);
 	var Q1 				= decryptText(Q1Enc,  pb5k1x);
@@ -2196,7 +2199,7 @@ function showSubmit() {
 }
 
 function getQuestions(action, decrypted) {
-	console.log("1865 decrypted=" + decrypted)
+	console.log("2200 action=" + action + " decrypted=" + decrypted)
 	if(action == 1)
 	{
 //     var decrypted          = "1=A|2=B|3=C|4=D|5=E|6=F|7=G|";
