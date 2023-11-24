@@ -207,6 +207,8 @@ function mineCredentialsPB( u,  p){
 	  var u5                 = cm.makeU5(u);
 	  var u5B64              = AKTBase64.encode(u5);
 	  var k5B64              = AKTBase64.encode(k5); 
+	  var testing 			 = "abcdefghijklmnopqrstuvwxyz123456";
+	  var testHex			 = "aaabacbd05ffba5632af";
 	  console.log("152 u=" + u + " p=" + p + " U5=" + u5B64 + " K5=" + k5B64);
       var seed = [];
       for(let i=0; i<40; i++)
@@ -216,21 +218,45 @@ function mineCredentialsPB( u,  p){
             seed[i] 	= u5.charCodeAt(i);
             seed[i+20] 	= k5.charCodeAt(i);
       }
-      var seedStr = AKT.getStringFromBytes(seed);
-      var seedHex = AKT.HEXFormat(seedStr);
-      console.log("221 seed=" + seedHex);
-	  var seedToHash = AKT.getStringFromBytes(seedHex);
-        
+	  let sha256 = new HASH256();
+	  sha256.init();
+	  sha256.process_array(seed);
+	  var www = sha256.hash(seed);
+
+	  var wwwStr = AKT.getStringFromBytes(www);
+	  var wwwHex = HEXFormat(wwwStr);
+	  console.log("218 hash =", wwwHex);
+	  var xxx = AKT.fromHex(testHex);
+      var xxxStr = AKT.getStringFromBytes(xxx);
+	  var xxxArray  = sjcl.hash.sha256.hash(xxxStr); // ***** bitData is an object
+	  var xxxhex 	= sjcl.codec.hex.fromBits(xxxArray);
+      var xxxToHex = AKT.getStringFromBytes(xxxhex);
+      console.log("220 testHex hash=" + xxxToHex);
+
+	  var testArray  = sjcl.hash.sha256.hash(testing); // ***** bitData is an object
+	  var testhex 	= sjcl.codec.hex.fromBits(testArray);
+      var testHex = AKT.getStringFromBytes(testhex);
+      console.log("227 test hash=" + testHex);
+       
  //       byte[] hash =SHA2.AKTsha256(seed);
-	  var bitArray  = sjcl.hash.sha256.hash(seedToHash); // ***** bitData is an object
+	  var seedStr = AKT.getStringFromBytes(seed);
+	  console.log("231 length=" + seedStr.length);
+	  var bitArray  = sjcl.hash.sha256.hash(seedStr); // ***** bitData is an object
 	  var pb5khex 	= sjcl.codec.hex.fromBits(bitArray);
       var hashedHex = AKT.getStringFromBytes(pb5khex);
-      console.log("227 hash=" + hashedHex);
+      console.log("234 hash=" + hashedHex);
+
 	  var key	  	= AKT.fromHex(pb5khex);
 	  var hash 		= AKT.getBytesFromString(key);
       var hashHex = AKT.HEXFormat(hash);
-      console.log("229 hash=" + hashHex);
-        
+      console.log("238 hash=" + hashHex);
+
+	  var hashit = AKTSha256;
+	  var retVal = hashit.hasher(testing);
+      var retHex = AKT.HEXFormat(retVal);
+      var strHex = AKT.getStringFromBytes(retVal);
+	  console.log("248 test Hash=" + strHex);
+		 
         
 //        BIG x = BIG.fromBytes(hash);
 
@@ -257,7 +283,7 @@ function mineCredentialsPB( u,  p){
                 done = true;
                 pbHex = startHex;
             } else{
-                if(count++ > 1000)
+                if(count++ > 10)
                     done = true;
                 else {
                     x.inc(1);
