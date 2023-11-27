@@ -6,6 +6,7 @@
 	ppp.initialize
 	var pingStore = new Map();
 	window.onload = function(){
+/*		
 		var thisVariable = "Hello World!!!";
 		console.log("8 SOS " + thisVariable);
 		addToPingStore("one", 1);
@@ -34,6 +35,7 @@
 		var k = binarySearch("zone")
 		var l = binarySearch("about")
 		console.log("33 i="+i + " j=" + j + " k=" + k, " l=" + l)
+		*/
 		var username  ="username", password="Password1#";
 		var minedpb	  ="3baa1f4ee976ead3b5aa9a16ab4f18a6b8f80a2d1b68b63649fd4858824d231f";
 		var mnemonic2 = "desert|extend|squirrel|spray|huge|hawk|stove|fashion|birth|foil|shiver|estate|moon|agree|refuse|home|renew|rather|leg|mouse|market|charge|midnight|volume";
@@ -201,115 +203,112 @@ function makeAnonEmail(email){
 }
 
 function mineCredentialsPB( u,  p){
-      var pbHex = "";
-	  var cm                 = AKTCM;
-	  var k5                 = cm.makeK5(u, p);
-	  var u5                 = cm.makeU5(u);
-	  var u5B64              = AKTBase64.encode(u5);
-	  var k5B64              = AKTBase64.encode(k5); 
-	  var testing 			 = "abcdefghijklmnopqrstuvwxyz123456";
-	  var testHex			 = "aaabacbd05ffba5632af";
-	  console.log("152 u=" + u + " p=" + p + " U5=" + u5B64 + " K5=" + k5B64);
-      var seed = [];
-      for(let i=0; i<40; i++)
-      	seed.push(0x00);
-      console.log("154 types u, u5, seed=" + typeof(u) + " " + typeof(u5) + " " + typeof(seed) + " ");
-      for(let i=0; i<20; i++){
-            seed[i] 	= u5.charCodeAt(i);
-            seed[i+20] 	= k5.charCodeAt(i);
-      }
-	  let sha256 = new HASH256();
-	  sha256.init();
-	  sha256.process_array(seed);
-	  var www = sha256.hash(seed);
+	var pbHex = "";
+	var cm                 = AKTCM;
+	var k5                 = cm.makeK5(u, p);
+	var u5                 = cm.makeU5(u);
+	var u5B64              = AKTBase64.encode(u5);
+	var k5B64              = AKTBase64.encode(k5); 
+//	var testing 			 = "abcdefghijklmnopqrstuvwxyz123456";
+//	var testHex			 = "aaabacbd05ffba5632af";
+	console.log("152 u=" + u + " p=" + p + " U5=" + u5B64 + " K5=" + k5B64);
+	var seed = [];
+	for(let i=0; i<40; i++)
+		seed.push(0x00);
+//	console.log("154 types u, u5, seed=" + typeof(u) + " " + typeof(u5) + " " + typeof(seed) + " ");
+	for(let i=0; i<20; i++){
+        seed[i] 	= u5.charCodeAt(i);
+        seed[i+20] 	= k5.charCodeAt(i);
+    }
+	  console.log("222 length=" + seed.length);
 
-	  var wwwStr = AKT.getStringFromBytes(www);
-	  var wwwHex = HEXFormat(wwwStr);
-	  console.log("218 hash =", wwwHex);
-	  var xxx = AKT.fromHex(testHex);
-      var xxxStr = AKT.getStringFromBytes(xxx);
-	  var xxxArray  = sjcl.hash.sha256.hash(xxxStr); // ***** bitData is an object
-	  var xxxhex 	= sjcl.codec.hex.fromBits(xxxArray);
-      var xxxToHex = AKT.getStringFromBytes(xxxhex);
-      console.log("220 testHex hash=" + xxxToHex);
+	  var SEED = AKT.getStringFromBytes(seed);
+	  var SEEDHex = AKT.HEXFormat(SEED);
+	  console.log("224 length=" + SEEDHex.length + " seedHex=" + SEEDHex);
 
-	  var testArray  = sjcl.hash.sha256.hash(testing); // ***** bitData is an object
-	  var testhex 	= sjcl.codec.hex.fromBits(testArray);
-      var testHex = AKT.getStringFromBytes(testhex);
-      console.log("227 test hash=" + testHex);
-       
- //       byte[] hash =SHA2.AKTsha256(seed);
+
+	  let test3 = u5 +k5;
+//
+// *****  sjcl hash failed on one 32 byte random string on Nov. 25, 2023
+//			switched to the Miracl hash256.js
+//
+/*
+	  var t3Array  = sjcl.hash.sha256.hash(test3); // ***** bitData is an object
+	  var t3hex 	= sjcl.codec.hex.fromBits(t3Array);
+      var t3Hex = AKT.getStringFromBytes(t3hex);
+      console.log("227 test hash=" + t3Hex);
+
 	  var seedStr = AKT.getStringFromBytes(seed);
-	  console.log("231 length=" + seedStr.length);
-	  var bitArray  = sjcl.hash.sha256.hash(seedStr); // ***** bitData is an object
-	  var pb5khex 	= sjcl.codec.hex.fromBits(bitArray);
-      var hashedHex = AKT.getStringFromBytes(pb5khex);
-      console.log("234 hash=" + hashedHex);
+	  var sosHash = SOSHash256(seedStr);
+	  console.log("241 sosHash=" + sosHash);
 
-	  var key	  	= AKT.fromHex(pb5khex);
-	  var hash 		= AKT.getBytesFromString(key);
-      var hashHex = AKT.HEXFormat(hash);
-      console.log("238 hash=" + hashHex);
+	  var sosHash = SOSHash256(seed);
+	  console.log("244 sosHash=" + sosHash);
+	  var hash = AKT.fromHex(sosHash);
+*/
 
-	  var hashit = AKTSha256;
-	  var retVal = hashit.hasher(testing);
-      var retHex = AKT.HEXFormat(retVal);
-      var strHex = AKT.getStringFromBytes(retVal);
-	  console.log("248 test Hash=" + strHex);
-		 
-        
 //        BIG x = BIG.fromBytes(hash);
 
+	var hashHex = SOSHash256(seed);		// ***** hex string
+	var hashxx = AKT.fromHex(hashHex);  // **** returned as string
+    hash 		= AKT.getBytesFromString(hashxx);
 	var x = ctx.BIG.fromBytes(hash);
-	var y = ctx.BIG.fromBytes(hash);
     var count = 0;
     var start = [];
-    var ystart = [];
     x.toBytes(start);
-    
-      var stStr = AKT.getStringFromBytes(start);
-      var stHex = AKT.HEXFormat(stStr);
-      console.log("243 start=" + stHex);
-    
-        var done = false;
-        var startHex = "";
-        var hashHex  = "";
-        var hashed	 = "";
-        while(!done){
+	var stStr = AKT.getStringFromBytes(start);
+	var stHex = AKT.HEXFormat(stStr);
+	console.log("307 start=" + stHex);
+  
+	var done = false;
+	var startHex = "";
+	var hashHex  = "";
+	var hashed	 = "";
+	while(!done){
 //            if(hash[0] == -82){
-			var hashStart = hashHex.substring(0,2);
-//			if(count < 10) console.log(" 200 hashStart=" + hashStart);
-            if(	(hashStart.localeCompare("AE") == 0) || (hashStart.localeCompare("ae") == 0)) {
-                done = true;
-                pbHex = startHex;
-            } else{
-                if(count++ > 10)
-                    done = true;
-                else {
-                    x.inc(1);
-                    x.toBytes(start);
-                    var START 		= AKT.getStringFromBytes(start);
-                    startHex 		= AKT.HEXFormat(START);
-		  			var bitArray  	= sjcl.hash.sha256.hash(start); // ***** bitData is an object
-		  			hashHex 		= sjcl.codec.hex.fromBits(bitArray);
-		  			hashed	  		= AKT.fromHex(hashHex);
-		  			hash 			= AKT.getBytesFromString(hashed);
-					console.log("266 hash=" + hashHex);
-					}
-            }
-        }  // ***** while !done
+	var hashStart = hashHex.substring(0,2);
+	//			if(count < 10) console.log(" 200 hashStart=" + hashStart);
+			  if(	(hashStart.localeCompare("AE") == 0) || (hashStart.localeCompare("ae") == 0)) {
+				  done = true;
+				  pbHex = startHex;
+			  } else{
+				  if(count++ > 1000)
+					  done = true;
+				  else {
+					  x.inc(1);
+					  x.toBytes(start);
+					  var START 		= AKT.getStringFromBytes(start);
+					  startHex 		= AKT.HEXFormat(START);
+					  hashHex 		= SOSHash256(start);
+					  hashed	  		= AKT.fromHex(hashHex);
+					  hash 			= AKT.getBytesFromString(hashed);
+							 
+					//  console.log("328 hash=" + hashHex);
+					//  console.log("329 start=" + startHex);
+				  }
+			  }
+		  }  // ***** while !done
 		console.log("269 startHex=", startHex);
         console.log("270 count=" + count);
         if(count >=1000)
             return null;
-
         return pbHex;
     }
+
 	function SOSHash256(toHash){ 
 		var ctx = new CTX("SECP256K1")
         var hashit = new ctx.HASH256();
-        hashit.init();
-        var ser = AKT.getBytesFromString(toHash)
+ //       hashit.init();
+		var ser;
+		if(typeof(toHash) == "string"){
+//			console.log("356 processing string");
+           ser = AKT.getBytesFromString(toHash)
+		}
+		else{
+			var temp = AKT.getStringFromBytes(toHash)
+			ser = AKT.getBytesFromString(temp);
+//			console.log("356 processing bytes");
+ 		}
         hashit.process_array(ser);
         var hash256 = hashit.hash();
         var hash256hex = AKT.HEXFormat(hash256)
