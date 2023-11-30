@@ -71,8 +71,9 @@ function makePublicKey(){
 	console.log("70 hash=", hashToHex(String.fromCharCode(...W)));
 	
 	var toHash = String.fromCharCode(...W);
-	var bitArray   = sjcl.hash.sha256.hash(toHash); // ***** bitData is an object
-    var pb5khex = sjcl.codec.hex.fromBits(bitArray);
+//	var bitArray   = sjcl.hash.sha256.hash(toHash); // ***** bitData is an object
+//    var pb5khex = sjcl.codec.hex.fromBits(bitArray);
+    var pb5khex	 = SOSHash256(toHash);
 	console.log("76 hash=",pb5khex);
 	var ice = iceBerg(pbHex, hex);
 	
@@ -211,8 +212,9 @@ function iceBergKey(privHex, pubKeyHex){
 // *****  hash check not needed here
 //        
         var toHash = AKTSha256.fromHex(regenPB);
-        var bitArray = sjcl.hash.sha256.hash(toHash); // ***** bitData is an object
-        var keyHex	 = sjcl.codec.hex.fromBits(bitArray);
+ //       var bitArray = sjcl.hash.sha256.hash(toHash); // ***** bitData is an object
+ //       var keyHex	 = sjcl.codec.hex.fromBits(bitArray);
+        var keyHex	 = SOSHash256(toHash);
 //        var pbHash = AKTSha256.fromHex(keyHex);
         console.log("AKTSU 219  hash=" + keyHex);
 

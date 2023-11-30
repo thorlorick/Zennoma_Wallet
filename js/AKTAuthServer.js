@@ -402,9 +402,10 @@ var emailRaw = getFromPingStore("email");
 //		  var pbraw     = getRandomKey(32);  // *****  old method of generating pb
 //		  var hexnorm 	= AKT.HEXFormat(pbraw);
 		var pb 			= AKTSha256.fromHex(pbHex);	
-		var bitArray  	= sjcl.hash.sha256.hash(pb); // ***** bitData is an object
-		var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
-	  	console.log("357 hashHex=" + hashHex);
+//		var bitArray  	= sjcl.hash.sha256.hash(pb); // ***** bitData is an object
+//		var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
+		var hashHex	 = SOSHash256(toHash);
+		console.log("357 hashHex=" + hashHex);
   
   }
   
@@ -453,8 +454,9 @@ var emailRaw = getFromPingStore("email");
 		var pbu5B64 	= AKTBase64.encode(pbu5);
 		var revWord = "";
 		revWord += pbrev;
-		var bitArray   	= sjcl.hash.sha256.hash(revWord);
-		var pb5kHex    	= sjcl.codec.hex.fromBits(bitArray); 
+//		var bitArray   	= sjcl.hash.sha256.hash(revWord);
+//		var pb5kHex    	= sjcl.codec.hex.fromBits(bitArray); 
+		var pb5kHex	 = SOSHash256(revWord);
 		var pb5k		= AKTSha256.fromHex(pb5kHex);
 		var pb5kB64 	= AKTBase64.encode(pb5k);
 		var hexpb5k 	= AKT.HEXFormat(pb5k);
@@ -467,8 +469,9 @@ var emailRaw = getFromPingStore("email");
 		 aesAKT.setEDC(true);
 		 aesAKT.initialize(pb);
 		 upkeyword 		= aesAKT.encryptText(up);  
-		 var bitArray  	= sjcl.hash.sha256.hash(upkeyword); // ***** bitData is an object
-		 var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
+//		 var bitArray  	= sjcl.hash.sha256.hash(upkeyword); // ***** bitData is an object
+//		 var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
+		 var hashHex	 = SOSHash256(upkeyword);
 		 var upkeyhash 	= AKTSha256.fromHex(hashHex);
 		 var psk    	= getRandomKey(32);
 		 //addToPingStore("username",username, 8); 
@@ -1095,7 +1098,7 @@ function recoverFinal(){
 	values[3]		= username;
 	values[4]		= pass;
 	values[5]		= "RecoverF";
-	values[5]		= u5B64;
+	values[6]		= u5B64;
 	console.log("1073 pbU5=" + pbu5B64 );
 	var server 		= getFromPingStore("server");
 	var port		= getFromPingStore("socket");
@@ -1744,9 +1747,10 @@ for(var i = 1; i<actions.length; i++){
 	var pbu5				= AKTBase64.decode(pbu5B64);
 	var pb5k				= AKTBase64.decode(pb5kB64);
 	console.log("1252 pbu5=" + pbu5B64 + " pb5k=" + pb5kB64);
-   var bitArray   	= sjcl.hash.sha256.hash(pbu5);
-   var svs    			= sjcl.codec.hex.fromBits(bitArray); 
-	console.log("1255 svs=" + svs);
+//   var bitArray   	= sjcl.hash.sha256.hash(pbu5);
+//   var svs    			= sjcl.codec.hex.fromBits(bitArray); 
+    var svs	 = SOSHash256(pbu5);
+    console.log("1255 svs=" + svs);
 	addToPingStore("PBU5", pbu5B64);
 	addToPingStore("PB5K", pb5kB64); 
 	addToPingStore("PB", pb1B64); 
@@ -2451,8 +2455,9 @@ function makepb5k(pb){
 var pbrev		= reverse(pb);
   var revWord 	= "";
   revWord 		+= pbrev;
-  var bitArray   	= sjcl.hash.sha256.hash(revWord);
-  var pb5kHex    	= sjcl.codec.hex.fromBits(bitArray); 
+//  var bitArray   	= sjcl.hash.sha256.hash(revWord);
+//  var pb5kHex    	= sjcl.codec.hex.fromBits(bitArray); 
+  var pb5kHex	 = SOSHash256(revWord);
   var pb5k		= AKTSha256.fromHex(pb5kHex);
   var pb5kB64 	= AKTBase64.encode(pb5k);
   console.log("1513 pb5k=" + pb5kB64);

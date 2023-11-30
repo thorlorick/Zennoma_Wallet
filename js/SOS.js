@@ -102,8 +102,10 @@ function iceBerg(privHex, pubHex){  // *****  input as hex, public key will be 0
 	
 	var seed = publicKey.substring(2, publicKey.length);
 //	console.log("39 gar public key= 0x" + seed+ "<br>");
-	var bitArray = sjcl.hash.sha256.hash(seed); // ***** bitData is an object
-    var keyHex	 = sjcl.codec.hex.fromBits(bitArray);
+//	var bitArray = sjcl.hash.sha256.hash(seed); // ***** bitData is an object
+//    var keyHex	 = sjcl.codec.hex.fromBits(bitArray);
+
+    var keyHex	 = SOSHash256(seed);
     var keyBytes = AKTSha256.fromHex(keyHex);
     var keyB64	 = AKTBase64.encode(keyBytes);
 	return keyHex;
@@ -194,8 +196,9 @@ function compressPublicKey(pubHex){			// ***** pubHex of the form 04hex
 
 function makeAnonEmail(email){
 	var emaill = email.toLowerCase();
-	var bitArray = sjcl.hash.sha256.hash(emaill); // ***** bitData is an object
-    var keyHex	 = sjcl.codec.hex.fromBits(bitArray);
+//	var bitArray = sjcl.hash.sha256.hash(emaill); // ***** bitData is an object
+//    var keyHex	 = sjcl.codec.hex.fromBits(bitArray);
+	var keyHex	 = SOSHash256(emaill);
     var keyBytes = AKTSha256.fromHex(keyHex);
     var keyB64	 = AKTBase64.encode(keyBytes);
     var anonEmail = keyB64 + "@akt.com";
