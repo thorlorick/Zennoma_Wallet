@@ -1055,8 +1055,31 @@ function recoverFinal(){
 	var u5B64              = AKTBase64.encode(u5);
 	var k5B64              = AKTBase64.encode(k5); 
 	console.log("32 u=" + username + " p=" + pass + " U5=" + u5B64);
-	var KA					=makeKA(pb,username, pass);
+	var KA					= makeKA(pb,username, pass);
 	var pbu5   				= AKTSha1.GetHash(pb);		// *****  pbu5 is sha1 to be consistent with u5
+/*
+	var bp 					= [];
+	for(i=0; i<pb.length; i++)
+		bp[i] = pb[i];
+	bp.reverse();
+	var pb5kHex				= SOSHash256(bp); // *****  pb5k comes back as hex string
+	var pb5k				= AKT.fromHex(pb5kHex);
+ */	
+	var pb5k				= makepb5k(pb);
+	var pbu5Enc				= getFromPingStore("PBU5ENC");
+	console.log("1070 pbu5Enc=" + pbu5Enc);
+	var pbu5Email			= decryptText(pbu5Enc, pb5k);
+	var pbu5AreEqual		= true;
+	var pbu5B64             = AKTBase64.encode(pbu5);
+	var pbu5B64Email        = AKTBase64.encode(pbu5Email);
+	console.log("1071 pbu5=" + pbu5B64 + " pbu5Email=" + pbu5B64Email);
+	for(i=0; i<20; i++){
+		if(pbu5Email[i] != pbu5[i]){
+			pbu5AreEqual = false;
+			break;
+		}
+	}
+	if(pbu5AreEqual){
 	var pbu5B64 			= AKTBase64.encode(pbu5);
 	var variables 	= [], values = [];
 	variables[0]	= "AKTRequestID";
@@ -1076,8 +1099,13 @@ function recoverFinal(){
 	console.log("1073 pbU5=" + pbu5B64 );
 	var server 		= getFromPingStore("server");
 	var port		= getFromPingStore("socket");
+	setDOMStyle("verify_status", 'none');
 	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
-	
+	} else {
+		setDOMStyle("verify_status", 'table_row');
+		document.getElementById("verify_status").innerHTML = "email address does not match mnemonics";
+
+	}
 }
 
 function updateOneSecurity(){
@@ -1344,9 +1372,12 @@ switch(requestID[1]){
 	case "RECOVER02":
 		processRECOVER02(actions);
 		break;
+	case "UPDATEKA02":
+		processUPDATEKA02(actions);
+		break;
 	default:
 		console.log("759 unknown action=" + requestID[1]);	
-		break;	
+	break;	
 	}
 
 }
@@ -2122,14 +2153,14 @@ function processRECOVER02(actions) {
 	var state = 0;
 	console.log("2037 actions.length=" + actions.length);
 	var pb5k = "", action = "", session = "", verifyCode="", decrypted = "";
-	var QEnc = "", sessionEnc = "", verifyEnc="";
+	var QEnc = "", sessionEnc = "", verifyEnc="", pbu5Enc = "";
 	var kount = 0;
 	for(var i = 1; i<actions.length; i++){
 		act = actions[i].split("=");
 		console.log("1248 act=" + act[0]);
 		switch(act[0]){
-			case "UPKEY":
-				addToPingStore("UPKEY", act[1]);
+			case "PBU5ENC":
+				addToPingStore("PBU5ENC", act[1]);
 				break;
 			case "VERIFYCODE":
 				kount += 1;
@@ -2164,7 +2195,24 @@ function processRECOVER02(actions) {
 //	setFormOn("recoverVerify");
 }
 
-
+function processUPDATEKA02(actions) {
+	for(var i = 1; i<actions.length; i++){
+		act = actions[i].split("=");
+		console.log("1248 act=" + act[0]);
+		var UID = "";
+		switch(act[0]){
+			case "UIDREC":
+				UID = act[1];
+				setDOMStyle("verify_status", 'table_row');
+				document.getElementById("verify_status").innerHTML = UID + " recovered";
+				break;
+			case "AKTAPIID":
+				addToPingStore("AKTAPIID", act[1]);
+				kount += 1;
+				break;
+			}
+	}		
+}
 
 function processContacts(actions){
 for(a of actions){
