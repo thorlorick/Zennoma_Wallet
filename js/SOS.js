@@ -48,8 +48,32 @@
 		console.log("45 pbu5B64=" + pbu5B64);
 		console.log("47 KA=" + KA);
 		var pbHex = mineCredentialsPB(username,password);
-		console.log("49 phHex=" + pbHex);
-	
+		console.log("51 phHex=" + pbHex);
+		var userSFM  ="SOSRestart", passSFM="S8653@jnm*K!";
+		var SFMHex = mineCredentialsPB(userSFM,passSFM);
+		console.log("54 SFMHex=" + SFMHex);
+
+		var enc = "3ELMSb7GiD1XItsXwsHlvEwMEcOWTZOa2[IKGLVwZ8q68PjK.c0Owqdu9C2Iui5R";
+		var encB =stringToByteArray(enc);
+		var key = getBytesFromHexString(SFMHex);
+		var aesAKT               = new AKTaes();
+		aesAKT.setEDC(false);
+		aesAKT.initialize(key);
+
+		var decrypted = aesAKT.decryptText(encB);
+		var decstr 	= AKT.getStringFromBytes(decrypted)
+		var decHex = AKT.HEXFormat(decstr);
+		console.log("914 AUTH questions=" + decHex);
+
+		var tempKey="091C4B7E3F9878EDAC54230BF12DB060112FBC0C978727A4E7CC68C225053168";
+		var temp = getBytesFromHexString(tempKey);
+		var mKey            = aesAKT.encryptText(temp);
+		console.log("68 mKey=" + mKey);
+		var dec = aesAKT.decryptText(mKey);
+		var decStr = AKT.getStringFromBytes(dec);
+		var decHex = AKT.HEXFormat(decStr);
+		console.log(("75 tempkey=" + decHex));
+		
 	}
 
 function addToPingStore(key,value){
