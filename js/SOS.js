@@ -53,7 +53,7 @@
 		var SFMHex = mineCredentialsPB(userSFM,passSFM);
 		console.log("54 SFMHex=" + SFMHex);
 
-		var enc = "3ELMSb7GiD1XItsXwsHlvEwMEcOWTZOa2[IKGLVwZ8q68PjK.c0Owqdu9C2Iui5R";
+		var enc = "3ELMSb7GiD1XItsXwsHlvEwMEcOWTZOa2[IKGLVwZ8q68PjK.c0Owqdu9C2Iui5R"; // *****  mKey encrypted with SFM credentials
 		var encB =stringToByteArray(enc);
 		var key = getBytesFromHexString(SFMHex);
 		var aesAKT               = new AKTaes();
