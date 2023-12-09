@@ -129,6 +129,28 @@ function sendToWebSocket(vars, vals, server, port){
 //	addToPingStore("tosend", toSend, 1);
 	var j = 0;
 	sendOnOpen();
+
+}
+
+var kountDelay = 0;
+function delayIt(){
+	console.log("137 tosend=" + toSend);
+//	if(kountDelay < 10){
+		for(let i=0; i<10; i++){
+		setTimeout(() => {
+			console.log("139 kountDelay=" + kountDelay);
+				sendOnOpen();
+				kountDelay++;
+		}, 200);
+	}
+/*
+	delayIt();
+	}else{
+		console.log("146 kount=" + kountDelay);
+
+	}
+	*/
+	kountDelay = 0;
 }
 
 function makeForWebSocket(vars, vals, server, port){
@@ -146,26 +168,28 @@ function makeForWebSocket(vars, vals, server, port){
 //	sendOnOpen();
 	
 }
-
+var kount = 0;
 function sendOnOpen(){
 	console.log("147 AKTSafe sendopen proxy=" + proxy.websocket);
 //	if(proxy == null)
 //	if(proxy.websocket.readyState == 3)	// *****  3 = closed
-		proxy.login();	
+	proxy.login();	
 	setTimeout(function(){
 		if(proxy.websocket.readyState == 1){ // ***** 1 = open
 //			var toSend = getFromPingStore("tosend");
 			console.log("154 sending=" + toSend);
 			proxy.sendMessage(toSend);
 			console.log("156 kount=" + kount);
-			kount = 10;
-		} else if(kount < 10) {
-			sendOnOpen();
-			kount += 1;
+		}else if(kount < 10) {
+				sendOnOpen();
+				kount += 1;
+			 
 		} else {
 			console.log("162 should not be here");
 		}
-	}, 100);
+		/*
+*/
+	}, 200);
 	kount = 0;
 }	
 
