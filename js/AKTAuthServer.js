@@ -589,6 +589,7 @@ function login() {  // *****  will come here only if credentials is NOT set
 	var k5B64       = AKTBase64.encode(k5); 
 	console.log("528 U5B64=" + u5B64 + " \n   k5b64=" + k5B64);
 	var k5uniB64	= makeK5Uni(user, pass);		// *****  returned B64
+	console.log("592 AKTA uK5=" + k5uniB64) ;
 	//addToPingStore("user", user, 8);
 	//addToPingStore("pass", pass, 8);
 	//addToPingStore("u5", u5B64, 8);
@@ -606,8 +607,6 @@ function login() {  // *****  will come here only if credentials is NOT set
 	document.getElementById("K5").value = k5B64;
 	document.getElementById("K5Uni").value = k5uniB64;
 	*/
-	console.log("609 k5B64 =" + k5B64);
-	console.log("610 uk5B64=" + k5uniB64);
 	uk5B64Store 	= k5uniB64;
 	k5B64Store 		= k5B64;
 	uStore			= user;
@@ -1697,7 +1696,7 @@ for(var i = 1; i<actions.length; i++){
 		break;
 	case "KA":
 		KAEnc = act[1];
-		console.log("1036 KA=" + KAEnc);
+		console.log("1699 KA=" + KAEnc);
 		break;
 	case "KS":
 		KSEnc = act[1];
@@ -1712,7 +1711,7 @@ for(var i = 1; i<actions.length; i++){
 		aktapiid = act[1];
 		break;
 	default:
-		console.log("1713 Login return error");
+		console.log("1714 Login return error");
 		break;
 	}
 }
@@ -1722,34 +1721,38 @@ for(var i = 1; i<actions.length; i++){
 	var k5B64     = getFromPingStore("K5");
 	var user     = getFromPingStore("user");
 	
-	console.log("1723 k5B64=" + k5B64 + " user=" + user);
+	console.log("1724 k5B64=" + k5B64 + " user=" + user);
+	console.log("1725 uK5B64=" + uk5B64Store);
+	console.log("1726 K5B64=" + k5B64Store);
 	var pb1B64			=  getPBUsingK5Uni(KAEnc, uk5B64Store); // *****  returns B64
-	console.log("1725 pb1B64=" + pb1B64 );
+	console.log("1728 upbB64=" + pb1B64 );
 	if(pb1B64.length != 44){
 		  pb1B64			=  getPBUsingK5Uni(KAEnc, k5B64Store); // *****  returns B64
+		  console.log("1731 pbB64=" + pb1B64 );
 	}
-	console.log("1729 pbB64=" + pb1B64);
 	var pb1				= AKTBase64.decode(pb1B64);
+	var pb2 			= AKTBase64.encode(pb1);
+	console.log("1735 pb2=" + pb2);
 	var pb1Hex			= AKT.HEXFormat(pb1);
-	console.log("1734 pb1Hex=" + pb1Hex);
+	console.log("1735 pbHex=" + pb1Hex);''
 	var pb5k1x			= makepb5k(pb1);
 	var uid 			= decryptText(uidEnc, pb5k1x);
 	var Q1 				= decryptText(Q1Enc,  pb5k1x);
 	var Q2 				= decryptText(Q2Enc,  pb5k1x);
 	var KS 				= decryptText(KSEnc,  pb5k1x);
 	var email			= decryptText(emailEnc,  pb5k1x);
-	console.log("1741 UID=" + uid + " Q1=" + Q1 + " Q2=" + Q2);
+	console.log("1742 UID=" + uid + " Q1=" + Q1 + " Q2=" + Q2);
 	var pbcred			= makePBU5andPB5K(pb1);
-	console.log("1743 pbcred=" + pbcred);
+	console.log("1744 pbcred=" + pbcred);
 	var creds= pbcred.split(";");
 	var pbu5B64			= creds[0].split("=")[1];
 	var pb5kB64			= creds[1].split("=")[1];
 	var pbu5				= AKTBase64.decode(pbu5B64);
 	var pb5k				= AKTBase64.decode(pb5kB64);
-	console.log("1749 pbu5=" + pbu5B64 + " pb5k=" + pb5kB64);
+	console.log("1750 pbu5=" + pbu5B64 + " pb5k=" + pb5kB64);
    var bitArray   	= sjcl.hash.sha256.hash(pbu5);
    var svs    			= sjcl.codec.hex.fromBits(bitArray); 
-	console.log("1255 svs=" + svs);
+	console.log("1753 svs=" + svs);
 	addToPingStore("PBU5", pbu5B64);
 	addToPingStore("PB5K", pb5kB64); 
 	addToPingStore("PB", pb1B64); 
@@ -1770,10 +1773,10 @@ for(var i = 1; i<actions.length; i++){
 }
 
 function processAKTAuthUser(actions){
-console.log("243 action=" + actions[1]);
+console.log("1774 action=" + actions[1]);
 for(var i = 1; i<actions.length; i++){
 	act = actions[i].split("=");
-	console.log("245 act=" + act[0]);
+	console.log("1777 act=" + act[0]);
 	switch(act[0]){
 	case "EMAIL":
 		var aesAKT               = new AKTaes();
