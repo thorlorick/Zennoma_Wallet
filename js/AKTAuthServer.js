@@ -478,7 +478,8 @@ var emailRaw = getFromPingStore("email");
 		 addToPingStore("email",email);
 		 addToPingStore("password",pass);
 		 var sec = "1";
-		 var anonEmail 		= makeAnonEmail(email);
+//		 var anonEmail 		= makeAnonEmail(email);  // ***** do not do this except for safemoon
+		 var anonEmail 		= email;  				 // ***** do this for other systems
 	   	 localPrivateKey 	= makePrivateKey();
 	   	 var publicKey  	= makePublicKey(localPrivateKey);
 	   	 var iceKey			= iceBerg(localPrivateKey, serPubKey);
