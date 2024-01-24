@@ -484,7 +484,7 @@ var emailRaw = getFromPingStore("email");
 	   	 var publicKey  	= makePublicKey(localPrivateKey);
 	   	 var iceKey			= iceBerg(localPrivateKey, serPubKey);
 	   	 var compressed		= compressPublicKey(publicKey);
-	   	 console.log("444 pubKey=" + compressed);
+	   	 console.log("487 pubKey=" + compressed);
 		 var EMAILppp    	= iceBergEncryptText(iceKey,anonEmail);
 		 var phoneppp    	= iceBergEncryptText(iceKey," ");
 		 var U5ppp       	= iceBergEncryptText(iceKey,u5B64);
@@ -539,7 +539,7 @@ var emailRaw = getFromPingStore("email");
 		 var left  			= toSend.substring(0, i);
 		 var right 			= toSend.substring(i, toSend.length);
 		 toSend 			= left + "," + compressed + right;
-		 console.log("401 toSend=" + toSend);
+		 console.log("542 toSend=" + toSend);
 		 sendOnOpen();
 		 //|AKTRequestID=AKTReg02|PONG=NAK| AKTAPIID="GR8Reg01"|
   	}
