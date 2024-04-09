@@ -211,10 +211,10 @@ var email        = emailRaw.toLowerCase();
 //   var anonEmail 	= makeAnonEmail(email);  // *****  don't do this on register checkemail
 var pppeMail     = iceBergEncryptText(iceKey,email);
 //    document.getElementById("email03").value     = pppeMail;
-console.log("72 email=" + email );
+console.log("214 email=" + email );
 //addToPingStore("email", email, 8);                  // *****  save email for later
 addToPingStore("email", email);
-console.log("4323432 validate Email==", validateEmail(email))
+console.log("217 validate Email==", validateEmail(email))
 
 //document.getElementById("emailx").value = email;
 if(x=validateEmail(email)){
@@ -226,12 +226,13 @@ if(x=validateEmail(email)){
    values[4] 	= aktapiid;
 	var server 	= getFromPingStore("regserver");
 	var port	= getFromPingStore("regsocket");
-	console.log("673 validate email");
+	console.log("229 validate email");
 	//
 	// *****  code for stress testing the server sending emails.
 	//
 	
 	var kount = 0;
+	console.log("235 server="+server+" port="+port);
 	var myInterval = setInterval(function () {
 		kount +=1;
   		 sendToWebSocket(variables,values, server, port);
@@ -638,7 +639,11 @@ function login() {  // *****  will come here only if credentials is NOT set
 	document.getElementById("user").value = user;
 	document.getElementById("pass").value = pass;
 	*/
+//	for(let i=0; i<10; i++){
+
 	sendToWebSocket(variables,values, server, port);  		// ***** AKTProxy.js
+	console.log("644 i=" + i);
+//	}
 //-->|AKTRequestID=AKTAUTHUSER|PSK=psk|EMAIL=email|CONTACTSHASH=hashB64|SVSQUOTABYTES=x|SVSQUOTABYTESUSED=y|
 	
 }

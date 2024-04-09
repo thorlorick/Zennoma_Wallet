@@ -1,5 +1,6 @@
 	var ctx = new CTX('SECP256K1');
     var serPubKey  = "04e0e0ca37d6bf7d18309501b44805027707d25dd11d4f408b9319f40a11d516711b4a6a51b67a2a3691224343fb364c76ce37255dcbef1eeed8771778fd5a95c5";
+	//var serPubKey  = "0409489c789a2328cac38be22c803a0c7fa994064e4b19002b651c500b53292fa0adcadfca69e625ad299181078774f26d27b229cc08063617ac3faab3d12958dd";
 	var localPrivateKey = "";
 	var toSend 			= "";
 	var ppp = CryptoKey;

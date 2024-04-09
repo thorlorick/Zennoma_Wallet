@@ -122,10 +122,11 @@ function sendToWebSocket(vars, vals, server, port){
 		msg += "|" + vars[i] + "=" + vals[i];
 	}
 	var server = "port=" +  port + ",server=" + server;
-	console.log("==93 server=sendToWebSocket");
-	console.log("93 server=" + server);
+	console.log("125 server=sendToWebSocket");
+	console.log("126 server=" + server);
     toSend=server + ",00#";
     toSend = toSend.concat(msg.length).concat("#").concat(msg).concat("|");
+	console.log("129 toSend=" + toSend);
 //	addToPingStore("tosend", toSend, 1);
 	var j = 0;
 	sendOnOpen();
@@ -170,7 +171,7 @@ function makeForWebSocket(vars, vals, server, port){
 }
 var kount = 0;
 function sendOnOpen(){
-	console.log("147 AKTSafe sendopen proxy=" + proxy.websocket);
+	console.log("174 AKTSafe sendopen proxy=" + proxy.websocket);
 //	if(proxy == null)
 //	if(proxy.websocket.readyState == 3)	// *****  3 = closed
 	proxy.login();	
@@ -180,6 +181,7 @@ function sendOnOpen(){
 			console.log("154 sending=" + toSend);
 			proxy.sendMessage(toSend);
 			console.log("156 kount=" + kount);
+			kount = 11;
 		}else if(kount < 10) {
 				sendOnOpen();
 				kount += 1;
@@ -190,7 +192,7 @@ function sendOnOpen(){
 		/*
 */
 	}, 200);
-	kount = 0;
+//	kount = 0;
 }	
 
 function closeSocket(){
