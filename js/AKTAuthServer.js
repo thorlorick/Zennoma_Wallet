@@ -471,7 +471,8 @@ var emailRaw = getFromPingStore("email");
 		 var bitArray  	= sjcl.hash.sha256.hash(upkeyword); // ***** bitData is an object
 		 var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
 		 var upkeyhash 	= AKTSha256.fromHex(hashHex);
-		 var psk    	= getRandomKey(32);
+		 var psk		= makePSK(pb);
+
 		 //addToPingStore("username",username, 8); 
 		 //addToPingStore("email",email, 8); 
 		 //addToPingStore("password",pass, 8);
@@ -544,6 +545,15 @@ var emailRaw = getFromPingStore("email");
 		 sendOnOpen();
 		 //|AKTRequestID=AKTReg02|PONG=NAK| AKTAPIID="GR8Reg01"|
   	}
+}
+
+function makePSK(pb){
+	var left  = pb.substring(1, 16);
+	var right = pb.substring(17);
+	var toSha = right + left;
+//		 var psk    	= getRandomKey(32);
+	var psk		= AKTSha256.fromHex(toSha); // ***** updated April 11, 2024
+	return psk;
 }
 
 function AKTAuthUser(aktapiid){
