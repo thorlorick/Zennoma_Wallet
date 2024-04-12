@@ -548,11 +548,13 @@ var emailRaw = getFromPingStore("email");
 }
 
 function makePSK(pb){
-	var left  = pb.substring(1, 16);
-	var right = pb.substring(17);
-	var toSha = right + left;
+	var left  		= pb.substring(1, 16);
+	var right 		= pb.substring(17);
+	var toSha 		= right + left;
 //		 var psk    	= getRandomKey(32);
-	var psk		= AKTSha256.fromHex(toSha); // ***** updated April 11, 2024
+	var bitArray  	= sjcl.hash.sha256.hash(toSha); // ***** bitData is an object
+	var hashHex 	= sjcl.codec.hex.fromBits(bitArray);
+	var psk 		= AKTSha256.fromHex(hashHex);
 	return psk;
 }
 
